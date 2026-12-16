@@ -1,26 +1,103 @@
 ---
 title: "Getting Started"
+subtitle: "Your guide to computational proteomics at CARD"
 ---
 
-This learning path is intended for new members working on computational proteomics and downstream data analysis.
+This learning path is designed for new members working on proteomics data processing and downstream analysis. Adapt the pace to your experience and project requirements.
 
-## Before you begin
+## 01 / Understand the workflow
 
-- Request an NIH HPC/Biowulf account and access to the group project.
-- Obtain the group location for raw files and the approved FASTA database.
-- Ask your mentor which database-search workflow applies to your experiment.
-- Keep a record of commands, software versions, configurations and output paths.
+![Computational MS-based proteomics: from raw data and reference databases to biological interpretation.](images/proteomics-workflow.svg){fig-alt="Five stages: raw data, identification and quantification, preprocessing and QC, statistics, and biological interpretation."}
 
-## First-week learning plan
+Start with [proteomics fundamentals](learn-proteomics.qmd), then explore [database search](database-search.qmd) and [downstream analysis with ProtPipe](protpipe.qmd). This roadmap focuses on MS-based proteomics; affinity-based platforms require different primary processing and QC.
 
-| Day | Goal | Practical task |
-|---|---|---|
-| 1 | Orientation | Review [proteomics fundamentals](learn-proteomics.qmd) and request access. |
-| 2 | Computing | Follow [Biowulf basics](biowulf.qmd), submit a practice job and review [R resources](learn-r.qmd). |
-| 3 | Primary processing | Review [database search](database-search.qmd) and run an appropriate practice search. |
-| 4 | Downstream analysis | Review QC and follow the [ProtPipe workflow](protpipe.qmd). |
-| 5 | Review | Compare available outputs and document issues using [troubleshooting](troubleshooting.qmd). |
+## 02 / Before you begin
 
-## Practice data
+```{=html}
+<div class="ob-check" id="ob-check">
+<div class="ob-progress-label" aria-live="polite">0 of 5 completed</div>
+<progress value="0" max="5" aria-label="Onboarding progress"></progress>
+<label><input type="checkbox" data-task="account"> <span><strong>NIH HPC / Biowulf access</strong><small>Request an account and appropriate group project access.</small></span></label>
+<label><input type="checkbox" data-task="data"> <span><strong>Data and reference files</strong><small>Confirm approved storage, raw data and reference FASTA locations.</small></span></label>
+<label><input type="checkbox" data-task="environment"> <span><strong>Computational environment</strong><small>Set up R and the required software and packages.</small></span></label>
+<label><input type="checkbox" data-task="workflow"> <span><strong>Analysis workflow</strong><small>Confirm the appropriate search and analysis workflow with your mentor.</small></span></label>
+<label><input type="checkbox" data-task="records"> <span><strong>Reproducibility</strong><small>Record software versions, commands, configurations and output paths.</small></span></label>
+<p class="ob-note">Progress is stored locally in this browser when local storage is available.</p>
+<button type="button" class="ob-reset">Reset checklist</button>
+</div>
+<script>
+(()=>{const root=document.getElementById('ob-check');const items=[...root.querySelectorAll('input')];const key='card-proteomics-onboarding-v1';let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){};items.forEach(x=>x.checked=!!saved[x.dataset.task]);function update(){const n=items.filter(x=>x.checked).length;root.querySelector('progress').value=n;root.querySelector('.ob-progress-label').textContent=n+' of '+items.length+' completed';try{localStorage.setItem(key,JSON.stringify(Object.fromEntries(items.map(x=>[x.dataset.task,x.checked]))))}catch(e){}}items.forEach(x=>x.addEventListener('change',update));root.querySelector('button').addEventListener('click',()=>{items.forEach(x=>x.checked=false);update()});update()})();
+</script>
+```
 
-Review the [example dataset requirements](example-dataset.qmd) and confirm access and expected outputs with your mentor before starting. Raw instrument files remain on approved NIH storage.
+## 03 / Your first week
+
+The following is a suggested learning sequence, not a required deadline.
+
+::: {.ob-timeline}
+::: {.ob-step}
+[DAY 1]{.ob-day}
+
+### Proteomics fundamentals
+
+**Learning objective:** Understand DDA, DIA, protein identification and quantification.
+
+**Deliverable:** Explain the relationship between precursors, peptides and proteins.
+
+[Learn proteomics →](learn-proteomics.qmd)
+:::
+::: {.ob-step}
+[DAY 2]{.ob-day}
+
+### Computational environment
+
+**Learning objective:** Learn basic Linux, Biowulf, SLURM and R workflows.
+
+**Deliverable:** Submit a practice job and inspect its output.
+
+[Biowulf basics →](biowulf.qmd) · [R resources →](learn-r.qmd)
+:::
+::: {.ob-step}
+[DAY 3]{.ob-day}
+
+### Primary data processing
+
+**Learning objective:** Understand FASTA selection, search settings and FDR.
+
+**Deliverable:** Run an appropriate practice search and inspect its report, subject to software and data access.
+
+[Database search →](database-search.qmd) · [Spectronaut →](spectronaut-directdia.qmd)
+:::
+::: {.ob-step}
+[DAY 4]{.ob-day}
+
+### Downstream analysis
+
+**Learning objective:** Understand QC, preprocessing and statistical analysis.
+
+**Deliverable:** Generate and interpret an initial QC and analysis report.
+
+[ProtPipe workflow →](protpipe.qmd)
+:::
+::: {.ob-step}
+[DAY 5]{.ob-day}
+
+### Hands-on practice and review
+
+**Learning objective:** Review results, identify issues and document the workflow.
+
+**Deliverable:** Produce a reproducible practice analysis with recorded parameters and limitations.
+
+[Example dataset →](example-dataset.qmd) · [Troubleshooting →](troubleshooting.qmd)
+:::
+:::
+
+## 04 / Hands-on practice
+
+::: {.hub-card}
+### Practice dataset
+
+Review the input requirements and confirm data access and expected outputs with your mentor before starting. Raw instrument files remain on approved NIH storage.
+
+[Explore the example dataset →](example-dataset.qmd)
+:::

@@ -266,9 +266,10 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul class="collapse">
-  <li><a href="#before-you-begin" id="toc-before-you-begin" class="nav-link active" data-scroll-target="#before-you-begin">Before you begin</a></li>
-  <li><a href="#first-week-learning-plan" id="toc-first-week-learning-plan" class="nav-link" data-scroll-target="#first-week-learning-plan">First-week learning plan</a></li>
-  <li><a href="#practice-data" id="toc-practice-data" class="nav-link" data-scroll-target="#practice-data">Practice data</a></li>
+  <li><a href="#understand-the-workflow" id="toc-understand-the-workflow" class="nav-link active" data-scroll-target="#understand-the-workflow">01 / Understand the workflow</a></li>
+  <li><a href="#before-you-begin" id="toc-before-you-begin" class="nav-link" data-scroll-target="#before-you-begin">02 / Before you begin</a></li>
+  <li><a href="#your-first-week" id="toc-your-first-week" class="nav-link" data-scroll-target="#your-first-week">03 / Your first week</a></li>
+  <li><a href="#hands-on-practice" id="toc-hands-on-practice" class="nav-link" data-scroll-target="#hands-on-practice">04 / Hands-on practice</a></li>
   </ul>
 </nav>
     </div>
@@ -278,6 +279,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./onboarding.html">Onboarding</a></li><li class="breadcrumb-item"><a href="./onboarding.html">Getting Started</a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title">Getting Started</h1>
+<p class="subtitle lead">Your guide to computational proteomics at CARD</p>
 </div>
 
 
@@ -294,58 +296,92 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>This learning path is intended for new members working on computational proteomics and downstream data analysis.</p>
+<p>This learning path is designed for new members working on proteomics data processing and downstream analysis. Adapt the pace to your experience and project requirements.</p>
+<section id="understand-the-workflow" class="level2">
+<h2 class="anchored" data-anchor-id="understand-the-workflow">01 / Understand the workflow</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/proteomics-workflow.svg" class="img-fluid figure-img" alt="Five stages: raw data, identification and quantification, preprocessing and QC, statistics, and biological interpretation."></p>
+<figcaption>Computational MS-based proteomics: from raw data and reference databases to biological interpretation.</figcaption>
+</figure>
+</div>
+<p>Start with <a href="./learn-proteomics.html">proteomics fundamentals</a>, then explore <a href="./database-search.html">database search</a> and <a href="./protpipe.html">downstream analysis with ProtPipe</a>. This roadmap focuses on MS-based proteomics; affinity-based platforms require different primary processing and QC.</p>
+</section>
 <section id="before-you-begin" class="level2">
-<h2 class="anchored" data-anchor-id="before-you-begin">Before you begin</h2>
-<ul>
-<li>Request an NIH HPC/Biowulf account and access to the group project.</li>
-<li>Obtain the group location for raw files and the approved FASTA database.</li>
-<li>Ask your mentor which database-search workflow applies to your experiment.</li>
-<li>Keep a record of commands, software versions, configurations and output paths.</li>
-</ul>
+<h2 class="anchored" data-anchor-id="before-you-begin">02 / Before you begin</h2>
+<div class="ob-check" id="ob-check">
+<div class="ob-progress-label" aria-live="polite">0 of 5 completed</div>
+<progress value="0" max="5" aria-label="Onboarding progress"></progress>
+<label><input type="checkbox" data-task="account"> <span><strong>NIH HPC / Biowulf access</strong><small>Request an account and appropriate group project access.</small></span></label>
+<label><input type="checkbox" data-task="data"> <span><strong>Data and reference files</strong><small>Confirm approved storage, raw data and reference FASTA locations.</small></span></label>
+<label><input type="checkbox" data-task="environment"> <span><strong>Computational environment</strong><small>Set up R and the required software and packages.</small></span></label>
+<label><input type="checkbox" data-task="workflow"> <span><strong>Analysis workflow</strong><small>Confirm the appropriate search and analysis workflow with your mentor.</small></span></label>
+<label><input type="checkbox" data-task="records"> <span><strong>Reproducibility</strong><small>Record software versions, commands, configurations and output paths.</small></span></label>
+<p class="ob-note">Progress is stored locally in this browser when local storage is available.</p>
+<button type="button" class="ob-reset">Reset checklist</button>
+</div>
+<script>
+(()=>{const root=document.getElementById('ob-check');const items=[...root.querySelectorAll('input')];const key='card-proteomics-onboarding-v1';let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){};items.forEach(x=>x.checked=!!saved[x.dataset.task]);function update(){const n=items.filter(x=>x.checked).length;root.querySelector('progress').value=n;root.querySelector('.ob-progress-label').textContent=n+' of '+items.length+' completed';try{localStorage.setItem(key,JSON.stringify(Object.fromEntries(items.map(x=>[x.dataset.task,x.checked]))))}catch(e){}}items.forEach(x=>x.addEventListener('change',update));root.querySelector('button').addEventListener('click',()=>{items.forEach(x=>x.checked=false);update()});update()})();
+</script>
 </section>
-<section id="first-week-learning-plan" class="level2">
-<h2 class="anchored" data-anchor-id="first-week-learning-plan">First-week learning plan</h2>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Day</th>
-<th>Goal</th>
-<th>Practical task</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>1</td>
-<td>Orientation</td>
-<td>Review <a href="./learn-proteomics.html">proteomics fundamentals</a> and request access.</td>
-</tr>
-<tr class="even">
-<td>2</td>
-<td>Computing</td>
-<td>Follow <a href="./biowulf.html">Biowulf basics</a>, submit a practice job and review <a href="./learn-r.html">R resources</a>.</td>
-</tr>
-<tr class="odd">
-<td>3</td>
-<td>Primary processing</td>
-<td>Review <a href="./database-search.html">database search</a> and run an appropriate practice search.</td>
-</tr>
-<tr class="even">
-<td>4</td>
-<td>Downstream analysis</td>
-<td>Review QC and follow the <a href="./protpipe.html">ProtPipe workflow</a>.</td>
-</tr>
-<tr class="odd">
-<td>5</td>
-<td>Review</td>
-<td>Compare available outputs and document issues using <a href="./troubleshooting.html">troubleshooting</a>.</td>
-</tr>
-</tbody>
-</table>
+<section id="your-first-week" class="level2">
+<h2 class="anchored" data-anchor-id="your-first-week">03 / Your first week</h2>
+<p>The following is a suggested learning sequence, not a required deadline.</p>
+<div class="ob-timeline">
+<div class="ob-step">
+<p><span class="ob-day">DAY 1</span></p>
+<section id="proteomics-fundamentals" class="level3">
+<h3 class="anchored" data-anchor-id="proteomics-fundamentals">Proteomics fundamentals</h3>
+<p><strong>Learning objective:</strong> Understand DDA, DIA, protein identification and quantification.</p>
+<p><strong>Deliverable:</strong> Explain the relationship between precursors, peptides and proteins.</p>
+<p><a href="./learn-proteomics.html">Learn proteomics →</a></p>
 </section>
-<section id="practice-data" class="level2">
-<h2 class="anchored" data-anchor-id="practice-data">Practice data</h2>
-<p>Review the <a href="./example-dataset.html">example dataset requirements</a> and confirm access and expected outputs with your mentor before starting. Raw instrument files remain on approved NIH storage.</p>
+</div>
+<div class="ob-step">
+<p><span class="ob-day">DAY 2</span></p>
+<section id="computational-environment" class="level3">
+<h3 class="anchored" data-anchor-id="computational-environment">Computational environment</h3>
+<p><strong>Learning objective:</strong> Learn basic Linux, Biowulf, SLURM and R workflows.</p>
+<p><strong>Deliverable:</strong> Submit a practice job and inspect its output.</p>
+<p><a href="./biowulf.html">Biowulf basics →</a> · <a href="./learn-r.html">R resources →</a></p>
+</section>
+</div>
+<div class="ob-step">
+<p><span class="ob-day">DAY 3</span></p>
+<section id="primary-data-processing" class="level3">
+<h3 class="anchored" data-anchor-id="primary-data-processing">Primary data processing</h3>
+<p><strong>Learning objective:</strong> Understand FASTA selection, search settings and FDR.</p>
+<p><strong>Deliverable:</strong> Run an appropriate practice search and inspect its report, subject to software and data access.</p>
+<p><a href="./database-search.html">Database search →</a> · <a href="./spectronaut-directdia.html">Spectronaut →</a></p>
+</section>
+</div>
+<div class="ob-step">
+<p><span class="ob-day">DAY 4</span></p>
+<section id="downstream-analysis" class="level3">
+<h3 class="anchored" data-anchor-id="downstream-analysis">Downstream analysis</h3>
+<p><strong>Learning objective:</strong> Understand QC, preprocessing and statistical analysis.</p>
+<p><strong>Deliverable:</strong> Generate and interpret an initial QC and analysis report.</p>
+<p><a href="./protpipe.html">ProtPipe workflow →</a></p>
+</section>
+</div>
+<div class="ob-step">
+<p><span class="ob-day">DAY 5</span></p>
+<section id="hands-on-practice-and-review" class="level3">
+<h3 class="anchored" data-anchor-id="hands-on-practice-and-review">Hands-on practice and review</h3>
+<p><strong>Learning objective:</strong> Review results, identify issues and document the workflow.</p>
+<p><strong>Deliverable:</strong> Produce a reproducible practice analysis with recorded parameters and limitations.</p>
+<p><a href="./example-dataset.html">Example dataset →</a> · <a href="./troubleshooting.html">Troubleshooting →</a></p>
+</section>
+</div>
+</div>
+</section>
+<section id="hands-on-practice" class="level2">
+<h2 class="anchored" data-anchor-id="hands-on-practice">04 / Hands-on practice</h2>
+<section id="practice-dataset" class="level3 hub-card">
+<h3 class="anchored" data-anchor-id="practice-dataset">Practice dataset</h3>
+<p>Review the input requirements and confirm data access and expected outputs with your mentor before starting. Raw instrument files remain on approved NIH storage.</p>
+<p><a href="./example-dataset.html">Explore the example dataset →</a></p>
+</section>
 
 
 </section>

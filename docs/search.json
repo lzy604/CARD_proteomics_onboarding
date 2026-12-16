@@ -349,7 +349,19 @@
     "href": "onboarding.html",
     "title": "Getting Started",
     "section": "",
-    "text": "This learning path is intended for new members working on computational proteomics and downstream data analysis.",
+    "text": "This learning path is designed for new members working on proteomics data processing and downstream analysis. Adapt the pace to your experience and project requirements.",
+    "crumbs": [
+      "Home",
+      "Onboarding",
+      "Getting Started"
+    ]
+  },
+  {
+    "objectID": "onboarding.html#understand-the-workflow",
+    "href": "onboarding.html#understand-the-workflow",
+    "title": "Getting Started",
+    "section": "01 / Understand the workflow",
+    "text": "01 / Understand the workflow\n\n\n\nComputational MS-based proteomics: from raw data and reference databases to biological interpretation.\n\n\nStart with proteomics fundamentals, then explore database search and downstream analysis with ProtPipe. This roadmap focuses on MS-based proteomics; affinity-based platforms require different primary processing and QC.",
     "crumbs": [
       "Home",
       "Onboarding",
@@ -360,8 +372,8 @@
     "objectID": "onboarding.html#before-you-begin",
     "href": "onboarding.html#before-you-begin",
     "title": "Getting Started",
-    "section": "Before you begin",
-    "text": "Before you begin\n\nRequest an NIH HPC/Biowulf account and access to the group project.\nObtain the group location for raw files and the approved FASTA database.\nAsk your mentor which database-search workflow applies to your experiment.\nKeep a record of commands, software versions, configurations and output paths.",
+    "section": "02 / Before you begin",
+    "text": "02 / Before you begin\n\n0 of 5 completed\n\n NIH HPC / Biowulf accessRequest an account and appropriate group project access.\n Data and reference filesConfirm approved storage, raw data and reference FASTA locations.\n Computational environmentSet up R and the required software and packages.\n Analysis workflowConfirm the appropriate search and analysis workflow with your mentor.\n ReproducibilityRecord software versions, commands, configurations and output paths.\nProgress is stored locally in this browser when local storage is available.\nReset checklist",
     "crumbs": [
       "Home",
       "Onboarding",
@@ -369,11 +381,11 @@
     ]
   },
   {
-    "objectID": "onboarding.html#first-week-learning-plan",
-    "href": "onboarding.html#first-week-learning-plan",
+    "objectID": "onboarding.html#your-first-week",
+    "href": "onboarding.html#your-first-week",
     "title": "Getting Started",
-    "section": "First-week learning plan",
-    "text": "First-week learning plan\n\n\n\nDay\nGoal\nPractical task\n\n\n\n\n1\nOrientation\nReview proteomics fundamentals and request access.\n\n\n2\nComputing\nFollow Biowulf basics, submit a practice job and review R resources.\n\n\n3\nPrimary processing\nReview database search and run an appropriate practice search.\n\n\n4\nDownstream analysis\nReview QC and follow the ProtPipe workflow.\n\n\n5\nReview\nCompare available outputs and document issues using troubleshooting.",
+    "section": "03 / Your first week",
+    "text": "03 / Your first week\nThe following is a suggested learning sequence, not a required deadline.\n\n\nDAY 1\n\nProteomics fundamentals\nLearning objective: Understand DDA, DIA, protein identification and quantification.\nDeliverable: Explain the relationship between precursors, peptides and proteins.\nLearn proteomics →\n\n\n\nDAY 2\n\nComputational environment\nLearning objective: Learn basic Linux, Biowulf, SLURM and R workflows.\nDeliverable: Submit a practice job and inspect its output.\nBiowulf basics → · R resources →\n\n\n\nDAY 3\n\nPrimary data processing\nLearning objective: Understand FASTA selection, search settings and FDR.\nDeliverable: Run an appropriate practice search and inspect its report, subject to software and data access.\nDatabase search → · Spectronaut →\n\n\n\nDAY 4\n\nDownstream analysis\nLearning objective: Understand QC, preprocessing and statistical analysis.\nDeliverable: Generate and interpret an initial QC and analysis report.\nProtPipe workflow →\n\n\n\nDAY 5\n\nHands-on practice and review\nLearning objective: Review results, identify issues and document the workflow.\nDeliverable: Produce a reproducible practice analysis with recorded parameters and limitations.\nExample dataset → · Troubleshooting →",
     "crumbs": [
       "Home",
       "Onboarding",
@@ -381,11 +393,11 @@
     ]
   },
   {
-    "objectID": "onboarding.html#practice-data",
-    "href": "onboarding.html#practice-data",
+    "objectID": "onboarding.html#hands-on-practice",
+    "href": "onboarding.html#hands-on-practice",
     "title": "Getting Started",
-    "section": "Practice data",
-    "text": "Practice data\nReview the example dataset requirements and confirm access and expected outputs with your mentor before starting. Raw instrument files remain on approved NIH storage.",
+    "section": "04 / Hands-on practice",
+    "text": "04 / Hands-on practice\n\nPractice dataset\nReview the input requirements and confirm data access and expected outputs with your mentor before starting. Raw instrument files remain on approved NIH storage.\nExplore the example dataset →",
     "crumbs": [
       "Home",
       "Onboarding",

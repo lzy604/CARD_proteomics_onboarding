@@ -16,3 +16,19 @@ a { color: #246b89; }
 .planned { background: #f5f7f9; }
 .callout:not([class*="callout-"]) { margin: 1.4rem 0; padding: 1rem 1.25rem; border-left: 4px solid #397f9d; background: #edf5f9; }
 @media(max-width: 650px) { .hub-grid { grid-template-columns: 1fr; } }
+
+/* Onboarding page */
+.ob-check {border:1px solid #d6e1e8;border-radius:12px;padding:1.25rem;margin:1rem 0 2rem;}
+.ob-check progress {width:100%;height:.7rem;accent-color:#278d89;margin:.4rem 0 1rem;}
+.ob-progress-label {font-weight:600;color:#246b89;}
+.ob-check label {display:flex;gap:.8rem;align-items:flex-start;padding:.85rem 0;border-bottom:1px solid #e3e9ed;cursor:pointer;}
+.ob-check input {margin-top:.35rem;accent-color:#278d89;width:1.1rem;height:1.1rem;flex-shrink:0;}
+.ob-check small {display:block;color:#526675;}
+.ob-note {font-size:.82rem;color:#526675;margin:1rem 0 .5rem;}
+.ob-reset {border:1px solid #b7c9d4;border-radius:5px;background:transparent;color:#246b89;padding:.35rem .7rem;}
+.ob-timeline {border-left:2px solid #c6dbe5;margin:1.5rem 0 2rem .65rem;padding-left:1.5rem;}
+.ob-step {position:relative;padding:0 0 1.6rem;}
+.ob-step:before {content:"";position:absolute;left:-1.95rem;top:.35rem;width:.75rem;height:.75rem;border-radius:50%;background:#397ca5;border:2px solid white;box-shadow:0 0 0 1px #397ca5;}
+.ob-step h3 {margin:.25rem 0 .7rem;font-size:1.2rem;}
+.ob-step p {margin-bottom:.55rem;}
+.ob-day {font-size:.75rem;letter-spacing:.12em;font-weight:700;color:#246b89;}
