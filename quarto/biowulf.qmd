@@ -1,42 +1,131 @@
 ---
-title: "Biowulf Basics"
+title: "Biowulf & HPC"
+description: "A practical introduction to the computational environment for proteomics data science."
 ---
 
-## Access and login
+::: {.callout-note}
+## Learning objectives
+By the end of this tutorial, you should be able to connect to Biowulf, organize project files, submit a small SLURM job, and inspect its results.
+:::
 
-Request an NIH HPC account and group allocation before starting. Follow the official **[NIH HPC account instructions](https://hpc.nih.gov/docs/accounts.html)**. The account-request form is available only from the NIH network or VPN, and account approval requires your PI and the appropriate sponsoring information.
+## 1. Computational ecosystem
 
-<div class="callout">
-<strong>Individual accounts only.</strong> NIH HPC does not allow shared accounts or shared passwords. Keep your own account, SSH setup, and access approval current.
-</div>
+![Computational ecosystem: local workstation, Biowulf, approved storage, Globus and GitHub.](images/computational-ecosystem.svg){fig-alt="SSH connects the workstation to Biowulf; Globus transfers approved data; GitHub versions code; compute nodes access approved storage." width="100%"}
 
-## File systems
+| Resource | Purpose |
+|---|---|
+| Local workstation | Edit scripts, inspect permitted results, and connect via SSH |
+| Biowulf | Run computationally intensive analyses on compute nodes |
+| Globus | Transfer data between authorized collections |
+| GitHub | Version approved code and documentation, not restricted research data |
+| Approved storage | Store research data according to project permissions and retention requirements |
 
-Use the group-approved project and scratch locations. Keep raw files, databases, scripts, intermediate files, and final results in clearly named directories. Do not run intensive analyses on a login node.
+## 2. Access and login
 
-## SLURM basics
+Request an individual NIH HPC account and appropriate group access. Follow the [NIH HPC account instructions](https://hpc.nih.gov/docs/accounts.html). Confirm network/VPN and authentication requirements with HPC support.
 
-SLURM schedules batch jobs on compute nodes. Every job script should record the resources requested, software version, input paths, output path, and analysis command.
+```bash
+ssh YOUR_NIH_USERNAME@biowulf.nih.gov
+whoami
+pwd
+```
+
+::: {.callout-warning}
+Do not share accounts or credentials. Login nodes are for lightweight tasks such as editing scripts and submitting jobs, not intensive analyses.
+:::
+
+## 3. Organize project data
+
+| Location | Typical use |
+|---|---|
+| `/home/$USER` | Personal scripts and configuration |
+| `/data` | Allocated research storage; confirm your group path |
+| `/scratch` | Temporary working data; check current retention policy |
+| `/fdb` | Shared reference databases; verify versions and availability |
+
+Use a group-approved writable project directory. The following example uses a practice directory in your home folder for tiny test files only.
+
+```bash
+mkdir -p ~/proteomics-practice/{scripts,logs,results}
+cd ~/proteomics-practice
+ls -lh
+```
+
+For real projects, separate raw data, metadata, reference databases, scripts, logs, intermediate files and results. Do not move restricted data into public repositories.
+
+## 4. Software environments
+
+```bash
+module avail
+module avail R
+module list
+```
+
+Select the exact approved module version available on Biowulf. Record versions of R, DIA-NN, reference FASTA files and analysis packages when relevant. Consult the [NIH HPC application catalog](https://hpc.nih.gov/apps/) before choosing software.
+
+## 5. Submit a first SLURM job
+
+![SLURM job lifecycle from script to queue, compute node, logs and review.](images/slurm-lifecycle.svg){width="100%"}
+
+Create `scripts/test.sh` with the following contents. This test does not require proteomics data or additional software.
 
 ```bash
 #!/bin/bash
 #SBATCH --job-name=proteomics-test
-#SBATCH --cpus-per-task=8
-#SBATCH --mem=32g
-#SBATCH --time=04:00:00
+#SBATCH --cpus-per-task=1
+#SBATCH --mem=1g
+#SBATCH --time=00:05:00
 #SBATCH --output=logs/%x-%j.out
 
-module load <approved-software-module>
-<analysis-command>
+set -euo pipefail
+hostname
+date
+printf 'Biowulf test completed successfully\n' > results/test.txt
 ```
 
-<div class="callout">
-Replace placeholders with group-approved modules and paths. Save the SLURM job ID and output log for every analysis.
-</div>
+From `~/proteomics-practice`, submit and monitor the job:
 
-## Before submitting a full analysis
+```bash
+sbatch scripts/test.sh
+squeue -u "$USER"
+```
 
-1. Confirm the file paths and file names.
-2. Test a small subset of raw files.
-3. Inspect the log and output files.
-4. Scale to the full dataset only after the test finishes correctly.
+After the job finishes, replace `JOB_ID` with the returned numeric job ID:
+
+```bash
+sacct -j JOB_ID --format=JobID,State,Elapsed,MaxRSS,ExitCode
+cat logs/proteomics-test-JOB_ID.out
+cat results/test.txt
+```
+
+## 6. Scale to a proteomics analysis
+
+Start with a small subset of raw files. Confirm software versions, FASTA and sample metadata, inspect output and logs, then adjust memory, CPU and time based on observed usage. Do not assume that the test job resources are sufficient for DIA-NN or other production workflows.
+
+## 7. Troubleshooting
+
+| Symptom | First check |
+|---|---|
+| Job remains pending | `squeue` and the pending reason |
+| Out of memory | `sacct`, logs and requested memory |
+| Time limit exceeded | Elapsed time and requested wall time |
+| File not found | Working directory, absolute paths and permissions |
+| Module not found | `module avail` and application documentation |
+
+## 8. Hands-on checkpoint
+
+- [ ] Log in using your own account.
+- [ ] Create a small practice directory.
+- [ ] Submit the test job and record its ID.
+- [ ] Verify the job state, log and result file.
+- [ ] Identify the approved storage and software for your first real analysis.
+
+**Expected deliverable:** a successful test job, its SLURM log and `results/test.txt`.
+
+Continue to [R for Proteomics](learn-r.qmd) or [Database Search](database-search.qmd).
+
+## Official resources
+
+- [NIH HPC documentation](https://hpc.nih.gov/docs/)
+- [Biowulf user guide](https://hpc.nih.gov/docs/userguide.html)
+- [Globus at NIH HPC](https://hpc.nih.gov/docs/globus/)

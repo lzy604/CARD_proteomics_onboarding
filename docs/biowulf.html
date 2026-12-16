@@ -6,8 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="A practical introduction to the computational environment for proteomics data science.">
 
-<title>Biowulf Basics – CARD Proteomics Onboarding</title>
+<title>Biowulf &amp; HPC – CARD Proteomics Onboarding</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -170,7 +171,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./onboarding.html">Onboarding</a></li><li class="breadcrumb-item"><a href="./biowulf.html">Biowulf Basics</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./onboarding.html">Onboarding</a></li><li class="breadcrumb-item"><a href="./biowulf.html">Biowulf &amp; HPC</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -200,7 +201,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./biowulf.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Biowulf Basics</span></a>
+ <span class="menu-text">Biowulf &amp; HPC</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -301,21 +302,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul class="collapse">
-  <li><a href="#access-and-login" id="toc-access-and-login" class="nav-link active" data-scroll-target="#access-and-login">Access and login</a></li>
-  <li><a href="#file-systems" id="toc-file-systems" class="nav-link" data-scroll-target="#file-systems">File systems</a></li>
-  <li><a href="#slurm-basics" id="toc-slurm-basics" class="nav-link" data-scroll-target="#slurm-basics">SLURM basics</a></li>
-  <li><a href="#before-submitting-a-full-analysis" id="toc-before-submitting-a-full-analysis" class="nav-link" data-scroll-target="#before-submitting-a-full-analysis">Before submitting a full analysis</a></li>
+  <li><a href="#computational-ecosystem" id="toc-computational-ecosystem" class="nav-link active" data-scroll-target="#computational-ecosystem">1. Computational ecosystem</a></li>
+  <li><a href="#access-and-login" id="toc-access-and-login" class="nav-link" data-scroll-target="#access-and-login">2. Access and login</a></li>
+  <li><a href="#organize-project-data" id="toc-organize-project-data" class="nav-link" data-scroll-target="#organize-project-data">3. Organize project data</a></li>
+  <li><a href="#software-environments" id="toc-software-environments" class="nav-link" data-scroll-target="#software-environments">4. Software environments</a></li>
+  <li><a href="#submit-a-first-slurm-job" id="toc-submit-a-first-slurm-job" class="nav-link" data-scroll-target="#submit-a-first-slurm-job">5. Submit a first SLURM job</a></li>
+  <li><a href="#scale-to-a-proteomics-analysis" id="toc-scale-to-a-proteomics-analysis" class="nav-link" data-scroll-target="#scale-to-a-proteomics-analysis">6. Scale to a proteomics analysis</a></li>
+  <li><a href="#troubleshooting" id="toc-troubleshooting" class="nav-link" data-scroll-target="#troubleshooting">7. Troubleshooting</a></li>
+  <li><a href="#hands-on-checkpoint" id="toc-hands-on-checkpoint" class="nav-link" data-scroll-target="#hands-on-checkpoint">8. Hands-on checkpoint</a></li>
+  <li><a href="#official-resources" id="toc-official-resources" class="nav-link" data-scroll-target="#official-resources">Official resources</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./onboarding.html">Onboarding</a></li><li class="breadcrumb-item"><a href="./biowulf.html">Biowulf Basics</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./onboarding.html">Onboarding</a></li><li class="breadcrumb-item"><a href="./biowulf.html">Biowulf &amp; HPC</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Biowulf Basics</h1>
+<h1 class="title">Biowulf &amp; HPC</h1>
 </div>
 
+<div>
+  <div class="description">
+    A practical introduction to the computational environment for proteomics data science.
+  </div>
+</div>
 
 
 <div class="quarto-title-meta">
@@ -330,55 +341,211 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Learning objectives
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>By the end of this tutorial, you should be able to connect to Biowulf, organize project files, submit a small SLURM job, and inspect its results.</p>
+</div>
+</div>
+<section id="computational-ecosystem" class="level2">
+<h2 class="anchored" data-anchor-id="computational-ecosystem">1. Computational ecosystem</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/computational-ecosystem.svg" class="img-fluid figure-img" style="width:100.0%" alt="SSH connects the workstation to Biowulf; Globus transfers approved data; GitHub versions code; compute nodes access approved storage."></p>
+<figcaption>Computational ecosystem: local workstation, Biowulf, approved storage, Globus and GitHub.</figcaption>
+</figure>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Resource</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Local workstation</td>
+<td>Edit scripts, inspect permitted results, and connect via SSH</td>
+</tr>
+<tr class="even">
+<td>Biowulf</td>
+<td>Run computationally intensive analyses on compute nodes</td>
+</tr>
+<tr class="odd">
+<td>Globus</td>
+<td>Transfer data between authorized collections</td>
+</tr>
+<tr class="even">
+<td>GitHub</td>
+<td>Version approved code and documentation, not restricted research data</td>
+</tr>
+<tr class="odd">
+<td>Approved storage</td>
+<td>Store research data according to project permissions and retention requirements</td>
+</tr>
+</tbody>
+</table>
+</section>
 <section id="access-and-login" class="level2">
-<h2 class="anchored" data-anchor-id="access-and-login">Access and login</h2>
-<p>Request an NIH HPC account and group allocation before starting. Follow the official <strong><a href="https://hpc.nih.gov/docs/accounts.html">NIH HPC account instructions</a></strong>. The account-request form is available only from the NIH network or VPN, and account approval requires your PI and the appropriate sponsoring information.</p>
-<div class="callout callout-style-simple callout-none no-icon">
-<div class="callout-body d-flex">
+<h2 class="anchored" data-anchor-id="access-and-login">2. Access and login</h2>
+<p>Request an individual NIH HPC account and appropriate group access. Follow the <a href="https://hpc.nih.gov/docs/accounts.html">NIH HPC account instructions</a>. Confirm network/VPN and authentication requirements with HPC support.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> YOUR_NIH_USERNAME@biowulf.nih.gov</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">whoami</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
+<i class="callout-icon"></i>
 </div>
-<div class="callout-body-container">
-<p><strong>Individual accounts only.</strong> NIH HPC does not allow shared accounts or shared passwords. Keep your own account, SSH setup, and access approval current.</p>
+<div class="callout-title-container flex-fill">
+Warning
 </div>
 </div>
-</div>
-</section>
-<section id="file-systems" class="level2">
-<h2 class="anchored" data-anchor-id="file-systems">File systems</h2>
-<p>Use the group-approved project and scratch locations. Keep raw files, databases, scripts, intermediate files, and final results in clearly named directories. Do not run intensive analyses on a login node.</p>
-</section>
-<section id="slurm-basics" class="level2">
-<h2 class="anchored" data-anchor-id="slurm-basics">SLURM basics</h2>
-<p>SLURM schedules batch jobs on compute nodes. Every job script should record the resources requested, software version, input paths, output path, and analysis command.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --job-name=proteomics-test</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --cpus-per-task=8</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --mem=32g</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --time=04:00:00</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --output=logs/%x-%j.out</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="ex">module</span> load <span class="op">&lt;</span>approved-software-module<span class="op">&gt;</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="op">&lt;</span>analysis-command<span class="op">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="callout callout-style-simple callout-none no-icon">
-<div class="callout-body d-flex">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-body-container">
-<p>Replace placeholders with group-approved modules and paths. Save the SLURM job ID and output log for every analysis.</p>
-</div>
+<div class="callout-body-container callout-body">
+<p>Do not share accounts or credentials. Login nodes are for lightweight tasks such as editing scripts and submitting jobs, not intensive analyses.</p>
 </div>
 </div>
 </section>
-<section id="before-submitting-a-full-analysis" class="level2">
-<h2 class="anchored" data-anchor-id="before-submitting-a-full-analysis">Before submitting a full analysis</h2>
-<ol type="1">
-<li>Confirm the file paths and file names.</li>
-<li>Test a small subset of raw files.</li>
-<li>Inspect the log and output files.</li>
-<li>Scale to the full dataset only after the test finishes correctly.</li>
-</ol>
+<section id="organize-project-data" class="level2">
+<h2 class="anchored" data-anchor-id="organize-project-data">3. Organize project data</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Location</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/home/$USER</code></td>
+<td>Personal scripts and configuration</td>
+</tr>
+<tr class="even">
+<td><code>/data</code></td>
+<td>Allocated research storage; confirm your group path</td>
+</tr>
+<tr class="odd">
+<td><code>/scratch</code></td>
+<td>Temporary working data; check current retention policy</td>
+</tr>
+<tr class="even">
+<td><code>/fdb</code></td>
+<td>Shared reference databases; verify versions and availability</td>
+</tr>
+</tbody>
+</table>
+<p>Use a group-approved writable project directory. The following example uses a practice directory in your home folder for tiny test files only.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/proteomics-practice/<span class="dt">{scripts</span><span class="op">,</span><span class="dt">logs</span><span class="op">,</span><span class="dt">results}</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/proteomics-practice</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-lh</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>For real projects, separate raw data, metadata, reference databases, scripts, logs, intermediate files and results. Do not move restricted data into public repositories.</p>
+</section>
+<section id="software-environments" class="level2">
+<h2 class="anchored" data-anchor-id="software-environments">4. Software environments</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">module</span> avail</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">module</span> avail R</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">module</span> list</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Select the exact approved module version available on Biowulf. Record versions of R, DIA-NN, reference FASTA files and analysis packages when relevant. Consult the <a href="https://hpc.nih.gov/apps/">NIH HPC application catalog</a> before choosing software.</p>
+</section>
+<section id="submit-a-first-slurm-job" class="level2">
+<h2 class="anchored" data-anchor-id="submit-a-first-slurm-job">5. Submit a first SLURM job</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/slurm-lifecycle.svg" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>SLURM job lifecycle from script to queue, compute node, logs and review.</figcaption>
+</figure>
+</div>
+<p>Create <code>scripts/test.sh</code> with the following contents. This test does not require proteomics data or additional software.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --job-name=proteomics-test</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --cpus-per-task=1</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --mem=1g</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --time=00:05:00</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --output=logs/%x-%j.out</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="bu">set</span> <span class="at">-euo</span> pipefail</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="fu">hostname</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="fu">date</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'Biowulf test completed successfully\n'</span> <span class="op">&gt;</span> results/test.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>From <code>~/proteomics-practice</code>, submit and monitor the job:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> scripts/test.sh</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">squeue</span> <span class="at">-u</span> <span class="st">"</span><span class="va">$USER</span><span class="st">"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>After the job finishes, replace <code>JOB_ID</code> with the returned numeric job ID:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">sacct</span> <span class="at">-j</span> JOB_ID <span class="at">--format</span><span class="op">=</span>JobID,State,Elapsed,MaxRSS,ExitCode</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> logs/proteomics-test-JOB_ID.out</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> results/test.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="scale-to-a-proteomics-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="scale-to-a-proteomics-analysis">6. Scale to a proteomics analysis</h2>
+<p>Start with a small subset of raw files. Confirm software versions, FASTA and sample metadata, inspect output and logs, then adjust memory, CPU and time based on observed usage. Do not assume that the test job resources are sufficient for DIA-NN or other production workflows.</p>
+</section>
+<section id="troubleshooting" class="level2">
+<h2 class="anchored" data-anchor-id="troubleshooting">7. Troubleshooting</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Symptom</th>
+<th>First check</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Job remains pending</td>
+<td><code>squeue</code> and the pending reason</td>
+</tr>
+<tr class="even">
+<td>Out of memory</td>
+<td><code>sacct</code>, logs and requested memory</td>
+</tr>
+<tr class="odd">
+<td>Time limit exceeded</td>
+<td>Elapsed time and requested wall time</td>
+</tr>
+<tr class="even">
+<td>File not found</td>
+<td>Working directory, absolute paths and permissions</td>
+</tr>
+<tr class="odd">
+<td>Module not found</td>
+<td><code>module avail</code> and application documentation</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="hands-on-checkpoint" class="level2">
+<h2 class="anchored" data-anchor-id="hands-on-checkpoint">8. Hands-on checkpoint</h2>
+<ul class="task-list">
+<li><label><input type="checkbox">Log in using your own account.</label></li>
+<li><label><input type="checkbox">Create a small practice directory.</label></li>
+<li><label><input type="checkbox">Submit the test job and record its ID.</label></li>
+<li><label><input type="checkbox">Verify the job state, log and result file.</label></li>
+<li><label><input type="checkbox">Identify the approved storage and software for your first real analysis.</label></li>
+</ul>
+<p><strong>Expected deliverable:</strong> a successful test job, its SLURM log and <code>results/test.txt</code>.</p>
+<p>Continue to <a href="./learn-r.html">R for Proteomics</a> or <a href="./database-search.html">Database Search</a>.</p>
+</section>
+<section id="official-resources" class="level2">
+<h2 class="anchored" data-anchor-id="official-resources">Official resources</h2>
+<ul>
+<li><a href="https://hpc.nih.gov/docs/">NIH HPC documentation</a></li>
+<li><a href="https://hpc.nih.gov/docs/userguide.html">Biowulf user guide</a></li>
+<li><a href="https://hpc.nih.gov/docs/globus/">Globus at NIH HPC</a></li>
+</ul>
 
 
 </section>

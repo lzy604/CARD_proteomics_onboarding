@@ -2,61 +2,121 @@
   {
     "objectID": "biowulf.html",
     "href": "biowulf.html",
-    "title": "Biowulf Basics",
+    "title": "Biowulf & HPC",
     "section": "",
-    "text": "Request an NIH HPC account and group allocation before starting. Follow the official NIH HPC account instructions. The account-request form is available only from the NIH network or VPN, and account approval requires your PI and the appropriate sponsoring information.\n\n\n\n\n\n\nIndividual accounts only. NIH HPC does not allow shared accounts or shared passwords. Keep your own account, SSH setup, and access approval current.",
+    "text": "NoteLearning objectives\n\n\n\nBy the end of this tutorial, you should be able to connect to Biowulf, organize project files, submit a small SLURM job, and inspect its results.",
     "crumbs": [
       "Home",
       "Onboarding",
-      "Biowulf Basics"
+      "Biowulf & HPC"
+    ]
+  },
+  {
+    "objectID": "biowulf.html#computational-ecosystem",
+    "href": "biowulf.html#computational-ecosystem",
+    "title": "Biowulf & HPC",
+    "section": "1. Computational ecosystem",
+    "text": "1. Computational ecosystem\n\n\n\nComputational ecosystem: local workstation, Biowulf, approved storage, Globus and GitHub.\n\n\n\n\n\n\n\n\n\nResource\nPurpose\n\n\n\n\nLocal workstation\nEdit scripts, inspect permitted results, and connect via SSH\n\n\nBiowulf\nRun computationally intensive analyses on compute nodes\n\n\nGlobus\nTransfer data between authorized collections\n\n\nGitHub\nVersion approved code and documentation, not restricted research data\n\n\nApproved storage\nStore research data according to project permissions and retention requirements",
+    "crumbs": [
+      "Home",
+      "Onboarding",
+      "Biowulf & HPC"
     ]
   },
   {
     "objectID": "biowulf.html#access-and-login",
     "href": "biowulf.html#access-and-login",
-    "title": "Biowulf Basics",
-    "section": "",
-    "text": "Request an NIH HPC account and group allocation before starting. Follow the official NIH HPC account instructions. The account-request form is available only from the NIH network or VPN, and account approval requires your PI and the appropriate sponsoring information.\n\n\n\n\n\n\nIndividual accounts only. NIH HPC does not allow shared accounts or shared passwords. Keep your own account, SSH setup, and access approval current.",
+    "title": "Biowulf & HPC",
+    "section": "2. Access and login",
+    "text": "2. Access and login\nRequest an individual NIH HPC account and appropriate group access. Follow the NIH HPC account instructions. Confirm network/VPN and authentication requirements with HPC support.\nssh YOUR_NIH_USERNAME@biowulf.nih.gov\nwhoami\npwd\n\n\n\n\n\n\nWarning\n\n\n\nDo not share accounts or credentials. Login nodes are for lightweight tasks such as editing scripts and submitting jobs, not intensive analyses.",
     "crumbs": [
       "Home",
       "Onboarding",
-      "Biowulf Basics"
+      "Biowulf & HPC"
     ]
   },
   {
-    "objectID": "biowulf.html#file-systems",
-    "href": "biowulf.html#file-systems",
-    "title": "Biowulf Basics",
-    "section": "File systems",
-    "text": "File systems\nUse the group-approved project and scratch locations. Keep raw files, databases, scripts, intermediate files, and final results in clearly named directories. Do not run intensive analyses on a login node.",
+    "objectID": "biowulf.html#organize-project-data",
+    "href": "biowulf.html#organize-project-data",
+    "title": "Biowulf & HPC",
+    "section": "3. Organize project data",
+    "text": "3. Organize project data\n\n\n\n\n\n\n\nLocation\nTypical use\n\n\n\n\n/home/$USER\nPersonal scripts and configuration\n\n\n/data\nAllocated research storage; confirm your group path\n\n\n/scratch\nTemporary working data; check current retention policy\n\n\n/fdb\nShared reference databases; verify versions and availability\n\n\n\nUse a group-approved writable project directory. The following example uses a practice directory in your home folder for tiny test files only.\nmkdir -p ~/proteomics-practice/{scripts,logs,results}\ncd ~/proteomics-practice\nls -lh\nFor real projects, separate raw data, metadata, reference databases, scripts, logs, intermediate files and results. Do not move restricted data into public repositories.",
     "crumbs": [
       "Home",
       "Onboarding",
-      "Biowulf Basics"
+      "Biowulf & HPC"
     ]
   },
   {
-    "objectID": "biowulf.html#slurm-basics",
-    "href": "biowulf.html#slurm-basics",
-    "title": "Biowulf Basics",
-    "section": "SLURM basics",
-    "text": "SLURM basics\nSLURM schedules batch jobs on compute nodes. Every job script should record the resources requested, software version, input paths, output path, and analysis command.\n#!/bin/bash\n#SBATCH --job-name=proteomics-test\n#SBATCH --cpus-per-task=8\n#SBATCH --mem=32g\n#SBATCH --time=04:00:00\n#SBATCH --output=logs/%x-%j.out\n\nmodule load &lt;approved-software-module&gt;\n&lt;analysis-command&gt;\n\n\n\n\n\n\nReplace placeholders with group-approved modules and paths. Save the SLURM job ID and output log for every analysis.",
+    "objectID": "biowulf.html#software-environments",
+    "href": "biowulf.html#software-environments",
+    "title": "Biowulf & HPC",
+    "section": "4. Software environments",
+    "text": "4. Software environments\nmodule avail\nmodule avail R\nmodule list\nSelect the exact approved module version available on Biowulf. Record versions of R, DIA-NN, reference FASTA files and analysis packages when relevant. Consult the NIH HPC application catalog before choosing software.",
     "crumbs": [
       "Home",
       "Onboarding",
-      "Biowulf Basics"
+      "Biowulf & HPC"
     ]
   },
   {
-    "objectID": "biowulf.html#before-submitting-a-full-analysis",
-    "href": "biowulf.html#before-submitting-a-full-analysis",
-    "title": "Biowulf Basics",
-    "section": "Before submitting a full analysis",
-    "text": "Before submitting a full analysis\n\nConfirm the file paths and file names.\nTest a small subset of raw files.\nInspect the log and output files.\nScale to the full dataset only after the test finishes correctly.",
+    "objectID": "biowulf.html#submit-a-first-slurm-job",
+    "href": "biowulf.html#submit-a-first-slurm-job",
+    "title": "Biowulf & HPC",
+    "section": "5. Submit a first SLURM job",
+    "text": "5. Submit a first SLURM job\n\n\n\nSLURM job lifecycle from script to queue, compute node, logs and review.\n\n\nCreate scripts/test.sh with the following contents. This test does not require proteomics data or additional software.\n#!/bin/bash\n#SBATCH --job-name=proteomics-test\n#SBATCH --cpus-per-task=1\n#SBATCH --mem=1g\n#SBATCH --time=00:05:00\n#SBATCH --output=logs/%x-%j.out\n\nset -euo pipefail\nhostname\ndate\nprintf 'Biowulf test completed successfully\\n' &gt; results/test.txt\nFrom ~/proteomics-practice, submit and monitor the job:\nsbatch scripts/test.sh\nsqueue -u \"$USER\"\nAfter the job finishes, replace JOB_ID with the returned numeric job ID:\nsacct -j JOB_ID --format=JobID,State,Elapsed,MaxRSS,ExitCode\ncat logs/proteomics-test-JOB_ID.out\ncat results/test.txt",
     "crumbs": [
       "Home",
       "Onboarding",
-      "Biowulf Basics"
+      "Biowulf & HPC"
+    ]
+  },
+  {
+    "objectID": "biowulf.html#scale-to-a-proteomics-analysis",
+    "href": "biowulf.html#scale-to-a-proteomics-analysis",
+    "title": "Biowulf & HPC",
+    "section": "6. Scale to a proteomics analysis",
+    "text": "6. Scale to a proteomics analysis\nStart with a small subset of raw files. Confirm software versions, FASTA and sample metadata, inspect output and logs, then adjust memory, CPU and time based on observed usage. Do not assume that the test job resources are sufficient for DIA-NN or other production workflows.",
+    "crumbs": [
+      "Home",
+      "Onboarding",
+      "Biowulf & HPC"
+    ]
+  },
+  {
+    "objectID": "biowulf.html#troubleshooting",
+    "href": "biowulf.html#troubleshooting",
+    "title": "Biowulf & HPC",
+    "section": "7. Troubleshooting",
+    "text": "7. Troubleshooting\n\n\n\nSymptom\nFirst check\n\n\n\n\nJob remains pending\nsqueue and the pending reason\n\n\nOut of memory\nsacct, logs and requested memory\n\n\nTime limit exceeded\nElapsed time and requested wall time\n\n\nFile not found\nWorking directory, absolute paths and permissions\n\n\nModule not found\nmodule avail and application documentation",
+    "crumbs": [
+      "Home",
+      "Onboarding",
+      "Biowulf & HPC"
+    ]
+  },
+  {
+    "objectID": "biowulf.html#hands-on-checkpoint",
+    "href": "biowulf.html#hands-on-checkpoint",
+    "title": "Biowulf & HPC",
+    "section": "8. Hands-on checkpoint",
+    "text": "8. Hands-on checkpoint\n\nLog in using your own account.\nCreate a small practice directory.\nSubmit the test job and record its ID.\nVerify the job state, log and result file.\nIdentify the approved storage and software for your first real analysis.\n\nExpected deliverable: a successful test job, its SLURM log and results/test.txt.\nContinue to R for Proteomics or Database Search.",
+    "crumbs": [
+      "Home",
+      "Onboarding",
+      "Biowulf & HPC"
+    ]
+  },
+  {
+    "objectID": "biowulf.html#official-resources",
+    "href": "biowulf.html#official-resources",
+    "title": "Biowulf & HPC",
+    "section": "Official resources",
+    "text": "Official resources\n\nNIH HPC documentation\nBiowulf user guide\nGlobus at NIH HPC",
+    "crumbs": [
+      "Home",
+      "Onboarding",
+      "Biowulf & HPC"
     ]
   },
   {
