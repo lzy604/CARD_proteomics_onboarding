@@ -10,6 +10,7 @@ Welcome to the Proteomics Group dry-lab onboarding handbook. This repository hel
 
 | Step | Module | What you will do |
 |---:|---|---|
+| Start | [Getting Started](https://lzy604.github.io/CARD_proteomics_onboarding/onboarding.html) | Follow the first-week learning plan and confirm access to required resources. |
 | 1 | [NIH HPC and Biowulf](https://lzy604.github.io/CARD_proteomics_onboarding/biowulf.html) | Request an account, learn login/storage basics, and submit a first SLURM job. |
 | 2 | [Learn R for Proteomics](https://lzy604.github.io/CARD_proteomics_onboarding/learn-r.html) | Build R, data-wrangling, visualization, and biomedical-analysis skills. |
 | 3 | [Learn Proteomics](https://lzy604.github.io/CARD_proteomics_onboarding/learn-proteomics.html) | Understand DIA, DDA, peptides, protein groups, FDR, and QC. |
@@ -23,7 +24,7 @@ Welcome to the Proteomics Group dry-lab onboarding handbook. This repository hel
 ## Page outline
 
 ```text
-Proteomics Dry-Lab Onboarding
+CARD Proteomics Onboarding
 ├── Start here
 │   └── First-week dry-lab path
 ├── 1. NIH HPC / Biowulf
@@ -33,7 +34,7 @@ Proteomics Dry-Lab Onboarding
 ├── 2. Learn R for proteomics
 │   ├── Beginner R resources
 │   ├── Biomedical data analysis
-│   └── R Markdown reports
+│   └── Quarto reports
 ├── 3. Learn proteomics
 │   ├── Proteomics basics
 │   ├── DDA versus DIA
@@ -58,9 +59,9 @@ Proteomics Dry-Lab Onboarding
 
 ## Edit the handbook and publish GitHub Pages
 
-1. Edit the appropriate `.Rmd` page in [`rmarkdown/`](rmarkdown/).
-2. In RStudio, run `rmarkdown::render_site("rmarkdown")` from the repository root.
-3. Commit the updated source files and the generated `docs/` HTML files.
-4. In GitHub repository settings, enable **Pages** from the `main` branch and `/docs` folder.
+1. Edit the appropriate `.qmd` page in [`quarto/`](quarto/).
+2. From the repository root, run `quarto render quarto` (or click **Render Website** in RStudio).
+3. Review the generated website in `docs/`.
+4. Commit the updated Quarto source files and generated `docs/` files, then push to `main`.
 
-The module links above open the rendered GitHub Pages website. The `.Rmd` files in `rmarkdown/` remain the editable source files.
+GitHub Pages publishes the `docs/` folder. The older `rmarkdown/` source is retained temporarily as a migration fallback; new edits should be made in `quarto/`.

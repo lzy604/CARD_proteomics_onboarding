@@ -1,0 +1,26 @@
+---
+title: "Getting Started"
+---
+
+This learning path is intended for new members working on computational proteomics and downstream data analysis.
+
+## Before you begin
+
+- Request an NIH HPC/Biowulf account and access to the group project.
+- Obtain the group location for raw files and the approved FASTA database.
+- Ask your mentor which database-search workflow applies to your experiment.
+- Keep a record of commands, software versions, configurations and output paths.
+
+## First-week learning plan
+
+| Day | Goal | Practical task |
+|---|---|---|
+| 1 | Orientation | Review [proteomics fundamentals](learn-proteomics.qmd) and request access. |
+| 2 | Computing | Follow [Biowulf basics](biowulf.qmd), submit a practice job and review [R resources](learn-r.qmd). |
+| 3 | Primary processing | Review [database search](database-search.qmd) and run an appropriate practice search. |
+| 4 | Downstream analysis | Review QC and follow the [ProtPipe workflow](protpipe.qmd). |
+| 5 | Review | Compare available outputs and document issues using [troubleshooting](troubleshooting.qmd). |
+
+## Practice data
+
+Review the [example dataset requirements](example-dataset.qmd) and confirm access and expected outputs with your mentor before starting. Raw instrument files remain on approved NIH storage.

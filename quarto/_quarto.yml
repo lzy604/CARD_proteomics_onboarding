@@ -1,0 +1,65 @@
+project:
+  type: website
+  output-dir: ../docs
+  resources:
+    - .nojekyll
+
+website:
+  title: "CARD Proteomics Onboarding"
+  site-url: https://lzy604.github.io/CARD_proteomics_onboarding/
+  search: true
+  navbar:
+    background: "#19384f"
+    foreground: "#ffffff"
+    left:
+      - text: Home
+        href: index.qmd
+      - text: Onboarding
+        href: onboarding.qmd
+      - text: Fundamentals
+        href: learn-proteomics.qmd
+      - text: Workflows
+        href: database-search.qmd
+      - text: Software
+        href: protpipe.qmd
+      - text: Resources
+        href: example-dataset.qmd
+    right:
+      - icon: github
+        href: https://github.com/lzy604/CARD_proteomics_onboarding
+        aria-label: GitHub repository
+  sidebar:
+    style: docked
+    collapse-level: 2
+    contents:
+      - section: Onboarding
+        contents:
+          - onboarding.qmd
+          - biowulf.qmd
+          - learn-r.qmd
+      - section: Fundamentals
+        contents:
+          - learn-proteomics.qmd
+      - section: Workflows
+        contents:
+          - database-search.qmd
+          - spectronaut-directdia.qmd
+      - section: Software
+        contents:
+          - protpipe.qmd
+      - section: Resources
+        contents:
+          - example-dataset.qmd
+          - troubleshooting.qmd
+  page-footer:
+    center: 'Maintained by Ziyi Li, Ph.D. · CARD · [Contact](mailto:liz36@nih.gov)'
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+    toc-depth: 2
+    code-copy: true
+    code-fold: false
+    smooth-scroll: true

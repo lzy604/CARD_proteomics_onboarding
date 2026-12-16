@@ -1,0 +1,515 @@
+[
+  {
+    "objectID": "biowulf.html",
+    "href": "biowulf.html",
+    "title": "Biowulf Basics",
+    "section": "",
+    "text": "Request an NIH HPC account and group allocation before starting. Follow the official NIH HPC account instructions. The account-request form is available only from the NIH network or VPN, and account approval requires your PI and the appropriate sponsoring information.\n\n\n\n\n\n\nIndividual accounts only. NIH HPC does not allow shared accounts or shared passwords. Keep your own account, SSH setup, and access approval current.",
+    "crumbs": [
+      "Home",
+      "Onboarding",
+      "Biowulf Basics"
+    ]
+  },
+  {
+    "objectID": "biowulf.html#access-and-login",
+    "href": "biowulf.html#access-and-login",
+    "title": "Biowulf Basics",
+    "section": "",
+    "text": "Request an NIH HPC account and group allocation before starting. Follow the official NIH HPC account instructions. The account-request form is available only from the NIH network or VPN, and account approval requires your PI and the appropriate sponsoring information.\n\n\n\n\n\n\nIndividual accounts only. NIH HPC does not allow shared accounts or shared passwords. Keep your own account, SSH setup, and access approval current.",
+    "crumbs": [
+      "Home",
+      "Onboarding",
+      "Biowulf Basics"
+    ]
+  },
+  {
+    "objectID": "biowulf.html#file-systems",
+    "href": "biowulf.html#file-systems",
+    "title": "Biowulf Basics",
+    "section": "File systems",
+    "text": "File systems\nUse the group-approved project and scratch locations. Keep raw files, databases, scripts, intermediate files, and final results in clearly named directories. Do not run intensive analyses on a login node.",
+    "crumbs": [
+      "Home",
+      "Onboarding",
+      "Biowulf Basics"
+    ]
+  },
+  {
+    "objectID": "biowulf.html#slurm-basics",
+    "href": "biowulf.html#slurm-basics",
+    "title": "Biowulf Basics",
+    "section": "SLURM basics",
+    "text": "SLURM basics\nSLURM schedules batch jobs on compute nodes. Every job script should record the resources requested, software version, input paths, output path, and analysis command.\n#!/bin/bash\n#SBATCH --job-name=proteomics-test\n#SBATCH --cpus-per-task=8\n#SBATCH --mem=32g\n#SBATCH --time=04:00:00\n#SBATCH --output=logs/%x-%j.out\n\nmodule load &lt;approved-software-module&gt;\n&lt;analysis-command&gt;\n\n\n\n\n\n\nReplace placeholders with group-approved modules and paths. Save the SLURM job ID and output log for every analysis.",
+    "crumbs": [
+      "Home",
+      "Onboarding",
+      "Biowulf Basics"
+    ]
+  },
+  {
+    "objectID": "biowulf.html#before-submitting-a-full-analysis",
+    "href": "biowulf.html#before-submitting-a-full-analysis",
+    "title": "Biowulf Basics",
+    "section": "Before submitting a full analysis",
+    "text": "Before submitting a full analysis\n\nConfirm the file paths and file names.\nTest a small subset of raw files.\nInspect the log and output files.\nScale to the full dataset only after the test finishes correctly.",
+    "crumbs": [
+      "Home",
+      "Onboarding",
+      "Biowulf Basics"
+    ]
+  },
+  {
+    "objectID": "protpipe.html",
+    "href": "protpipe.html",
+    "title": "ProtPipe",
+    "section": "",
+    "text": "ProtPipe provides a consistent downstream-analysis workflow for processed proteomics results.",
+    "crumbs": [
+      "Home",
+      "Software",
+      "ProtPipe"
+    ]
+  },
+  {
+    "objectID": "protpipe.html#inputs",
+    "href": "protpipe.html#inputs",
+    "title": "ProtPipe",
+    "section": "Inputs",
+    "text": "Inputs\n\nValidated search output\nSample metadata and comparison plan\nGroup configuration template",
+    "crumbs": [
+      "Home",
+      "Software",
+      "ProtPipe"
+    ]
+  },
+  {
+    "objectID": "protpipe.html#workflow",
+    "href": "protpipe.html#workflow",
+    "title": "ProtPipe",
+    "section": "Workflow",
+    "text": "Workflow\n\nCopy the example configuration rather than starting from an empty file.\nUpdate only sample annotations, input paths, and the analysis-specific settings.\nSubmit the group-approved script on Biowulf.\nReview QC, normalized quantitative tables, figures, and analysis reports.\n\n\n\n\n\n\n\nKeep the configuration file with the output. It is the record of how the analysis was produced.",
+    "crumbs": [
+      "Home",
+      "Software",
+      "ProtPipe"
+    ]
+  },
+  {
+    "objectID": "protpipe.html#add-to-this-page",
+    "href": "protpipe.html#add-to-this-page",
+    "title": "ProtPipe",
+    "section": "Add to this page",
+    "text": "Add to this page\nInclude your group’s ProtPipe installation location, configuration template, example command, expected outputs, and a small example analysis.",
+    "crumbs": [
+      "Home",
+      "Software",
+      "ProtPipe"
+    ]
+  },
+  {
+    "objectID": "troubleshooting.html",
+    "href": "troubleshooting.html",
+    "title": "Troubleshooting",
+    "section": "",
+    "text": "Save these details:\n\nExact command or SLURM script\nJob ID and complete log file\nSoftware and database version\nInput and output paths\nExact error message",
+    "crumbs": [
+      "Home",
+      "Resources",
+      "Troubleshooting"
+    ]
+  },
+  {
+    "objectID": "troubleshooting.html#before-asking-for-help",
+    "href": "troubleshooting.html#before-asking-for-help",
+    "title": "Troubleshooting",
+    "section": "",
+    "text": "Save these details:\n\nExact command or SLURM script\nJob ID and complete log file\nSoftware and database version\nInput and output paths\nExact error message",
+    "crumbs": [
+      "Home",
+      "Resources",
+      "Troubleshooting"
+    ]
+  },
+  {
+    "objectID": "troubleshooting.html#common-checks",
+    "href": "troubleshooting.html#common-checks",
+    "title": "Troubleshooting",
+    "section": "Common checks",
+    "text": "Common checks\n\n\n\n\n\n\n\nProblem area\nCheck first\n\n\n\n\nBiowulf job fails\nResource request, job log, quota, module, and paths\n\n\nNo input files found\nFile names, directory path, read permission, and sample sheet\n\n\nSearch output looks wrong\nFASTA version, parameters, FDR, and raw-file assignment\n\n\nDownstream analysis fails\nRequired columns, metadata names, configuration path, and input-output match",
+    "crumbs": [
+      "Home",
+      "Resources",
+      "Troubleshooting"
+    ]
+  },
+  {
+    "objectID": "troubleshooting.html#who-to-contact",
+    "href": "troubleshooting.html#who-to-contact",
+    "title": "Troubleshooting",
+    "section": "Who to contact",
+    "text": "Who to contact\nContact Ziyi Li, Ph.D., Senior Biomedical Data Scientist / Senior Proteomics Data Specialist, at liz36@nih.gov.",
+    "crumbs": [
+      "Home",
+      "Resources",
+      "Troubleshooting"
+    ]
+  },
+  {
+    "objectID": "database-search.html",
+    "href": "database-search.html",
+    "title": "Database Search",
+    "section": "",
+    "text": "All searches should use the group-approved FASTA database and documented software settings. Record database version, tool version, parameters, sample sheet, command, and output directory.",
+    "crumbs": [
+      "Home",
+      "Workflows",
+      "Database Search"
+    ]
+  },
+  {
+    "objectID": "database-search.html#spectronaut",
+    "href": "database-search.html#spectronaut",
+    "title": "Database Search",
+    "section": "Spectronaut",
+    "text": "Spectronaut\n\nInputs\n\nRaw files\nGroup-approved human FASTA plus resources/fasta/Universal_Contaminants_381.fasta, and, where applicable, a spectral library\nSample metadata\n\n\n\nChecklist\n\nConfirm raw-file names match the sample sheet.\nStart from the validated group settings template.\nRun a small representative subset first.\nReview identification, quantification, and QC reports before full-scale analysis.\n\n\n\nGroup-specific command\nAdd the approved Spectronaut module/container, script, FASTA path, and output convention here.\nFor the step-by-step library-free workflow, follow the Spectronaut DirectDIA protocol.",
+    "crumbs": [
+      "Home",
+      "Workflows",
+      "Database Search"
+    ]
+  },
+  {
+    "objectID": "database-search.html#dia-nn",
+    "href": "database-search.html#dia-nn",
+    "title": "Database Search",
+    "section": "DIA-NN",
+    "text": "DIA-NN\n\nHands-on Biowulf tutorial\nFollow the group’s How to Run DIA-NN on Biowulf guide for the detailed environment-specific workflow. Use it together with the group-approved FASTA, configuration, and storage paths.\n\n\nLibrary-free workflow\nUse the documented human-plus-contaminants FASTA database and parameters appropriate for the instrument and digestion protocol. Review precursor and protein-level FDR settings before running.\ndiann --fasta &lt;approved_database.fasta&gt; \\\n  --f &lt;raw_file_1&gt; --f &lt;raw_file_2&gt; \\\n  --out &lt;output_directory&gt;/report.tsv \\\n  &lt;lab-approved-parameters&gt;\n\n\nBefore accepting results\n\nConfirm the expected report and QC files were produced.\nInspect identification numbers and retention-time behavior.\nCheck that the sample names and output location are correct.\nKeep the exact command and log with the result files.",
+    "crumbs": [
+      "Home",
+      "Workflows",
+      "Database Search"
+    ]
+  },
+  {
+    "objectID": "example-dataset.html",
+    "href": "example-dataset.html",
+    "title": "Example Dataset",
+    "section": "",
+    "text": "The group provides a protected practice dataset so new members can run the same analysis and compare their results with an expected output.",
+    "crumbs": [
+      "Home",
+      "Resources",
+      "Example Dataset"
+    ]
+  },
+  {
+    "objectID": "example-dataset.html#recommended-exercise",
+    "href": "example-dataset.html#recommended-exercise",
+    "title": "Example Dataset",
+    "section": "Recommended exercise",
+    "text": "Recommended exercise\n\nCopy the practice files to your approved working space.\nRun the documented DIA-NN or Spectronaut test workflow.\nCompare the key output files with the expected results.\nRun the corresponding ProtPipe configuration.\nDiscuss unexpected QC results with your mentor.\n\n\n\n\n\n\n\nDo not store raw instrument files in GitHub. Store them on approved institutional or Biowulf storage, then link to the location from this page.",
+    "crumbs": [
+      "Home",
+      "Resources",
+      "Example Dataset"
+    ]
+  },
+  {
+    "objectID": "spectronaut-directdia.html",
+    "href": "spectronaut-directdia.html",
+    "title": "Spectronaut DirectDIA Protocol",
+    "section": "",
+    "text": "This protocol is for library-free DIA analysis in Spectronaut. DirectDIA builds a project-specific library from the DIA runs and then uses it for targeted analysis of those same runs. Confirm the approved Spectronaut version and site-specific compute procedure before beginning.",
+    "crumbs": [
+      "Home",
+      "Workflows",
+      "Spectronaut DirectDIA Protocol"
+    ]
+  },
+  {
+    "objectID": "spectronaut-directdia.html#prepare-inputs",
+    "href": "spectronaut-directdia.html#prepare-inputs",
+    "title": "Spectronaut DirectDIA Protocol",
+    "section": "1. Prepare inputs",
+    "text": "1. Prepare inputs\nBefore creating an analysis, confirm that you have:\n\nDIA raw files in a Spectronaut-supported format.\nA tabular sample sheet with unique run names, sample IDs, conditions, and biological replicates.\nA human reference-proteome FASTA and the 381-entry Universal Contaminants FASTA supplied with this handbook, including version/date in the file names and analysis notes.\nThe approved settings schema for the experiment, if your group maintains one.\nA project directory with separate raw/, results/, logs/, and reports/ locations.\n\n\n\n\n\n\n\nDo not start with all files. First run a representative subset and check its output. This catches file, database, and settings problems before using substantial compute time.",
+    "crumbs": [
+      "Home",
+      "Workflows",
+      "Spectronaut DirectDIA Protocol"
+    ]
+  },
+  {
+    "objectID": "spectronaut-directdia.html#create-the-directdia-analysis",
+    "href": "spectronaut-directdia.html#create-the-directdia-analysis",
+    "title": "Spectronaut DirectDIA Protocol",
+    "section": "2. Create the DirectDIA analysis",
+    "text": "2. Create the DirectDIA analysis\nIn Spectronaut’s Analysis Perspective:\n\nSelect Set up a directDIA Analysis.\nGive the analysis a descriptive, versioned name, for example ProjectName_directDIA_v1.\nAdd the DIA run files. Confirm that every displayed run name matches the sample sheet.\nAdd the two FASTA files described below: first the approved Human FASTA, then Universal_Contaminants_381.fasta. Record both full file names in the analysis notebook or README.\nSelect the approved search and analysis settings schema. If no approved schema exists, start from the current default/factory schema and document every change.\nAdd conditions and replicates in the experimental-design editor if differential analysis or post-analysis processing is planned.\nReview the setup summary carefully, then save the experiment before starting it.",
+    "crumbs": [
+      "Home",
+      "Workflows",
+      "Spectronaut DirectDIA Protocol"
+    ]
+  },
+  {
+    "objectID": "spectronaut-directdia.html#human-and-contaminant-fasta-files",
+    "href": "spectronaut-directdia.html#human-and-contaminant-fasta-files",
+    "title": "Spectronaut DirectDIA Protocol",
+    "section": "Human and contaminant FASTA files",
+    "text": "Human and contaminant FASTA files\nFor a standard human-proteome search, add these two files separately in the DirectDIA setup wizard:\n\nHuman FASTA: the group-approved release of the UniProt human reference proteome (UP000005640).\nContaminants FASTA: the handbook’s 381-entry Universal Contaminants FASTA, resources/fasta/Universal_Contaminants_381.fasta.\n\nIn Spectronaut, click Add FASTA once for the Human FASTA and click Add FASTA again for the Universal Contaminants FASTA. Confirm that both names appear in the selected-database list before continuing.\nSave the UniProt release/date, source URLs, checksums, and both exact file names with the analysis. Do not download a FASTA from an unrecorded source or overwrite an earlier database file.\n\n\n\n\n\n\nConfirm the database with the project lead. Some projects use canonical sequences only, whereas others include reviewed isoforms. Use one documented choice consistently across all samples being compared. The contaminants FASTA is from Frankenfield AM, Ni J, Ahmed M, and Hao L, Journal of Proteome Research (2022), doi: 10.1021/acs.jproteome.2c00145.",
+    "crumbs": [
+      "Home",
+      "Workflows",
+      "Spectronaut DirectDIA Protocol"
+    ]
+  },
+  {
+    "objectID": "spectronaut-directdia.html#review-the-settings-before-running",
+    "href": "spectronaut-directdia.html#review-the-settings-before-running",
+    "title": "Spectronaut DirectDIA Protocol",
+    "section": "3. Review the settings before running",
+    "text": "3. Review the settings before running\nThe group lead should confirm these settings for each experiment:\n\n\n\n\n\n\n\nSetting area\nConfirm\n\n\n\n\nDigestion\nEnzyme, missed cleavages, peptide-length limits, and protein N-terminal handling match sample preparation.\n\n\nModifications\nFixed and variable modifications match the protocol; do not add exploratory modifications without documenting why.\n\n\nSearch\nPrecursor/fragment mass accuracy and instrument settings are appropriate for the acquisition method.\n\n\nIdentification confidence\nPeptide/precursor/protein FDR thresholds follow the group standard.\n\n\nQuantification\nCross-run normalization, interference correction, and filtering are appropriate and documented.\n\n\nReporting\nInclude the reports needed for QC, downstream ProtPipe input, and a record of settings.",
+    "crumbs": [
+      "Home",
+      "Workflows",
+      "Spectronaut DirectDIA Protocol"
+    ]
+  },
+  {
+    "objectID": "spectronaut-directdia.html#run-on-the-approved-compute-environment",
+    "href": "spectronaut-directdia.html#run-on-the-approved-compute-environment",
+    "title": "Spectronaut DirectDIA Protocol",
+    "section": "4. Run on the approved compute environment",
+    "text": "4. Run on the approved compute environment\nUse the group-approved Spectronaut installation and job-submission procedure. Spectronaut licenses, executable locations, and supported operating environments vary, so do not copy a command from another project without confirming it locally.\nRecord:\n\nSpectronaut version and license environment.\nJob ID, host/compute environment, start and finish times.\nInput directory, FASTA path, settings schema, and output directory.\nThe exact command or saved experiment configuration.",
+    "crumbs": [
+      "Home",
+      "Workflows",
+      "Spectronaut DirectDIA Protocol"
+    ]
+  },
+  {
+    "objectID": "spectronaut-directdia.html#check-results-before-downstream-analysis",
+    "href": "spectronaut-directdia.html#check-results-before-downstream-analysis",
+    "title": "Spectronaut DirectDIA Protocol",
+    "section": "5. Check results before downstream analysis",
+    "text": "5. Check results before downstream analysis\nAfter a successful run, inspect:\n\nThe job log for warnings and failed run files.\nIdentification counts across runs; unusually low counts may indicate a file or settings problem.\nRetention-time alignment and other run-level QC summaries.\nMissingness, intensity distributions, and sample clustering/PCA.\nExperimental-design labels and the exported report column names.\n\nOnly proceed to ProtPipe or other downstream analysis after the group lead agrees that the QC is acceptable.",
+    "crumbs": [
+      "Home",
+      "Workflows",
+      "Spectronaut DirectDIA Protocol"
+    ]
+  },
+  {
+    "objectID": "spectronaut-directdia.html#archive-the-analysis",
+    "href": "spectronaut-directdia.html#archive-the-analysis",
+    "title": "Spectronaut DirectDIA Protocol",
+    "section": "6. Archive the analysis",
+    "text": "6. Archive the analysis\nSave the final settings schema, run/sample mapping, FASTA copy or checksum, logs, and report exports alongside the results. Where permitted, also save the DirectDIA search archive so the analysis can be revisited without reconstructing the setup.",
+    "crumbs": [
+      "Home",
+      "Workflows",
+      "Spectronaut DirectDIA Protocol"
+    ]
+  },
+  {
+    "objectID": "spectronaut-directdia.html#reference",
+    "href": "spectronaut-directdia.html#reference",
+    "title": "Spectronaut DirectDIA Protocol",
+    "section": "Reference",
+    "text": "Reference\nFor software-specific details, use the current Spectronaut user manual. The manual describes DirectDIA as a library-free workflow that starts from DIA files and a FASTA database, then guides the user through run selection, database assignment, settings, experimental design, and final setup review.",
+    "crumbs": [
+      "Home",
+      "Workflows",
+      "Spectronaut DirectDIA Protocol"
+    ]
+  },
+  {
+    "objectID": "index.html#learning-analysis",
+    "href": "index.html#learning-analysis",
+    "title": "CARD Proteomics Onboarding",
+    "section": "Learning & analysis",
+    "text": "Learning & analysis\n\n\nGetting started\nSet up your computing environment and follow a practical first-week learning plan.\n\n\nProteomics fundamentals\nUnderstand DDA, DIA, identification and quantitative data structures.\n\n\nComputing & programming\nLearn NIH HPC, SLURM and R for proteomics.\n\n\nPrimary data processing\nExplore DIA-NN, database selection and Spectronaut DirectDIA.\n\n\nDownstream analysis & software\nExplore ProtPipe and resources for reproducible quantitative analysis.\n\n\nPractice & troubleshooting\nReview practice data requirements and common troubleshooting steps."
+  },
+  {
+    "objectID": "index.html#platform-resources",
+    "href": "index.html#platform-resources",
+    "title": "CARD Proteomics Onboarding",
+    "section": "Platform resources",
+    "text": "Platform resources\n\n\nMass spectrometry\nCurrent tutorials: DIA-NN, Spectronaut and ProtPipe.\n\n\nSomaScan · Olink · NULISA\nPlanned platform-specific tutorials. Content is not yet available."
+  },
+  {
+    "objectID": "index.html#about-this-resource",
+    "href": "index.html#about-this-resource",
+    "title": "CARD Proteomics Onboarding",
+    "section": "About this resource",
+    "text": "About this resource\nThis handbook focuses on dry-lab proteomics data science. It does not cover sample preparation or instrument operation. Keep raw data and restricted project information on approved storage.\nMaintained by Ziyi Li, Ph.D., Senior Biomedical Data Scientist / Senior Proteomics Data Specialist, CARD, NIH. Contact."
+  },
+  {
+    "objectID": "onboarding.html",
+    "href": "onboarding.html",
+    "title": "Getting Started",
+    "section": "",
+    "text": "This learning path is intended for new members working on computational proteomics and downstream data analysis.",
+    "crumbs": [
+      "Home",
+      "Onboarding",
+      "Getting Started"
+    ]
+  },
+  {
+    "objectID": "onboarding.html#before-you-begin",
+    "href": "onboarding.html#before-you-begin",
+    "title": "Getting Started",
+    "section": "Before you begin",
+    "text": "Before you begin\n\nRequest an NIH HPC/Biowulf account and access to the group project.\nObtain the group location for raw files and the approved FASTA database.\nAsk your mentor which database-search workflow applies to your experiment.\nKeep a record of commands, software versions, configurations and output paths.",
+    "crumbs": [
+      "Home",
+      "Onboarding",
+      "Getting Started"
+    ]
+  },
+  {
+    "objectID": "onboarding.html#first-week-learning-plan",
+    "href": "onboarding.html#first-week-learning-plan",
+    "title": "Getting Started",
+    "section": "First-week learning plan",
+    "text": "First-week learning plan\n\n\n\nDay\nGoal\nPractical task\n\n\n\n\n1\nOrientation\nReview proteomics fundamentals and request access.\n\n\n2\nComputing\nFollow Biowulf basics, submit a practice job and review R resources.\n\n\n3\nPrimary processing\nReview database search and run an appropriate practice search.\n\n\n4\nDownstream analysis\nReview QC and follow the ProtPipe workflow.\n\n\n5\nReview\nCompare available outputs and document issues using troubleshooting.",
+    "crumbs": [
+      "Home",
+      "Onboarding",
+      "Getting Started"
+    ]
+  },
+  {
+    "objectID": "onboarding.html#practice-data",
+    "href": "onboarding.html#practice-data",
+    "title": "Getting Started",
+    "section": "Practice data",
+    "text": "Practice data\nReview the example dataset requirements and confirm access and expected outputs with your mentor before starting. Raw instrument files remain on approved NIH storage.",
+    "crumbs": [
+      "Home",
+      "Onboarding",
+      "Getting Started"
+    ]
+  },
+  {
+    "objectID": "learn-r.html",
+    "href": "learn-r.html",
+    "title": "Learn R for Proteomics",
+    "section": "",
+    "text": "R is useful throughout a proteomics project: importing quantitative tables, checking data quality, making figures, testing hypotheses, and creating reproducible reports. Learn the language alongside real biomedical data rather than in isolation.",
+    "crumbs": [
+      "Home",
+      "Onboarding",
+      "Learn R for Proteomics"
+    ]
+  },
+  {
+    "objectID": "learn-r.html#recommended-learning-path",
+    "href": "learn-r.html#recommended-learning-path",
+    "title": "Learn R for Proteomics",
+    "section": "Recommended learning path",
+    "text": "Recommended learning path\n\n1. Start with the R basics\nNCI BTEP: Introductory R for Novices is the recommended starting point for learners new to R. It introduces R/RStudio, R objects, vectors, data structures, importing data, and data frames. The course is designed for beginners and includes material for working with R on Biowulf.\nAfter completing the introductory material, use R for Data Science to practice data import, transformation, visualization, and reproducible workflows. Focus first on the chapters about data visualization, workflow basics, data transformation, and Quarto/R Markdown.\n\n\n2. Learn R in a biomedical context\nBioconductor Training provides hands-on courses and workshops for R-based biomedical and bioinformatics analysis. It is particularly helpful once you are comfortable with data frames and basic plotting.\nIntroduction to Bioinformatics and Computational Biology is a broader course from Shirley Liu’s group. We strongly recommend completing its labs; the companion 2021 STAT115 playlist provides the associated video lectures.\n\n\n3. Apply R to our proteomics workflow\nProtPipe2 documentation demonstrates the downstream analysis and visualization tasks that we use in proteomics, including QC, normalization, imputation, statistical testing, heatmaps, volcano plots, and PCA.\nThe ProtPipe GitHub repository is useful once you are ready to understand the code and workflow structure. It includes an example pipeline that accepts DIA-NN or Spectronaut protein-abundance output and generates QC reports, analyses, and visualizations.\n\n\n\n\n\n\nSuggested order: complete the BTEP R course; work through selected R for Data Science chapters; finish the Bioinformatics and Computational Biology labs; then use ProtPipe with the group’s example proteomics dataset.",
+    "crumbs": [
+      "Home",
+      "Onboarding",
+      "Learn R for Proteomics"
+    ]
+  },
+  {
+    "objectID": "learn-r.html#skills-to-practice",
+    "href": "learn-r.html#skills-to-practice",
+    "title": "Learn R for Proteomics",
+    "section": "Skills to practice",
+    "text": "Skills to practice\nUse a small copy of the practice dataset to learn how to:\n\nRead a CSV or TSV result table into R.\nCheck sample names, missing values, and basic summary statistics.\nMake a PCA plot, boxplot, heatmap, and volcano plot.\nJoin protein-level results to sample metadata.\nWrite a short Quarto report that records the code and figures.",
+    "crumbs": [
+      "Home",
+      "Onboarding",
+      "Learn R for Proteomics"
+    ]
+  },
+  {
+    "objectID": "learn-r.html#extra-practice-option",
+    "href": "learn-r.html#extra-practice-option",
+    "title": "Learn R for Proteomics",
+    "section": "Extra practice option",
+    "text": "Extra practice option\nPosit Cloud Primers offers browser-based practice exercises. It is optional, but useful if you prefer guided interactive lessons before working in a local RStudio session or on Biowulf.",
+    "crumbs": [
+      "Home",
+      "Onboarding",
+      "Learn R for Proteomics"
+    ]
+  },
+  {
+    "objectID": "learn-r.html#when-to-ask-for-help",
+    "href": "learn-r.html#when-to-ask-for-help",
+    "title": "Learn R for Proteomics",
+    "section": "When to ask for help",
+    "text": "When to ask for help\nBring the R script or Quarto file, the exact error message, a small non-sensitive example of the input table, and the R/package versions you used.",
+    "crumbs": [
+      "Home",
+      "Onboarding",
+      "Learn R for Proteomics"
+    ]
+  },
+  {
+    "objectID": "learn-proteomics.html",
+    "href": "learn-proteomics.html",
+    "title": "Learn Proteomics",
+    "section": "",
+    "text": "Mass spectrometry measures peptide signals that can be matched to protein sequences. A typical analysis moves from raw instrument files to identified peptides, then protein groups, quantified values, and biological interpretation.",
+    "crumbs": [
+      "Home",
+      "Fundamentals",
+      "Learn Proteomics"
+    ]
+  },
+  {
+    "objectID": "learn-proteomics.html#proteomics-basics",
+    "href": "learn-proteomics.html#proteomics-basics",
+    "title": "Learn Proteomics",
+    "section": "",
+    "text": "Mass spectrometry measures peptide signals that can be matched to protein sequences. A typical analysis moves from raw instrument files to identified peptides, then protein groups, quantified values, and biological interpretation.",
+    "crumbs": [
+      "Home",
+      "Fundamentals",
+      "Learn Proteomics"
+    ]
+  },
+  {
+    "objectID": "learn-proteomics.html#dda-versus-dia",
+    "href": "learn-proteomics.html#dda-versus-dia",
+    "title": "Learn Proteomics",
+    "section": "DDA versus DIA",
+    "text": "DDA versus DIA\n\n\n\n\n\n\n\n\nApproach\nBasic idea\nTypical use\n\n\n\n\nDDA\nSelects individual precursor ions for fragmentation.\nDiscovery experiments and spectral-library generation.\n\n\nDIA\nFragments all ions within sequential mass windows.\nConsistent, deep quantitative proteomics.",
+    "crumbs": [
+      "Home",
+      "Fundamentals",
+      "Learn Proteomics"
+    ]
+  },
+  {
+    "objectID": "learn-proteomics.html#concepts-to-know",
+    "href": "learn-proteomics.html#concepts-to-know",
+    "title": "Learn Proteomics",
+    "section": "Concepts to know",
+    "text": "Concepts to know\n\nFASTA: protein-sequence database used for peptide identification.\nSpectral library: reference collection of observed peptide spectra.\nFDR: estimated false discovery rate; a measure used to control confidence.\nQC: quality-control checks that identify problems before interpretation.\nProtein inference: grouping peptide evidence into protein-level results.",
+    "crumbs": [
+      "Home",
+      "Fundamentals",
+      "Learn Proteomics"
+    ]
+  },
+  {
+    "objectID": "learn-proteomics.html#software-concepts",
+    "href": "learn-proteomics.html#software-concepts",
+    "title": "Learn Proteomics",
+    "section": "Software concepts",
+    "text": "Software concepts\nSpectronaut supports DIA processing with a graphical workflow and report exports. DIA-NN is a fast command-line tool that supports library-free DIA analysis. Both require documented settings, an approved FASTA database, and quality-control review.",
+    "crumbs": [
+      "Home",
+      "Fundamentals",
+      "Learn Proteomics"
+    ]
+  }
+]

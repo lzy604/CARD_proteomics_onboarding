@@ -1,0 +1,67 @@
+---
+title: "CARD Proteomics Onboarding"
+page-layout: full
+sidebar: false
+toc: false
+title-block-style: none
+---
+
+::: {.hero}
+::: {.eyebrow}
+COMPUTATIONAL PROTEOMICS
+:::
+
+# CARD Proteomics Onboarding
+
+Practical onboarding, computational workflows, and reproducible proteomics data analysis.
+
+[Get started →](onboarding.qmd){.hero-button} [Explore workflows](database-search.qmd){.hero-secondary}
+:::
+
+## Learning & analysis
+
+::: {.hub-grid}
+::: {.hub-card}
+### [Getting started](onboarding.qmd)
+Set up your computing environment and follow a practical first-week learning plan.
+:::
+::: {.hub-card}
+### [Proteomics fundamentals](learn-proteomics.qmd)
+Understand DDA, DIA, identification and quantitative data structures.
+:::
+::: {.hub-card}
+### [Computing & programming](biowulf.qmd)
+Learn NIH HPC, SLURM and [R for proteomics](learn-r.qmd).
+:::
+::: {.hub-card}
+### [Primary data processing](database-search.qmd)
+Explore DIA-NN, database selection and [Spectronaut DirectDIA](spectronaut-directdia.qmd).
+:::
+::: {.hub-card}
+### [Downstream analysis & software](protpipe.qmd)
+Explore ProtPipe and resources for reproducible quantitative analysis.
+:::
+::: {.hub-card}
+### [Practice & troubleshooting](example-dataset.qmd)
+Review practice data requirements and [common troubleshooting steps](troubleshooting.qmd).
+:::
+:::
+
+## Platform resources
+
+::: {.hub-grid}
+::: {.hub-card}
+### [Mass spectrometry](database-search.qmd)
+Current tutorials: DIA-NN, Spectronaut and ProtPipe.
+:::
+::: {.hub-card .planned}
+### SomaScan · Olink · NULISA
+Planned platform-specific tutorials. Content is not yet available.
+:::
+:::
+
+## About this resource
+
+This handbook focuses on dry-lab proteomics data science. It does not cover sample preparation or instrument operation. Keep raw data and restricted project information on approved storage.
+
+Maintained by **Ziyi Li, Ph.D.**, Senior Biomedical Data Scientist / Senior Proteomics Data Specialist, CARD, NIH. [Contact](mailto:liz36@nih.gov).
