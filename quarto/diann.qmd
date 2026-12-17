@@ -1,0 +1,46 @@
+---
+title: DIA-NN
+---
+
+[Database Search & Quantification](database-search.qmd) · Step 3 of 6
+
+## Availability at CARD
+
+- **Biowulf (HPC):** SLURM-based batch processing.
+- **CARD Lab Workstations:** PC1–PC5.
+
+On a lab PC, use the installed DIA-NN release and approved project settings. Confirm the version, resource availability and output directory before processing. For Biowulf, follow the group-specific guide below.
+
+## Biowulf tutorial
+
+Follow the group's **[How to Run DIA-NN on Biowulf](https://colossal-caper-1cd.notion.site/How-to-Run-DIANN-on-Biowolf-15fba19442768071ae0ff24d3a13e437)** guide for the detailed environment-specific workflow. Use it together with the group-approved FASTA, configuration and storage paths.
+
+## Library-free workflow
+
+Use the documented human-plus-contaminants FASTA database and parameters appropriate for the instrument and digestion protocol. Review precursor- and protein-level FDR settings before running.
+
+This is a schematic command, not a tested CARD configuration. Replace placeholders with the validated command and settings for your installed version.
+
+```bash
+diann --fasta <approved_database.fasta> \
+  --f <raw_file_1> --f <raw_file_2> \
+  --out <output_directory>/report.tsv \
+  <lab-approved-parameters>
+```
+
+## Before accepting results
+
+- Confirm the expected report and QC files were produced.
+- Inspect identification numbers and retention-time behavior.
+- Check that the sample names and output location are correct.
+- Keep the exact command and log with the result files.
+
+[Official DIA-NN documentation](https://github.com/vdemichev/DiaNN/blob/master/README.md)
+
+A tested CARD configuration and exact module or executable are not yet included in this public guide.
+
+::: {.step-nav}
+[← Database search options](database-search.qmd){.step-prev}
+
+[Understanding MS data →](ms-data.qmd){.step-next}
+:::

@@ -32,3 +32,31 @@ a { color: #246b89; }
 .ob-step h3 {margin:.25rem 0 .7rem;font-size:1.2rem;}
 .ob-step p {margin-bottom:.55rem;}
 .ob-day {font-size:.75rem;letter-spacing:.12em;font-weight:700;color:#246b89;}
+
+/* Compact navigation and workflow cards */
+.hero h2 {color:#fff;border:0;margin-top:0;}
+.sidebar-item-text {line-height:1.35;}
+.sidebar-item-section > .sidebar-item-container {margin-top:.6rem;}
+.instrument-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1rem 0 2rem;}
+.instrument-card {background:white;border:1px solid #d6e1e8;border-radius:12px;padding:1.25rem;text-align:center;display:flex;flex-direction:column;align-items:center;}
+.instrument-card p {margin:0 0 .5rem;color:#526675;font-size:.9rem;}
+.instrument-card .instrument-name {font-size:1.4rem;font-weight:700;color:#19384f;}
+.instrument-card a {text-decoration:none;}
+.instrument-card a:hover {text-decoration:underline;}
+.workflow-steps {display:grid;gap:.8rem;margin:1rem 0 2rem;}
+.workflow-step {display:flex;gap:1rem;align-items:center;border:1px solid #d6e1e8;border-radius:10px;background:#fff;padding:1rem 1.15rem;text-decoration:none;color:#19384f;}
+.workflow-step:hover,.workflow-step:focus-visible {border-color:#397ca5;background:#f2f7fa;color:#19384f;}
+.workflow-num {font-size:1.25rem;font-weight:700;color:#397ca5;flex:0 0 2.2rem;}
+.workflow-copy {min-width:0;flex:1;display:flex;flex-direction:column;gap:.2rem;}
+.workflow-copy strong {font-size:1.08rem;}
+.workflow-copy small {color:#526675;font-size:.85rem;}
+.workflow-arrow {font-size:1.3rem;color:#397ca5;}
+.protpipe-step {background:#19384f;color:#fff;border-color:#19384f;}
+.protpipe-step .workflow-num,.protpipe-step small,.protpipe-step .workflow-arrow {color:#c7e2f2;}
+.protpipe-step:hover,.protpipe-step:focus-visible {background:#254e69;color:#fff;}
+.step-nav {display:flex;justify-content:space-between;gap:1rem;align-items:stretch;border-top:1px solid #d6e1e8;padding-top:1.2rem;margin-top:2.4rem;}
+.step-nav p {margin:0;display:flex;flex:1;}
+.step-nav a {display:block;width:100%;padding:.85rem;border:1px solid #d6e1e8;border-radius:8px;text-decoration:none;font-weight:600;}
+.step-nav a:hover {background:#eff5f8;}
+.step-next {text-align:right;}
+@media(max-width:650px){.instrument-grid{grid-template-columns:1fr;}.step-nav{flex-direction:column;}.step-next{text-align:left;}}

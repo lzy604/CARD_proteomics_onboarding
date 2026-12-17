@@ -1,50 +1,62 @@
 ---
-title: "Database Search"
+title: Database Search & Quantification
 ---
 
-All searches should use the group-approved FASTA database and documented software settings. Record database version, tool version, parameters, sample sheet, command, and output directory.
+[Mass Spectrometry](ms.qmd) · Step 3 of 6
 
-## Spectronaut
+DIA-NN and Spectronaut identify and quantify peptides and proteins from DIA mass spectrometry data. At CARD, choose the software and computing environment appropriate to your project.
 
-### Inputs
+## Choose the software
 
-- Raw files
-- Group-approved human FASTA plus `resources/fasta/Universal_Contaminants_381.fasta`, and, where applicable, a spectral library
-- Sample metadata
+::: {.hub-grid}
+::: {.hub-card}
+### [DIA-NN](diann.qmd) {#dia-nn}
 
-### Checklist
+**Biowulf (HPC)** — SLURM batch processing.
 
-1. Confirm raw-file names match the sample sheet.
-2. Start from the validated group settings template.
-3. Run a small representative subset first.
-4. Review identification, quantification, and QC reports before full-scale analysis.
+**CARD Lab Workstations** — PC1, PC2, PC3, PC4, PC5.
 
-### Group-specific command
+[Open the DIA-NN guide →](diann.qmd)
+:::
+::: {.hub-card}
+### [Spectronaut](spectronaut-directdia.qmd) {#spectronaut}
 
-Add the approved Spectronaut module/container, script, FASTA path, and output convention here.
+**CARD Lab Workstations** — PC2, PC3, PC5.
 
-For the step-by-step library-free workflow, follow the [Spectronaut DirectDIA protocol](spectronaut-directdia.qmd).
+Local Windows-based processing at CARD.
 
-## DIA-NN
+[Open the Spectronaut guide →](spectronaut-directdia.qmd)
+:::
+:::
 
-### Hands-on Biowulf tutorial
+## Availability at CARD
 
-Follow the group's **[How to Run DIA-NN on Biowulf](https://colossal-caper-1cd.notion.site/How-to-Run-DIANN-on-Biowolf-15fba19442768071ae0ff24d3a13e437)** guide for the detailed environment-specific workflow. Use it together with the group-approved FASTA, configuration, and storage paths.
+| Computing environment | DIA-NN | Spectronaut |
+|---|:---:|:---:|
+| Biowulf (HPC) | ✓ | — |
+| CARD PC1 | ✓ | — |
+| CARD PC2 | ✓ | ✓ |
+| CARD PC3 | ✓ | ✓ |
+| CARD PC4 | ✓ | — |
+| CARD PC5 | ✓ | ✓ |
 
-### Library-free workflow
+Confirm this deployment table with the group before relying on it; installed versions, licenses and workstation availability can change.
 
-Use the documented human-plus-contaminants FASTA database and parameters appropriate for the instrument and digestion protocol. Review precursor and protein-level FDR settings before running.
+## Required inputs and records
 
-```bash
-diann --fasta <approved_database.fasta> \
-  --f <raw_file_1> --f <raw_file_2> \
-  --out <output_directory>/report.tsv \
-  <lab-approved-parameters>
-```
+- Raw MS files and matching sample metadata.
+- Group-approved human FASTA plus the [381-entry Universal Contaminants FASTA](https://github.com/lzy604/CARD_proteomics_onboarding/blob/main/resources/fasta/Universal_Contaminants_381.fasta), and a spectral library if applicable.
+- Version-matched settings for the instrument and experiment.
+- Approved output and log locations.
 
-### Before accepting results
+Record software version, FASTA release and checksum, enzyme, modifications, acquisition method, library strategy, FDR settings, raw-file names, configuration, output path and logs.
 
-- Confirm the expected report and QC files were produced.
-- Inspect identification numbers and retention-time behavior.
-- Check that the sample names and output location are correct.
-- Keep the exact command and log with the result files.
+## Output
+
+Preserve the original quantification report and QC information. Continue to [Understanding MS Data](ms-data.qmd) and then the applicable [ProtPipe workflow](protpipe.qmd).
+
+::: {.step-nav}
+[← LC-MS/MS acquisition](ms-acquisition.qmd){.step-prev}
+
+[Understanding MS data →](ms-data.qmd){.step-next}
+:::

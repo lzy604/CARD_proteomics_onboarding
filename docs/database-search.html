@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Database Search – CARD Proteomics Onboarding</title>
+<title>Database Search &amp; Quantification – CARD Proteomics Onboarding</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -22,41 +22,6 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
-}
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -129,28 +94,43 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="./index.html"> 
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link active" href="./onboarding.html" aria-current="page"> 
-<span class="menu-text">Onboarding</span></a>
+    <a class="nav-link" href="./onboarding.html"> 
+<span class="menu-text">Getting Started</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./learn-proteomics.html"> 
-<span class="menu-text">Fundamentals</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-platforms" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Platforms</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-platforms">    
+        <li>
+    <a class="dropdown-item" href="./platforms.html">
+ <span class="dropdown-text">All platforms</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./platforms.html"> 
-<span class="menu-text">Platforms</span></a>
+        <li>
+    <a class="dropdown-item" href="./ms.html">
+ <span class="dropdown-text">Mass Spectrometry</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./somascan.html">
+ <span class="dropdown-text">SomaScan</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./olink.html">
+ <span class="dropdown-text">Olink</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./nulisa.html">
+ <span class="dropdown-text">NULISA</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="./protpipe.html"> 
 <span class="menu-text">ProtPipe</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./data-analysis.html"> 
-<span class="menu-text">Data Analysis</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./example-dataset.html"> 
@@ -178,7 +158,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./platforms.html">Platforms</a></li><li class="breadcrumb-item"><a href="./database-search.html">Database Search</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ms.html">Mass Spectrometry</a></li><li class="breadcrumb-item"><a href="./database-search.html">3. Database Search</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -190,19 +170,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Home</span></a>
+  </div>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Onboarding</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <a href="./onboarding.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Getting Started</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./onboarding.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Getting Started</span></a>
+  <a href="./qumulo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Qumulo &amp; Data Storage</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -213,16 +199,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./mac-setup.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mac Workstation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./learn-r.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Learn R for Proteomics</span></a>
+ <span class="menu-text">R &amp; RStudio</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./learn-proteomics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Proteomics fundamentals</span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Fundamentals</span></a>
+            <a href="./ms.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mass Spectrometry</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -230,135 +228,101 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./learn-proteomics.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Learn Proteomics</span></a>
+  <a href="./ms-sample-preparation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1. SP3 Sample Preparation</span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ms-acquisition.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2. LC-MS/MS Acquisition</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Platforms</span></a>
+            <a href="./database-search.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">3. Database Search</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth2 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./platforms.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Proteomics Platforms</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./ms.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Mass Spectrometry at CARD</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./somascan.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">SomaScan</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./olink.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Olink</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./nulisa.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">NULISA</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./database-search.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Database Search</span></a>
+  <a href="./diann.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">DIA-NN</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./spectronaut-directdia.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Spectronaut DirectDIA Protocol</span></a>
+ <span class="menu-text">Spectronaut</span></a>
   </div>
 </li>
       </ul>
   </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">ProtPipe</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./protpipe.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">ProtPipe / ProtPipe2</span></a>
+  <a href="./ms-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4. Understanding MS Data</span></a>
   </div>
 </li>
       </ul>
   </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./somascan.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">SomaScan</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./olink.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Olink</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./nulisa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">NULISA</span></a>
+  </div>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Data Analysis</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <a href="./protpipe.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ProtPipe / ProtPipe2</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./data-analysis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Downstream Data Analysis</span></a>
+ <span class="menu-text">Data analysis principles</span></a>
   </div>
 </li>
       </ul>
   </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
- <span class="menu-text">Practice</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
+        <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./example-dataset.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Example Dataset</span></a>
+ <span class="menu-text">Practice Datasets</span></a>
   </div>
 </li>
-      </ul>
-  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+            <a href="./troubleshooting.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Resources</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./troubleshooting.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Troubleshooting</span></a>
-  </div>
-</li>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./protocol-template.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Protocol &amp; Reproducibility Template</span></a>
+ <span class="menu-text">Protocol &amp; Reproducibility</span></a>
   </div>
 </li>
       </ul>
@@ -373,17 +337,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul class="collapse">
-  <li><a href="#spectronaut" id="toc-spectronaut" class="nav-link active" data-scroll-target="#spectronaut">Spectronaut</a></li>
-  <li><a href="#dia-nn" id="toc-dia-nn" class="nav-link" data-scroll-target="#dia-nn">DIA-NN</a></li>
+  <li><a href="#choose-the-software" id="toc-choose-the-software" class="nav-link active" data-scroll-target="#choose-the-software">Choose the software</a></li>
+  <li><a href="#availability-at-card" id="toc-availability-at-card" class="nav-link" data-scroll-target="#availability-at-card">Availability at CARD</a></li>
+  <li><a href="#required-inputs-and-records" id="toc-required-inputs-and-records" class="nav-link" data-scroll-target="#required-inputs-and-records">Required inputs and records</a></li>
+  <li><a href="#output" id="toc-output" class="nav-link" data-scroll-target="#output">Output</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./platforms.html">Platforms</a></li><li class="breadcrumb-item"><a href="./database-search.html">Database Search</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ms.html">Mass Spectrometry</a></li><li class="breadcrumb-item"><a href="./database-search.html">3. Database Search</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Database Search</h1>
+<h1 class="title">Database Search &amp; Quantification</h1>
 </div>
 
 
@@ -400,57 +366,89 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>All searches should use the group-approved FASTA database and documented software settings. Record database version, tool version, parameters, sample sheet, command, and output directory.</p>
-<section id="spectronaut" class="level2">
-<h2 class="anchored" data-anchor-id="spectronaut">Spectronaut</h2>
-<section id="inputs" class="level3">
-<h3 class="anchored" data-anchor-id="inputs">Inputs</h3>
+<p><a href="./ms.html">Mass Spectrometry</a> · Step 3 of 6</p>
+<p>DIA-NN and Spectronaut identify and quantify peptides and proteins from DIA mass spectrometry data. At CARD, choose the software and computing environment appropriate to your project.</p>
+<section id="choose-the-software" class="level2">
+<h2 class="anchored" data-anchor-id="choose-the-software">Choose the software</h2>
+<div class="hub-grid">
+<section id="dia-nn" class="level3 hub-card">
+<h3 class="anchored" data-anchor-id="dia-nn"><a href="./diann.html">DIA-NN</a></h3>
+<p><strong>Biowulf (HPC)</strong> — SLURM batch processing.</p>
+<p><strong>CARD Lab Workstations</strong> — PC1, PC2, PC3, PC4, PC5.</p>
+<p><a href="./diann.html">Open the DIA-NN guide →</a></p>
+</section>
+<section id="spectronaut" class="level3 hub-card">
+<h3 class="anchored" data-anchor-id="spectronaut"><a href="./spectronaut-directdia.html">Spectronaut</a></h3>
+<p><strong>CARD Lab Workstations</strong> — PC2, PC3, PC5.</p>
+<p>Local Windows-based processing at CARD.</p>
+<p><a href="./spectronaut-directdia.html">Open the Spectronaut guide →</a></p>
+</section>
+</div>
+</section>
+<section id="availability-at-card" class="level2">
+<h2 class="anchored" data-anchor-id="availability-at-card">Availability at CARD</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Computing environment</th>
+<th style="text-align: center;">DIA-NN</th>
+<th style="text-align: center;">Spectronaut</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Biowulf (HPC)</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr class="even">
+<td>CARD PC1</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr class="odd">
+<td>CARD PC2</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+</tr>
+<tr class="even">
+<td>CARD PC3</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+</tr>
+<tr class="odd">
+<td>CARD PC4</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr class="even">
+<td>CARD PC5</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+</tr>
+</tbody>
+</table>
+<p>Confirm this deployment table with the group before relying on it; installed versions, licenses and workstation availability can change.</p>
+</section>
+<section id="required-inputs-and-records" class="level2">
+<h2 class="anchored" data-anchor-id="required-inputs-and-records">Required inputs and records</h2>
 <ul>
-<li>Raw files</li>
-<li>Group-approved human FASTA plus <code>resources/fasta/Universal_Contaminants_381.fasta</code>, and, where applicable, a spectral library</li>
-<li>Sample metadata</li>
+<li>Raw MS files and matching sample metadata.</li>
+<li>Group-approved human FASTA plus the <a href="https://github.com/lzy604/CARD_proteomics_onboarding/blob/main/resources/fasta/Universal_Contaminants_381.fasta">381-entry Universal Contaminants FASTA</a>, and a spectral library if applicable.</li>
+<li>Version-matched settings for the instrument and experiment.</li>
+<li>Approved output and log locations.</li>
 </ul>
+<p>Record software version, FASTA release and checksum, enzyme, modifications, acquisition method, library strategy, FDR settings, raw-file names, configuration, output path and logs.</p>
 </section>
-<section id="checklist" class="level3">
-<h3 class="anchored" data-anchor-id="checklist">Checklist</h3>
-<ol type="1">
-<li>Confirm raw-file names match the sample sheet.</li>
-<li>Start from the validated group settings template.</li>
-<li>Run a small representative subset first.</li>
-<li>Review identification, quantification, and QC reports before full-scale analysis.</li>
-</ol>
-</section>
-<section id="group-specific-command" class="level3">
-<h3 class="anchored" data-anchor-id="group-specific-command">Group-specific command</h3>
-<p>Add the approved Spectronaut module/container, script, FASTA path, and output convention here.</p>
-<p>For the step-by-step library-free workflow, follow the <a href="./spectronaut-directdia.html">Spectronaut DirectDIA protocol</a>.</p>
-</section>
-</section>
-<section id="dia-nn" class="level2">
-<h2 class="anchored" data-anchor-id="dia-nn">DIA-NN</h2>
-<section id="hands-on-biowulf-tutorial" class="level3">
-<h3 class="anchored" data-anchor-id="hands-on-biowulf-tutorial">Hands-on Biowulf tutorial</h3>
-<p>Follow the group’s <strong><a href="https://colossal-caper-1cd.notion.site/How-to-Run-DIANN-on-Biowolf-15fba19442768071ae0ff24d3a13e437">How to Run DIA-NN on Biowulf</a></strong> guide for the detailed environment-specific workflow. Use it together with the group-approved FASTA, configuration, and storage paths.</p>
-</section>
-<section id="library-free-workflow" class="level3">
-<h3 class="anchored" data-anchor-id="library-free-workflow">Library-free workflow</h3>
-<p>Use the documented human-plus-contaminants FASTA database and parameters appropriate for the instrument and digestion protocol. Review precursor and protein-level FDR settings before running.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">diann</span> <span class="at">--fasta</span> <span class="op">&lt;</span>approved_database.fasta<span class="op">&gt;</span> <span class="dt">\</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--f</span> <span class="op">&lt;</span>raw_file_1<span class="op">&gt;</span> --f <span class="op">&lt;</span>raw_file_2<span class="op">&gt;</span> <span class="dt">\</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--out</span> <span class="op">&lt;</span>output_directory<span class="op">&gt;</span>/report.tsv <span class="dt">\</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="op">&lt;</span>lab-approved-parameters<span class="op">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="before-accepting-results" class="level3">
-<h3 class="anchored" data-anchor-id="before-accepting-results">Before accepting results</h3>
-<ul>
-<li>Confirm the expected report and QC files were produced.</li>
-<li>Inspect identification numbers and retention-time behavior.</li>
-<li>Check that the sample names and output location are correct.</li>
-<li>Keep the exact command and log with the result files.</li>
-</ul>
+<section id="output" class="level2">
+<h2 class="anchored" data-anchor-id="output">Output</h2>
+<p>Preserve the original quantification report and QC information. Continue to <a href="./ms-data.html">Understanding MS Data</a> and then the applicable <a href="./protpipe.html">ProtPipe workflow</a>.</p>
+<div class="step-nav">
+<p><a href="./ms-acquisition.html" class="step-prev">← LC-MS/MS acquisition</a></p>
+<p><a href="./ms-data.html" class="step-next">Understanding MS data →</a></p>
+</div>
 
 
-</section>
 </section>
 
 </main> <!-- /main -->

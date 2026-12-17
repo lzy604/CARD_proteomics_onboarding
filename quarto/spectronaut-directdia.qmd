@@ -4,6 +4,10 @@ title: "Spectronaut DirectDIA Protocol"
 
 This protocol is for library-free DIA analysis in Spectronaut. DirectDIA builds a project-specific library from the DIA runs and then uses it for targeted analysis of those same runs. Confirm the approved Spectronaut version and site-specific compute procedure before beginning.
 
+## Availability at CARD
+
+The current group deployment list identifies Spectronaut on CARD Lab Workstations **PC2, PC3 and PC5**. Confirm the installed version, license availability and approved data location before beginning because workstation availability can change. This local Windows workflow is separate from the DIA-NN Biowulf workflow.
+
 ## 1. Prepare inputs
 
 Before creating an analysis, confirm that you have:
@@ -88,3 +92,9 @@ Save the final settings schema, run/sample mapping, FASTA copy or checksum, logs
 ## Reference
 
 For software-specific details, use the current [Spectronaut user manual](https://biognosys.com/content/uploads/2025/06/Spectronaut-20-Manual.pdf). The manual describes DirectDIA as a library-free workflow that starts from DIA files and a FASTA database, then guides the user through run selection, database assignment, settings, experimental design, and final setup review.
+
+::: {.step-nav}
+[← Database search options](database-search.qmd){.step-prev}
+
+[Understanding MS data →](ms-data.qmd){.step-next}
+:::

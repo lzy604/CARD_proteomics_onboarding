@@ -1,0 +1,42 @@
+---
+title: Understanding MS Data
+---
+
+[Mass Spectrometry](ms.qmd) · Step 4 of 6
+
+## Quantification report levels
+
+| Data level | Meaning |
+|---|---|
+| Peptide | Amino-acid sequence |
+| Precursor | Peptide ion with defined charge and modification state |
+| Protein group | Proteins grouped by the inference rules of the search engine |
+| Intensity | Quantitative ion-derived signal, not absolute protein concentration by default |
+| q-value | Estimated FDR-related confidence measure at the specified reporting level |
+
+Shared peptides can map to multiple proteins. Do not assume a protein group represents one uniquely resolved gene product.
+
+Review both the search-engine confidence measures and the quantitative data. Preserve exact feature identifiers and sample mappings.
+
+## Transition to downstream analysis
+
+Use the applicable [ProtPipe / ProtPipe2 workflow](protpipe.qmd) for data import, QC, preprocessing, statistical analysis, functional analysis and visualization, subject to supported input formats and installed version. Preserve the sample sheet and original quantification report. Scientific interpretation remains a researcher responsibility.
+
+| QC check | Review before proceeding |
+|---|---|
+| Identifications | Compare comparable sample types and acquisition methods |
+| FDR | Confirm filtering at the relevant reporting level |
+| Retention time | Inspect drift and alignment failures |
+| Contaminants | Investigate unusually dominant contaminant signals |
+| Missingness | Investigate sample-specific or batch-specific patterns |
+| Replicates and PCA | Investigate unexplained variability or outliers |
+
+These are review principles, not approved numerical CARD acceptance thresholds.
+
+QC, filtering, missing-value handling, normalization, statistical modeling, functional analysis and visualization are organized within the [ProtPipe / ProtPipe2 downstream framework](protpipe.qmd), subject to release-specific support.
+
+::: {.step-nav}
+[← Database search](database-search.qmd){.step-prev}
+
+[ProtPipe downstream analysis →](protpipe.qmd){.step-next}
+:::

@@ -1,0 +1,17 @@
+---
+title: Qumulo & Data Storage
+toc: false
+---
+
+Qumulo is shared storage used by CARD. Request access to the project you are assigned to before attempting to connect.
+
+## Access and verification
+
+1. Confirm with your CARD mentor or IT contact which share, network access and permissions apply to your project.
+2. Use the approved connection method and mount the designated share.
+3. Verify you can read the authorized input files and write only to the intended working or results directory.
+4. Confirm where raw files, metadata and results should be retained. Do not change permissions or move original data without approval.
+
+The connection address and internal directory details are not published on this public site.
+
+[Biowulf & HPC](biowulf.qmd) · [Getting Started](onboarding.qmd)

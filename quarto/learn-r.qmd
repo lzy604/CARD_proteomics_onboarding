@@ -4,6 +4,18 @@ title: "Learn R for Proteomics"
 
 R is useful throughout a proteomics project: importing quantitative tables, checking data quality, making figures, testing hypotheses, and creating reproducible reports. Learn the language alongside real biomedical data rather than in isolation.
 
+## Verify your R and RStudio environment
+
+Install the approved version of [R](https://cran.r-project.org/) and [RStudio Desktop](https://posit.co/download/rstudio-desktop/) if they are not already available on your workstation. Open RStudio and run these commands in its R Console:
+
+```r
+R.version.string
+sessionInfo()
+1 + 1
+```
+
+Record the R and package versions used for each analysis. Follow the version-specific [ProtPipe documentation](protpipe.qmd) for analysis dependencies.
+
 ## Recommended learning path
 
 ### 1. Start with the R basics

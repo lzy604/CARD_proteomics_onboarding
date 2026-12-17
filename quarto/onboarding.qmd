@@ -13,91 +13,45 @@ Choose your [platform](platforms.qmd), then follow [ProtPipe](protpipe.qmd) for 
 
 ## 02 / Before you begin
 
+Set up your computing environment and confirm data access before starting an analysis.
+
 ```{=html}
 <div class="ob-check" id="ob-check">
-<div class="ob-progress-label" aria-live="polite">0 of 5 completed</div>
-<progress value="0" max="5" aria-label="Onboarding progress"></progress>
-<label><input type="checkbox" data-task="account"> <span><strong>NIH HPC / Biowulf access</strong><small>Request an account and appropriate group project access.</small></span></label>
-<label><input type="checkbox" data-task="data"> <span><strong>Data and reference files</strong><small>Confirm approved storage, input data, metadata and platform-specific reference files.</small></span></label>
-<label><input type="checkbox" data-task="environment"> <span><strong>Computational environment</strong><small>Set up R and the required software and packages.</small></span></label>
-<label><input type="checkbox" data-task="workflow"> <span><strong>Analysis workflow</strong><small>Confirm the appropriate search and analysis workflow with your mentor.</small></span></label>
-<label><input type="checkbox" data-task="records"> <span><strong>Reproducibility</strong><small>Record software versions, commands, configurations and output paths.</small></span></label>
-<p class="ob-note">Progress is stored locally in this browser when local storage is available.</p>
+<div class="ob-progress-label" aria-live="polite">0 of 4 completed</div>
+<progress value="0" max="4" aria-label="Onboarding progress"></progress>
+<label><input type="checkbox" data-task="qumulo"> <span><strong>Qumulo</strong><small>Request access to CARD shared storage and verify access to your approved project data.</small></span></label>
+<label><input type="checkbox" data-task="biowulf"> <span><strong>Biowulf</strong><small>Obtain an NIH HPC account and verify SSH access.</small></span></label>
+<label><input type="checkbox" data-task="mac"> <span><strong>Mac Workstation</strong><small>Set up your local Mac, Terminal and approved software.</small></span></label>
+<label><input type="checkbox" data-task="rstudio"> <span><strong>R &amp; RStudio</strong><small>Install or verify R and RStudio and test your R environment.</small></span></label>
+<p class="ob-note">Progress is saved in this browser only, when local storage is available.</p>
 <button type="button" class="ob-reset">Reset checklist</button>
 </div>
 <script>
-(()=>{const root=document.getElementById('ob-check');const items=[...root.querySelectorAll('input')];const key='card-proteomics-onboarding-v1';let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){};items.forEach(x=>x.checked=!!saved[x.dataset.task]);function update(){const n=items.filter(x=>x.checked).length;root.querySelector('progress').value=n;root.querySelector('.ob-progress-label').textContent=n+' of '+items.length+' completed';try{localStorage.setItem(key,JSON.stringify(Object.fromEntries(items.map(x=>[x.dataset.task,x.checked]))))}catch(e){}}items.forEach(x=>x.addEventListener('change',update));root.querySelector('button').addEventListener('click',()=>{items.forEach(x=>x.checked=false);update()});update()})();
+(()=>{const root=document.getElementById('ob-check');const items=[...root.querySelectorAll('input')];const key='card-proteomics-onboarding-v2';let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){};items.forEach(x=>x.checked=!!saved[x.dataset.task]);function update(){const n=items.filter(x=>x.checked).length;root.querySelector('progress').value=n;root.querySelector('.ob-progress-label').textContent=n+' of '+items.length+' completed';try{localStorage.setItem(key,JSON.stringify(Object.fromEntries(items.map(x=>[x.dataset.task,x.checked]))))}catch(e){}}items.forEach(x=>x.addEventListener('change',update));root.querySelector('button').addEventListener('click',()=>{items.forEach(x=>x.checked=false);update()});update()})();
 </script>
 ```
 
-## 03 / Your first week
+**Setup guides:** [Qumulo](qumulo.qmd) · [Biowulf](biowulf.qmd) · [Mac Workstation](mac-setup.qmd) · [R & RStudio](learn-r.qmd)
 
-The following is a suggested learning sequence, not a required deadline.
+## 03 / Choose your platform
 
-::: {.ob-timeline}
-::: {.ob-step}
-[DAY 1]{.ob-day}
-
-### Proteomics fundamentals
-
-**Learning objective:** Understand MS, SomaScan, Olink and NULISA measurement principles.
-
-**Deliverable:** Identify the measurement units and feature identifiers for your platform.
-
-[Learn proteomics →](learn-proteomics.qmd)
-:::
-::: {.ob-step}
-[DAY 2]{.ob-day}
-
-### Computational environment
-
-**Learning objective:** Learn basic Linux, Biowulf, SLURM and R workflows.
-
-**Deliverable:** Submit a practice job and inspect its output.
-
-[Biowulf basics →](biowulf.qmd) · [R resources →](learn-r.qmd)
-:::
-::: {.ob-step}
-[DAY 3]{.ob-day}
-
-### Primary data processing
-
-**Learning objective:** Understand platform-specific processing, QC reports and input formats.
-
-**Deliverable:** Inspect a platform output and its QC records; for MS, run a practice search when access permits.
-
-[Choose your platform →](platforms.qmd)
-:::
-::: {.ob-step}
-[DAY 4]{.ob-day}
-
-### Downstream analysis
-
-**Learning objective:** Use the ProtPipe workflow to understand QC, preprocessing and statistical analysis.
-
-**Deliverable:** Generate and interpret an initial QC and analysis report.
-
-[ProtPipe workflow →](protpipe.qmd)
-:::
-::: {.ob-step}
-[DAY 5]{.ob-day}
-
-### Hands-on practice and review
-
-**Learning objective:** Review results, identify issues and document the workflow.
-
-**Deliverable:** Produce a reproducible practice analysis with recorded parameters and limitations.
-
-[Example dataset →](example-dataset.qmd) · [Troubleshooting →](troubleshooting.qmd)
-:::
-:::
-
-## 04 / Hands-on practice
-
+::: {.hub-grid}
 ::: {.hub-card}
-### Practice dataset
-
-Review the input requirements and confirm data access and expected outputs with your mentor before starting. Restricted input files remain on approved NIH storage.
-
-[Explore the example dataset →](example-dataset.qmd)
+### [Mass Spectrometry](ms.qmd)
+DIA-NN or Spectronaut → Search reports / intensity matrix.
 :::
+::: {.hub-card}
+### [SomaScan](somascan.qmd)
+Vendor processing → ADAT / RFU.
+:::
+::: {.hub-card}
+### [Olink](olink.qmd)
+Vendor processing → NPX.
+:::
+::: {.hub-card}
+### [NULISA](nulisa.qmd)
+Vendor processing → NPQ.
+:::
+:::
+
+Continue to [ProtPipe / ProtPipe2](protpipe.qmd) for downstream analysis or explore the [practice datasets](example-dataset.qmd).

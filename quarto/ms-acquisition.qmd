@@ -1,0 +1,31 @@
+---
+title: LC-MS/MS Acquisition
+---
+
+[Mass Spectrometry](ms.qmd) · Step 2 of 6
+
+## LC-MS/MS: separation and measurement
+
+Liquid chromatography separates peptides over retention time. Electrospray generates ions. MS1 measures precursor mass-to-charge ratios (m/z); MS2 measures fragments generated from selected precursor ions. Fragment patterns support peptide identification, while ion signals support quantification.
+
+![Conceptual LC-MS/MS measurements.](images/ms-measurement.svg)
+
+## FAIMS: gas-phase ion filtering
+
+High-field asymmetric waveform ion mobility spectrometry exploits differences in ion mobility between high and low electric fields. A compensation voltage (CV) selects ions transmitted through the device. CV can affect peptide coverage and signal intensity; record it alongside the instrument method rather than assuming all runs are comparable.
+
+## DDA versus DIA
+
+![Conceptual comparison of DDA and DIA acquisition.](images/ms-dda-dia.svg)
+
+DDA selects individual precursors based on survey scans and acquisition rules. DIA fragments ions within predefined m/z windows, producing multiplexed spectra that computational tools deconvolve. DIA can improve sampling consistency but does not eliminate missing values or interference.
+
+## CARD acquisition context
+
+The published workflow used FAIMS-DIA. Confirm the current instrument method, compensation voltage (where FAIMS is used), DIA windows and gradient for each project. Do not assume that Eclipse, Astral and Astral Zoom use identical acquisition settings.
+
+::: {.step-nav}
+[← SP3 sample preparation](ms-sample-preparation.qmd){.step-prev}
+
+[Database search →](database-search.qmd){.step-next}
+:::

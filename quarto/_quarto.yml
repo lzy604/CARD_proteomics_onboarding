@@ -14,16 +14,22 @@ website:
     left:
       - text: Home
         href: index.qmd
-      - text: Onboarding
+      - text: Getting Started
         href: onboarding.qmd
-      - text: Fundamentals
-        href: learn-proteomics.qmd
       - text: Platforms
-        href: platforms.qmd
+        menu:
+          - text: All platforms
+            href: platforms.qmd
+          - text: Mass Spectrometry
+            href: ms.qmd
+          - text: SomaScan
+            href: somascan.qmd
+          - text: Olink
+            href: olink.qmd
+          - text: NULISA
+            href: nulisa.qmd
       - text: ProtPipe
         href: protpipe.qmd
-      - text: Data Analysis
-        href: data-analysis.qmd
       - text: Practice
         href: example-dataset.qmd
       - text: Resources
@@ -34,40 +40,60 @@ website:
         aria-label: GitHub repository
   sidebar:
     style: docked
-    collapse-level: 2
+    collapse-level: 1
     contents:
-      - section: Onboarding
+      - text: Home
+        href: index.qmd
+      - section: Getting Started
+        href: onboarding.qmd
         contents:
-          - onboarding.qmd
-          - biowulf.qmd
-          - learn-r.qmd
-      - section: Fundamentals
+          - text: Qumulo & Data Storage
+            href: qumulo.qmd
+          - text: Biowulf & HPC
+            href: biowulf.qmd
+          - text: Mac Workstation
+            href: mac-setup.qmd
+          - text: R & RStudio
+            href: learn-r.qmd
+          - text: Proteomics fundamentals
+            href: learn-proteomics.qmd
+      - section: Mass Spectrometry
+        href: ms.qmd
         contents:
-          - learn-proteomics.qmd
-      - section: Platforms
+          - text: 1. SP3 Sample Preparation
+            href: ms-sample-preparation.qmd
+          - text: 2. LC-MS/MS Acquisition
+            href: ms-acquisition.qmd
+          - section: 3. Database Search
+            href: database-search.qmd
+            contents:
+              - text: DIA-NN
+                href: diann.qmd
+              - text: Spectronaut
+                href: spectronaut-directdia.qmd
+          - text: 4. Understanding MS Data
+            href: ms-data.qmd
+      - text: SomaScan
+        href: somascan.qmd
+      - text: Olink
+        href: olink.qmd
+      - text: NULISA
+        href: nulisa.qmd
+      - section: ProtPipe / ProtPipe2
+        href: protpipe.qmd
         contents:
-          - platforms.qmd
-          - ms.qmd
-          - somascan.qmd
-          - olink.qmd
-          - nulisa.qmd
-          - database-search.qmd
-          - spectronaut-directdia.qmd
-      - section: ProtPipe
-        contents:
-          - protpipe.qmd
-      - section: Data Analysis
-        contents:
-          - data-analysis.qmd
-      - section: Practice
-        contents:
-          - example-dataset.qmd
+          - text: Data analysis principles
+            href: data-analysis.qmd
+      - text: Practice Datasets
+        href: example-dataset.qmd
       - section: Resources
+        href: troubleshooting.qmd
         contents:
-          - troubleshooting.qmd
-          - protocol-template.qmd
+          - text: Protocol & Reproducibility
+            href: protocol-template.qmd
   page-footer:
-    center: 'Maintained by Ziyi Li, Ph.D. · CARD · [Contact](mailto:liz36@nih.gov)'
+    center: "Maintained by Ziyi Li, Ph.D. · CARD · [Contact](mailto:liz36@nih.gov)"
+  page-navigation: false
 
 format:
   html:

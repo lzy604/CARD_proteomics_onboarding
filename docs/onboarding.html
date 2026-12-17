@@ -94,28 +94,43 @@ ul.task-list li input[type="checkbox"] {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="./index.html"> 
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link active" href="./onboarding.html" aria-current="page"> 
-<span class="menu-text">Onboarding</span></a>
+    <a class="nav-link" href="./onboarding.html"> 
+<span class="menu-text">Getting Started</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./learn-proteomics.html"> 
-<span class="menu-text">Fundamentals</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-platforms" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Platforms</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-platforms">    
+        <li>
+    <a class="dropdown-item" href="./platforms.html">
+ <span class="dropdown-text">All platforms</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./platforms.html"> 
-<span class="menu-text">Platforms</span></a>
+        <li>
+    <a class="dropdown-item" href="./ms.html">
+ <span class="dropdown-text">Mass Spectrometry</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./somascan.html">
+ <span class="dropdown-text">SomaScan</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./olink.html">
+ <span class="dropdown-text">Olink</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./nulisa.html">
+ <span class="dropdown-text">NULISA</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="./protpipe.html"> 
 <span class="menu-text">ProtPipe</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./data-analysis.html"> 
-<span class="menu-text">Data Analysis</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./example-dataset.html"> 
@@ -143,7 +158,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./onboarding.html">Onboarding</a></li><li class="breadcrumb-item"><a href="./onboarding.html">Getting Started</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./onboarding.html">Getting Started</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -155,10 +170,16 @@ ul.task-list li input[type="checkbox"] {
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Home</span></a>
+  </div>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Onboarding</span></a>
+            <a href="./onboarding.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Getting Started</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -166,8 +187,8 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./onboarding.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Getting Started</span></a>
+  <a href="./qumulo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Qumulo &amp; Data Storage</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -178,152 +199,130 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./learn-r.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Learn R for Proteomics</span></a>
+  <a href="./mac-setup.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mac Workstation</span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Fundamentals</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./learn-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">R &amp; RStudio</span></a>
+  </div>
+</li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./learn-proteomics.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Learn Proteomics</span></a>
+ <span class="menu-text">Proteomics fundamentals</span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Platforms</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <a href="./ms.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mass Spectrometry</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./platforms.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Proteomics Platforms</span></a>
+  <a href="./ms-sample-preparation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1. SP3 Sample Preparation</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./ms.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Mass Spectrometry at CARD</span></a>
+  <a href="./ms-acquisition.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2. LC-MS/MS Acquisition</span></a>
   </div>
 </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./database-search.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3. Database Search</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./somascan.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">SomaScan</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./olink.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Olink</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./nulisa.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">NULISA</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./database-search.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Database Search</span></a>
+  <a href="./diann.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">DIA-NN</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./spectronaut-directdia.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Spectronaut DirectDIA Protocol</span></a>
+ <span class="menu-text">Spectronaut</span></a>
   </div>
 </li>
       </ul>
   </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">ProtPipe</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./protpipe.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">ProtPipe / ProtPipe2</span></a>
+  <a href="./ms-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4. Understanding MS Data</span></a>
   </div>
 </li>
       </ul>
   </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./somascan.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">SomaScan</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./olink.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Olink</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./nulisa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">NULISA</span></a>
+  </div>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Data Analysis</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <a href="./protpipe.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ProtPipe / ProtPipe2</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./data-analysis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Downstream Data Analysis</span></a>
+ <span class="menu-text">Data analysis principles</span></a>
   </div>
 </li>
       </ul>
   </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
- <span class="menu-text">Practice</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
+        <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./example-dataset.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Example Dataset</span></a>
+ <span class="menu-text">Practice Datasets</span></a>
   </div>
 </li>
-      </ul>
-  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+            <a href="./troubleshooting.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Resources</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./troubleshooting.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Troubleshooting</span></a>
-  </div>
-</li>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./protocol-template.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Protocol &amp; Reproducibility Template</span></a>
+ <span class="menu-text">Protocol &amp; Reproducibility</span></a>
   </div>
 </li>
       </ul>
@@ -340,15 +339,14 @@ ul.task-list li input[type="checkbox"] {
   <ul class="collapse">
   <li><a href="#understand-the-workflow" id="toc-understand-the-workflow" class="nav-link active" data-scroll-target="#understand-the-workflow">01 / Understand the workflow</a></li>
   <li><a href="#before-you-begin" id="toc-before-you-begin" class="nav-link" data-scroll-target="#before-you-begin">02 / Before you begin</a></li>
-  <li><a href="#your-first-week" id="toc-your-first-week" class="nav-link" data-scroll-target="#your-first-week">03 / Your first week</a></li>
-  <li><a href="#hands-on-practice" id="toc-hands-on-practice" class="nav-link" data-scroll-target="#hands-on-practice">04 / Hands-on practice</a></li>
+  <li><a href="#choose-your-platform" id="toc-choose-your-platform" class="nav-link" data-scroll-target="#choose-your-platform">03 / Choose your platform</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./onboarding.html">Onboarding</a></li><li class="breadcrumb-item"><a href="./onboarding.html">Getting Started</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Getting Started</h1>
 <p class="subtitle lead">Your guide to computational proteomics at CARD</p>
@@ -376,79 +374,43 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="before-you-begin" class="level2">
 <h2 class="anchored" data-anchor-id="before-you-begin">02 / Before you begin</h2>
+<p>Set up your computing environment and confirm data access before starting an analysis.</p>
 <div class="ob-check" id="ob-check">
-<div class="ob-progress-label" aria-live="polite">0 of 5 completed</div>
-<progress value="0" max="5" aria-label="Onboarding progress"></progress>
-<label><input type="checkbox" data-task="account"> <span><strong>NIH HPC / Biowulf access</strong><small>Request an account and appropriate group project access.</small></span></label>
-<label><input type="checkbox" data-task="data"> <span><strong>Data and reference files</strong><small>Confirm approved storage, input data, metadata and platform-specific reference files.</small></span></label>
-<label><input type="checkbox" data-task="environment"> <span><strong>Computational environment</strong><small>Set up R and the required software and packages.</small></span></label>
-<label><input type="checkbox" data-task="workflow"> <span><strong>Analysis workflow</strong><small>Confirm the appropriate search and analysis workflow with your mentor.</small></span></label>
-<label><input type="checkbox" data-task="records"> <span><strong>Reproducibility</strong><small>Record software versions, commands, configurations and output paths.</small></span></label>
-<p class="ob-note">Progress is stored locally in this browser when local storage is available.</p>
+<div class="ob-progress-label" aria-live="polite">0 of 4 completed</div>
+<progress value="0" max="4" aria-label="Onboarding progress"></progress>
+<label><input type="checkbox" data-task="qumulo"> <span><strong>Qumulo</strong><small>Request access to CARD shared storage and verify access to your approved project data.</small></span></label>
+<label><input type="checkbox" data-task="biowulf"> <span><strong>Biowulf</strong><small>Obtain an NIH HPC account and verify SSH access.</small></span></label>
+<label><input type="checkbox" data-task="mac"> <span><strong>Mac Workstation</strong><small>Set up your local Mac, Terminal and approved software.</small></span></label>
+<label><input type="checkbox" data-task="rstudio"> <span><strong>R &amp; RStudio</strong><small>Install or verify R and RStudio and test your R environment.</small></span></label>
+<p class="ob-note">Progress is saved in this browser only, when local storage is available.</p>
 <button type="button" class="ob-reset">Reset checklist</button>
 </div>
 <script>
-(()=>{const root=document.getElementById('ob-check');const items=[...root.querySelectorAll('input')];const key='card-proteomics-onboarding-v1';let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){};items.forEach(x=>x.checked=!!saved[x.dataset.task]);function update(){const n=items.filter(x=>x.checked).length;root.querySelector('progress').value=n;root.querySelector('.ob-progress-label').textContent=n+' of '+items.length+' completed';try{localStorage.setItem(key,JSON.stringify(Object.fromEntries(items.map(x=>[x.dataset.task,x.checked]))))}catch(e){}}items.forEach(x=>x.addEventListener('change',update));root.querySelector('button').addEventListener('click',()=>{items.forEach(x=>x.checked=false);update()});update()})();
+(()=>{const root=document.getElementById('ob-check');const items=[...root.querySelectorAll('input')];const key='card-proteomics-onboarding-v2';let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){};items.forEach(x=>x.checked=!!saved[x.dataset.task]);function update(){const n=items.filter(x=>x.checked).length;root.querySelector('progress').value=n;root.querySelector('.ob-progress-label').textContent=n+' of '+items.length+' completed';try{localStorage.setItem(key,JSON.stringify(Object.fromEntries(items.map(x=>[x.dataset.task,x.checked]))))}catch(e){}}items.forEach(x=>x.addEventListener('change',update));root.querySelector('button').addEventListener('click',()=>{items.forEach(x=>x.checked=false);update()});update()})();
 </script>
+<p><strong>Setup guides:</strong> <a href="./qumulo.html">Qumulo</a> · <a href="./biowulf.html">Biowulf</a> · <a href="./mac-setup.html">Mac Workstation</a> · <a href="./learn-r.html">R &amp; RStudio</a></p>
 </section>
-<section id="your-first-week" class="level2">
-<h2 class="anchored" data-anchor-id="your-first-week">03 / Your first week</h2>
-<p>The following is a suggested learning sequence, not a required deadline.</p>
-<div class="ob-timeline">
-<div class="ob-step">
-<p><span class="ob-day">DAY 1</span></p>
-<section id="proteomics-fundamentals" class="level3">
-<h3 class="anchored" data-anchor-id="proteomics-fundamentals">Proteomics fundamentals</h3>
-<p><strong>Learning objective:</strong> Understand MS, SomaScan, Olink and NULISA measurement principles.</p>
-<p><strong>Deliverable:</strong> Identify the measurement units and feature identifiers for your platform.</p>
-<p><a href="./learn-proteomics.html">Learn proteomics →</a></p>
+<section id="choose-your-platform" class="level2">
+<h2 class="anchored" data-anchor-id="choose-your-platform">03 / Choose your platform</h2>
+<div class="hub-grid">
+<section id="mass-spectrometry" class="level3 hub-card">
+<h3 class="anchored" data-anchor-id="mass-spectrometry"><a href="./ms.html">Mass Spectrometry</a></h3>
+<p>DIA-NN or Spectronaut → Search reports / intensity matrix.</p>
 </section>
-</div>
-<div class="ob-step">
-<p><span class="ob-day">DAY 2</span></p>
-<section id="computational-environment" class="level3">
-<h3 class="anchored" data-anchor-id="computational-environment">Computational environment</h3>
-<p><strong>Learning objective:</strong> Learn basic Linux, Biowulf, SLURM and R workflows.</p>
-<p><strong>Deliverable:</strong> Submit a practice job and inspect its output.</p>
-<p><a href="./biowulf.html">Biowulf basics →</a> · <a href="./learn-r.html">R resources →</a></p>
+<section id="somascan" class="level3 hub-card">
+<h3 class="anchored" data-anchor-id="somascan"><a href="./somascan.html">SomaScan</a></h3>
+<p>Vendor processing → ADAT / RFU.</p>
 </section>
-</div>
-<div class="ob-step">
-<p><span class="ob-day">DAY 3</span></p>
-<section id="primary-data-processing" class="level3">
-<h3 class="anchored" data-anchor-id="primary-data-processing">Primary data processing</h3>
-<p><strong>Learning objective:</strong> Understand platform-specific processing, QC reports and input formats.</p>
-<p><strong>Deliverable:</strong> Inspect a platform output and its QC records; for MS, run a practice search when access permits.</p>
-<p><a href="./platforms.html">Choose your platform →</a></p>
+<section id="olink" class="level3 hub-card">
+<h3 class="anchored" data-anchor-id="olink"><a href="./olink.html">Olink</a></h3>
+<p>Vendor processing → NPX.</p>
+</section>
+<section id="nulisa" class="level3 hub-card">
+<h3 class="anchored" data-anchor-id="nulisa"><a href="./nulisa.html">NULISA</a></h3>
+<p>Vendor processing → NPQ.</p>
 </section>
 </div>
-<div class="ob-step">
-<p><span class="ob-day">DAY 4</span></p>
-<section id="downstream-analysis" class="level3">
-<h3 class="anchored" data-anchor-id="downstream-analysis">Downstream analysis</h3>
-<p><strong>Learning objective:</strong> Use the ProtPipe workflow to understand QC, preprocessing and statistical analysis.</p>
-<p><strong>Deliverable:</strong> Generate and interpret an initial QC and analysis report.</p>
-<p><a href="./protpipe.html">ProtPipe workflow →</a></p>
-</section>
-</div>
-<div class="ob-step">
-<p><span class="ob-day">DAY 5</span></p>
-<section id="hands-on-practice-and-review" class="level3">
-<h3 class="anchored" data-anchor-id="hands-on-practice-and-review">Hands-on practice and review</h3>
-<p><strong>Learning objective:</strong> Review results, identify issues and document the workflow.</p>
-<p><strong>Deliverable:</strong> Produce a reproducible practice analysis with recorded parameters and limitations.</p>
-<p><a href="./example-dataset.html">Example dataset →</a> · <a href="./troubleshooting.html">Troubleshooting →</a></p>
-</section>
-</div>
-</div>
-</section>
-<section id="hands-on-practice" class="level2">
-<h2 class="anchored" data-anchor-id="hands-on-practice">04 / Hands-on practice</h2>
-<section id="practice-dataset" class="level3 hub-card">
-<h3 class="anchored" data-anchor-id="practice-dataset">Practice dataset</h3>
-<p>Review the input requirements and confirm data access and expected outputs with your mentor before starting. Restricted input files remain on approved NIH storage.</p>
-<p><a href="./example-dataset.html">Explore the example dataset →</a></p>
-</section>
+<p>Continue to <a href="./protpipe.html">ProtPipe / ProtPipe2</a> for downstream analysis or explore the <a href="./example-dataset.html">practice datasets</a>.</p>
 
 
 </section>

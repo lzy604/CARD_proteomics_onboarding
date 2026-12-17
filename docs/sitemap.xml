@@ -6,63 +6,87 @@
   </url>
   <url>
     <loc>https://lzy604.github.io/CARD_proteomics_onboarding/protpipe.html</loc>
-    <lastmod>2026-12-17T16:22:54.163Z</lastmod>
+    <lastmod>2026-12-17T21:38:23.528Z</lastmod>
   </url>
   <url>
-    <loc>https://lzy604.github.io/CARD_proteomics_onboarding/troubleshooting.html</loc>
-    <lastmod>2026-12-16T20:24:15.748Z</lastmod>
+    <loc>https://lzy604.github.io/CARD_proteomics_onboarding/learn-r.html</loc>
+    <lastmod>2026-12-17T21:38:23.198Z</lastmod>
   </url>
   <url>
-    <loc>https://lzy604.github.io/CARD_proteomics_onboarding/nulisa.html</loc>
-    <lastmod>2026-12-17T16:23:13.987Z</lastmod>
+    <loc>https://lzy604.github.io/CARD_proteomics_onboarding/onboarding.html</loc>
+    <lastmod>2026-12-17T21:37:12.061Z</lastmod>
   </url>
   <url>
-    <loc>https://lzy604.github.io/CARD_proteomics_onboarding/index.html</loc>
-    <lastmod>2026-12-17T16:22:53.993Z</lastmod>
-  </url>
-  <url>
-    <loc>https://lzy604.github.io/CARD_proteomics_onboarding/protocol-template.html</loc>
-    <lastmod>2026-12-17T16:23:14.344Z</lastmod>
-  </url>
-  <url>
-    <loc>https://lzy604.github.io/CARD_proteomics_onboarding/somascan.html</loc>
-    <lastmod>2026-12-17T16:23:13.638Z</lastmod>
-  </url>
-  <url>
-    <loc>https://lzy604.github.io/CARD_proteomics_onboarding/platforms.html</loc>
-    <lastmod>2026-12-17T16:23:13.233Z</lastmod>
-  </url>
-  <url>
-    <loc>https://lzy604.github.io/CARD_proteomics_onboarding/olink.html</loc>
-    <lastmod>2026-12-17T16:23:13.813Z</lastmod>
-  </url>
-  <url>
-    <loc>https://lzy604.github.io/CARD_proteomics_onboarding/data-analysis.html</loc>
-    <lastmod>2026-12-17T16:23:14.162Z</lastmod>
-  </url>
-  <url>
-    <loc>https://lzy604.github.io/CARD_proteomics_onboarding/spectronaut-directdia.html</loc>
-    <lastmod>2026-12-16T20:24:04.207Z</lastmod>
-  </url>
-  <url>
-    <loc>https://lzy604.github.io/CARD_proteomics_onboarding/ms.html</loc>
-    <lastmod>2026-12-17T21:05:17.444Z</lastmod>
+    <loc>https://lzy604.github.io/CARD_proteomics_onboarding/database-search.html</loc>
+    <lastmod>2026-12-17T21:38:42.278Z</lastmod>
   </url>
   <url>
     <loc>https://lzy604.github.io/CARD_proteomics_onboarding/example-dataset.html</loc>
     <lastmod>2026-12-16T20:24:15.580Z</lastmod>
   </url>
   <url>
-    <loc>https://lzy604.github.io/CARD_proteomics_onboarding/database-search.html</loc>
-    <lastmod>2026-12-16T20:23:35.047Z</lastmod>
+    <loc>https://lzy604.github.io/CARD_proteomics_onboarding/protocol-template.html</loc>
+    <lastmod>2026-12-17T16:23:14.344Z</lastmod>
   </url>
   <url>
-    <loc>https://lzy604.github.io/CARD_proteomics_onboarding/onboarding.html</loc>
-    <lastmod>2026-12-17T16:22:54.346Z</lastmod>
+    <loc>https://lzy604.github.io/CARD_proteomics_onboarding/ms-acquisition.html</loc>
+    <lastmod>2026-12-17T21:37:42.771Z</lastmod>
   </url>
   <url>
-    <loc>https://lzy604.github.io/CARD_proteomics_onboarding/learn-r.html</loc>
-    <lastmod>2026-12-16T20:24:04.378Z</lastmod>
+    <loc>https://lzy604.github.io/CARD_proteomics_onboarding/somascan.html</loc>
+    <lastmod>2026-12-17T21:38:23.694Z</lastmod>
+  </url>
+  <url>
+    <loc>https://lzy604.github.io/CARD_proteomics_onboarding/spectronaut-directdia.html</loc>
+    <lastmod>2026-12-17T21:38:23.361Z</lastmod>
+  </url>
+  <url>
+    <loc>https://lzy604.github.io/CARD_proteomics_onboarding/data-analysis.html</loc>
+    <lastmod>2026-12-17T16:23:14.162Z</lastmod>
+  </url>
+  <url>
+    <loc>https://lzy604.github.io/CARD_proteomics_onboarding/olink.html</loc>
+    <lastmod>2026-12-17T21:38:23.861Z</lastmod>
+  </url>
+  <url>
+    <loc>https://lzy604.github.io/CARD_proteomics_onboarding/ms-sample-preparation.html</loc>
+    <lastmod>2026-12-17T21:37:42.602Z</lastmod>
+  </url>
+  <url>
+    <loc>https://lzy604.github.io/CARD_proteomics_onboarding/platforms.html</loc>
+    <lastmod>2026-12-17T16:23:13.233Z</lastmod>
+  </url>
+  <url>
+    <loc>https://lzy604.github.io/CARD_proteomics_onboarding/mac-setup.html</loc>
+    <lastmod>2026-12-17T21:37:12.383Z</lastmod>
+  </url>
+  <url>
+    <loc>https://lzy604.github.io/CARD_proteomics_onboarding/ms.html</loc>
+    <lastmod>2026-12-17T21:37:42.437Z</lastmod>
+  </url>
+  <url>
+    <loc>https://lzy604.github.io/CARD_proteomics_onboarding/ms-data.html</loc>
+    <lastmod>2026-12-17T21:37:42.937Z</lastmod>
+  </url>
+  <url>
+    <loc>https://lzy604.github.io/CARD_proteomics_onboarding/diann.html</loc>
+    <lastmod>2026-12-17T21:37:59.216Z</lastmod>
+  </url>
+  <url>
+    <loc>https://lzy604.github.io/CARD_proteomics_onboarding/index.html</loc>
+    <lastmod>2026-12-17T16:22:53.993Z</lastmod>
+  </url>
+  <url>
+    <loc>https://lzy604.github.io/CARD_proteomics_onboarding/nulisa.html</loc>
+    <lastmod>2026-12-17T21:38:24.028Z</lastmod>
+  </url>
+  <url>
+    <loc>https://lzy604.github.io/CARD_proteomics_onboarding/troubleshooting.html</loc>
+    <lastmod>2026-12-16T20:24:15.748Z</lastmod>
+  </url>
+  <url>
+    <loc>https://lzy604.github.io/CARD_proteomics_onboarding/qumulo.html</loc>
+    <lastmod>2026-12-17T21:37:12.221Z</lastmod>
   </url>
   <url>
     <loc>https://lzy604.github.io/CARD_proteomics_onboarding/learn-proteomics.html</loc>

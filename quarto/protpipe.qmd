@@ -21,3 +21,7 @@ Copy the approved configuration, update input paths and analysis settings, submi
 Installation location, exact commands, supported input schemas, example configuration and expected output names are not yet verified. Do not treat this page as a runnable protocol.
 
 [Analysis principles](data-analysis.qmd) · [Protocol template](protocol-template.qmd)
+
+[Continue to practice datasets →](example-dataset.qmd)
+
+[Return to platform selection](platforms.qmd)

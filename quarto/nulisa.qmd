@@ -18,6 +18,10 @@ Preserve original measurements and QC flags. Use the applicable [ProtPipe / Prot
 
 [Data analysis principles](data-analysis.qmd)
 
+## Practice
+
+[Practice datasets](example-dataset.qmd) — confirm the appropriate platform-specific exercise with your mentor.
+
 ## Validation status
 
 Draft guide. CARD-specific software versions, configurations, acceptance thresholds and practice datasets require verification before this becomes a runnable protocol.

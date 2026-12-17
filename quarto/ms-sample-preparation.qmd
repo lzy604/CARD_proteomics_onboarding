@@ -1,0 +1,23 @@
+---
+title: SP3 Sample Preparation
+---
+
+[Mass Spectrometry](ms.qmd) · Step 1 of 6
+
+## Technology principle
+
+Single-pot solid-phase-enhanced sample preparation uses beads to capture proteins under suitable solvent conditions, enabling cleanup and subsequent enzymatic digestion. Automation supports consistent processing of many samples. Record preparation plate, batch, protein input and digestion conditions when available.
+
+## Why this matters for data analysis
+
+Preparation plate, processing batch and input amount can affect peptide recovery and measured intensities. Keep these variables in your sample metadata. This is a data-science overview, not a wet-lab operating procedure.
+
+## CARD published workflow
+
+The [published automated SP3–FAIMS–DIA method](https://pubmed.ncbi.nlm.nih.gov/37729920/) provides context for the acquisition and search workflow. Confirm the actual study protocol with the project team.
+
+::: {.step-nav}
+[← MS overview](ms.qmd){.step-prev}
+
+[LC-MS/MS acquisition →](ms-acquisition.qmd){.step-next}
+:::

@@ -7,7 +7,7 @@
     "text": "NoteLearning objectives\n\n\n\nBy the end of this tutorial, you should be able to connect to Biowulf, organize project files, submit a small SLURM job, and inspect its results.",
     "crumbs": [
       "Home",
-      "Onboarding",
+      "Getting Started",
       "Biowulf & HPC"
     ]
   },
@@ -19,7 +19,7 @@
     "text": "1. Computational ecosystem\n\n\n\nComputational ecosystem: local workstation, Biowulf, approved storage, Globus and GitHub.\n\n\n\n\n\n\n\n\n\nResource\nPurpose\n\n\n\n\nLocal workstation\nEdit scripts, inspect permitted results, and connect via SSH\n\n\nBiowulf\nRun computationally intensive analyses on compute nodes\n\n\nGlobus\nTransfer data between authorized collections\n\n\nGitHub\nVersion approved code and documentation, not restricted research data\n\n\nApproved storage\nStore research data according to project permissions and retention requirements",
     "crumbs": [
       "Home",
-      "Onboarding",
+      "Getting Started",
       "Biowulf & HPC"
     ]
   },
@@ -31,7 +31,7 @@
     "text": "2. Access and login\nRequest an individual NIH HPC account and appropriate group access. Follow the NIH HPC account instructions. Confirm network/VPN and authentication requirements with HPC support.\nssh YOUR_NIH_USERNAME@biowulf.nih.gov\nwhoami\npwd\n\n\n\n\n\n\nWarning\n\n\n\nDo not share accounts or credentials. Login nodes are for lightweight tasks such as editing scripts and submitting jobs, not intensive analyses.",
     "crumbs": [
       "Home",
-      "Onboarding",
+      "Getting Started",
       "Biowulf & HPC"
     ]
   },
@@ -43,7 +43,7 @@
     "text": "3. Organize project data\n\n\n\n\n\n\n\nLocation\nTypical use\n\n\n\n\n/home/$USER\nPersonal scripts and configuration\n\n\n/data\nAllocated research storage; confirm your group path\n\n\n/scratch\nTemporary working data; check current retention policy\n\n\n/fdb\nShared reference databases; verify versions and availability\n\n\n\nUse a group-approved writable project directory. The following example uses a practice directory in your home folder for tiny test files only.\nmkdir -p ~/proteomics-practice/{scripts,logs,results}\ncd ~/proteomics-practice\nls -lh\nFor real projects, separate raw data, metadata, reference databases, scripts, logs, intermediate files and results. Do not move restricted data into public repositories.",
     "crumbs": [
       "Home",
-      "Onboarding",
+      "Getting Started",
       "Biowulf & HPC"
     ]
   },
@@ -55,7 +55,7 @@
     "text": "4. Software environments\nmodule avail\nmodule avail R\nmodule list\nSelect the exact approved module version available on Biowulf. Record versions of R, DIA-NN, reference FASTA files and analysis packages when relevant. Consult the NIH HPC application catalog before choosing software.",
     "crumbs": [
       "Home",
-      "Onboarding",
+      "Getting Started",
       "Biowulf & HPC"
     ]
   },
@@ -67,7 +67,7 @@
     "text": "5. Submit a first SLURM job\n\n\n\nSLURM job lifecycle from script to queue, compute node, logs and review.\n\n\nCreate scripts/test.sh with the following contents. This test does not require proteomics data or additional software.\n#!/bin/bash\n#SBATCH --job-name=proteomics-test\n#SBATCH --cpus-per-task=1\n#SBATCH --mem=1g\n#SBATCH --time=00:05:00\n#SBATCH --output=logs/%x-%j.out\n\nset -euo pipefail\nhostname\ndate\nprintf 'Biowulf test completed successfully\\n' &gt; results/test.txt\nFrom ~/proteomics-practice, submit and monitor the job:\nsbatch scripts/test.sh\nsqueue -u \"$USER\"\nAfter the job finishes, replace JOB_ID with the returned numeric job ID:\nsacct -j JOB_ID --format=JobID,State,Elapsed,MaxRSS,ExitCode\ncat logs/proteomics-test-JOB_ID.out\ncat results/test.txt",
     "crumbs": [
       "Home",
-      "Onboarding",
+      "Getting Started",
       "Biowulf & HPC"
     ]
   },
@@ -79,7 +79,7 @@
     "text": "6. Scale to a proteomics analysis\nStart with a small subset of raw files. Confirm software versions, FASTA and sample metadata, inspect output and logs, then adjust memory, CPU and time based on observed usage. Do not assume that the test job resources are sufficient for DIA-NN or other production workflows.",
     "crumbs": [
       "Home",
-      "Onboarding",
+      "Getting Started",
       "Biowulf & HPC"
     ]
   },
@@ -91,7 +91,7 @@
     "text": "7. Troubleshooting\n\n\n\nSymptom\nFirst check\n\n\n\n\nJob remains pending\nsqueue and the pending reason\n\n\nOut of memory\nsacct, logs and requested memory\n\n\nTime limit exceeded\nElapsed time and requested wall time\n\n\nFile not found\nWorking directory, absolute paths and permissions\n\n\nModule not found\nmodule avail and application documentation",
     "crumbs": [
       "Home",
-      "Onboarding",
+      "Getting Started",
       "Biowulf & HPC"
     ]
   },
@@ -103,7 +103,7 @@
     "text": "8. Hands-on checkpoint\n\nLog in using your own account.\nCreate a small practice directory.\nSubmit the test job and record its ID.\nVerify the job state, log and result file.\nIdentify the approved storage and software for your first real analysis.\n\nExpected deliverable: a successful test job, its SLURM log and results/test.txt.\nContinue to R for Proteomics or Database Search.",
     "crumbs": [
       "Home",
-      "Onboarding",
+      "Getting Started",
       "Biowulf & HPC"
     ]
   },
@@ -115,7 +115,7 @@
     "text": "Official resources\n\nNIH HPC documentation\nBiowulf user guide\nGlobus at NIH HPC",
     "crumbs": [
       "Home",
-      "Onboarding",
+      "Getting Started",
       "Biowulf & HPC"
     ]
   },
@@ -127,7 +127,6 @@
     "text": "ProtPipe and ProtPipe2 are the central downstream analysis framework. The diagram describes the intended workflow; verify platform and module availability against the installed release. It does not imply joint cross-platform integration.",
     "crumbs": [
       "Home",
-      "ProtPipe",
       "ProtPipe / ProtPipe2"
     ]
   },
@@ -139,7 +138,6 @@
     "text": "ProtPipe and ProtPipe2 are the central downstream analysis framework. The diagram describes the intended workflow; verify platform and module availability against the installed release. It does not imply joint cross-platform integration.",
     "crumbs": [
       "Home",
-      "ProtPipe",
       "ProtPipe / ProtPipe2"
     ]
   },
@@ -151,7 +149,6 @@
     "text": "Inputs and execution\n\nPlatform-specific quantitative output and QC records.\nSample metadata, feature annotation and comparison plan.\nVersion-matched configuration and approved computing environment.\n\nCopy the approved configuration, update input paths and analysis settings, submit the approved script and retain logs and configuration with results. Review QC before interpreting statistical outputs.",
     "crumbs": [
       "Home",
-      "ProtPipe",
       "ProtPipe / ProtPipe2"
     ]
   },
@@ -160,615 +157,82 @@
     "href": "protpipe.html#validation-status",
     "title": "ProtPipe / ProtPipe2",
     "section": "Validation status",
-    "text": "Validation status\nInstallation location, exact commands, supported input schemas, example configuration and expected output names are not yet verified. Do not treat this page as a runnable protocol.\nAnalysis principles · Protocol template",
+    "text": "Validation status\nInstallation location, exact commands, supported input schemas, example configuration and expected output names are not yet verified. Do not treat this page as a runnable protocol.\nAnalysis principles · Protocol template\nContinue to practice datasets →\nReturn to platform selection",
     "crumbs": [
       "Home",
-      "ProtPipe",
       "ProtPipe / ProtPipe2"
     ]
   },
   {
-    "objectID": "troubleshooting.html",
-    "href": "troubleshooting.html",
-    "title": "Troubleshooting",
+    "objectID": "learn-r.html",
+    "href": "learn-r.html",
+    "title": "Learn R for Proteomics",
     "section": "",
-    "text": "Save these details:\n\nExact command or SLURM script\nJob ID and complete log file\nSoftware and database version\nInput and output paths\nExact error message",
+    "text": "R is useful throughout a proteomics project: importing quantitative tables, checking data quality, making figures, testing hypotheses, and creating reproducible reports. Learn the language alongside real biomedical data rather than in isolation.",
     "crumbs": [
       "Home",
-      "Resources",
-      "Troubleshooting"
+      "Getting Started",
+      "R & RStudio"
     ]
   },
   {
-    "objectID": "troubleshooting.html#before-asking-for-help",
-    "href": "troubleshooting.html#before-asking-for-help",
-    "title": "Troubleshooting",
-    "section": "",
-    "text": "Save these details:\n\nExact command or SLURM script\nJob ID and complete log file\nSoftware and database version\nInput and output paths\nExact error message",
+    "objectID": "learn-r.html#verify-your-r-and-rstudio-environment",
+    "href": "learn-r.html#verify-your-r-and-rstudio-environment",
+    "title": "Learn R for Proteomics",
+    "section": "Verify your R and RStudio environment",
+    "text": "Verify your R and RStudio environment\nInstall the approved version of R and RStudio Desktop if they are not already available on your workstation. Open RStudio and run these commands in its R Console:\nR.version.string\nsessionInfo()\n1 + 1\nRecord the R and package versions used for each analysis. Follow the version-specific ProtPipe documentation for analysis dependencies.",
     "crumbs": [
       "Home",
-      "Resources",
-      "Troubleshooting"
+      "Getting Started",
+      "R & RStudio"
     ]
   },
   {
-    "objectID": "troubleshooting.html#common-checks",
-    "href": "troubleshooting.html#common-checks",
-    "title": "Troubleshooting",
-    "section": "Common checks",
-    "text": "Common checks\n\n\n\n\n\n\n\nProblem area\nCheck first\n\n\n\n\nBiowulf job fails\nResource request, job log, quota, module, and paths\n\n\nNo input files found\nFile names, directory path, read permission, and sample sheet\n\n\nSearch output looks wrong\nFASTA version, parameters, FDR, and raw-file assignment\n\n\nDownstream analysis fails\nRequired columns, metadata names, configuration path, and input-output match",
+    "objectID": "learn-r.html#recommended-learning-path",
+    "href": "learn-r.html#recommended-learning-path",
+    "title": "Learn R for Proteomics",
+    "section": "Recommended learning path",
+    "text": "Recommended learning path\n\n1. Start with the R basics\nNCI BTEP: Introductory R for Novices is the recommended starting point for learners new to R. It introduces R/RStudio, R objects, vectors, data structures, importing data, and data frames. The course is designed for beginners and includes material for working with R on Biowulf.\nAfter completing the introductory material, use R for Data Science to practice data import, transformation, visualization, and reproducible workflows. Focus first on the chapters about data visualization, workflow basics, data transformation, and Quarto/R Markdown.\n\n\n2. Learn R in a biomedical context\nBioconductor Training provides hands-on courses and workshops for R-based biomedical and bioinformatics analysis. It is particularly helpful once you are comfortable with data frames and basic plotting.\nIntroduction to Bioinformatics and Computational Biology is a broader course from Shirley Liu’s group. We strongly recommend completing its labs; the companion 2021 STAT115 playlist provides the associated video lectures.\n\n\n3. Apply R to our proteomics workflow\nProtPipe2 documentation demonstrates the downstream analysis and visualization tasks that we use in proteomics, including QC, normalization, imputation, statistical testing, heatmaps, volcano plots, and PCA.\nThe ProtPipe GitHub repository is useful once you are ready to understand the code and workflow structure. It includes an example pipeline that accepts DIA-NN or Spectronaut protein-abundance output and generates QC reports, analyses, and visualizations.\n\n\n\n\n\n\nSuggested order: complete the BTEP R course; work through selected R for Data Science chapters; finish the Bioinformatics and Computational Biology labs; then use ProtPipe with the group’s example proteomics dataset.",
     "crumbs": [
       "Home",
-      "Resources",
-      "Troubleshooting"
+      "Getting Started",
+      "R & RStudio"
     ]
   },
   {
-    "objectID": "troubleshooting.html#who-to-contact",
-    "href": "troubleshooting.html#who-to-contact",
-    "title": "Troubleshooting",
-    "section": "Who to contact",
-    "text": "Who to contact\nContact Ziyi Li, Ph.D., Senior Biomedical Data Scientist / Senior Proteomics Data Specialist, at liz36@nih.gov.",
+    "objectID": "learn-r.html#skills-to-practice",
+    "href": "learn-r.html#skills-to-practice",
+    "title": "Learn R for Proteomics",
+    "section": "Skills to practice",
+    "text": "Skills to practice\nUse a small copy of the practice dataset to learn how to:\n\nRead a CSV or TSV result table into R.\nCheck sample names, missing values, and basic summary statistics.\nMake a PCA plot, boxplot, heatmap, and volcano plot.\nJoin protein-level results to sample metadata.\nWrite a short Quarto report that records the code and figures.",
     "crumbs": [
       "Home",
-      "Resources",
-      "Troubleshooting"
+      "Getting Started",
+      "R & RStudio"
     ]
   },
   {
-    "objectID": "nulisa.html",
-    "href": "nulisa.html",
-    "title": "NULISA",
-    "section": "",
-    "text": "NPQ, target annotation, plate metadata, control and LOD reports where available.",
+    "objectID": "learn-r.html#extra-practice-option",
+    "href": "learn-r.html#extra-practice-option",
+    "title": "Learn R for Proteomics",
+    "section": "Extra practice option",
+    "text": "Extra practice option\nPosit Cloud Primers offers browser-based practice exercises. It is optional, but useful if you prefer guided interactive lessons before working in a local RStudio session or on Biowulf.",
     "crumbs": [
       "Home",
-      "Platforms",
-      "NULISA"
+      "Getting Started",
+      "R & RStudio"
     ]
   },
   {
-    "objectID": "nulisa.html#required-inputs",
-    "href": "nulisa.html#required-inputs",
-    "title": "NULISA",
-    "section": "",
-    "text": "NPQ, target annotation, plate metadata, control and LOD reports where available.",
+    "objectID": "learn-r.html#when-to-ask-for-help",
+    "href": "learn-r.html#when-to-ask-for-help",
+    "title": "Learn R for Proteomics",
+    "section": "When to ask for help",
+    "text": "When to ask for help\nBring the R script or Quarto file, the exact error message, a small non-sensitive example of the input table, and the R/package versions you used.",
     "crumbs": [
       "Home",
-      "Platforms",
-      "NULISA"
-    ]
-  },
-  {
-    "objectID": "nulisa.html#platform-specific-qc",
-    "href": "nulisa.html#platform-specific-qc",
-    "title": "NULISA",
-    "section": "Platform-specific QC",
-    "text": "Platform-specific QC\nReview IPC and SC, plate-specific LOD, bridge samples and normalization history. Confirm control definitions for the delivered assay version.",
-    "crumbs": [
-      "Home",
-      "Platforms",
-      "NULISA"
-    ]
-  },
-  {
-    "objectID": "nulisa.html#downstream-analysis",
-    "href": "nulisa.html#downstream-analysis",
-    "title": "NULISA",
-    "section": "Downstream analysis",
-    "text": "Downstream analysis\nPreserve original measurements and QC flags. Use the applicable ProtPipe / ProtPipe2 workflow after confirming input compatibility and configuration.",
-    "crumbs": [
-      "Home",
-      "Platforms",
-      "NULISA"
-    ]
-  },
-  {
-    "objectID": "nulisa.html#resources",
-    "href": "nulisa.html#resources",
-    "title": "NULISA",
-    "section": "Resources",
-    "text": "Resources\nData analysis principles",
-    "crumbs": [
-      "Home",
-      "Platforms",
-      "NULISA"
-    ]
-  },
-  {
-    "objectID": "nulisa.html#validation-status",
-    "href": "nulisa.html#validation-status",
-    "title": "NULISA",
-    "section": "Validation status",
-    "text": "Validation status\nDraft guide. CARD-specific software versions, configurations, acceptance thresholds and practice datasets require verification before this becomes a runnable protocol.",
-    "crumbs": [
-      "Home",
-      "Platforms",
-      "NULISA"
-    ]
-  },
-  {
-    "objectID": "index.html#card-proteomics-onboarding",
-    "href": "index.html#card-proteomics-onboarding",
-    "title": "CARD Proteomics Onboarding",
-    "section": "CARD Proteomics Onboarding",
-    "text": "CARD Proteomics Onboarding\nPractical onboarding and reproducible computational proteomics across four platforms.\nGet started Explore platforms"
-  },
-  {
-    "objectID": "index.html#from-data-to-biological-discovery",
-    "href": "index.html#from-data-to-biological-discovery",
-    "title": "CARD Proteomics Onboarding",
-    "section": "From data to biological discovery",
-    "text": "From data to biological discovery"
-  },
-  {
-    "objectID": "index.html#choose-your-platform",
-    "href": "index.html#choose-your-platform",
-    "title": "CARD Proteomics Onboarding",
-    "section": "Choose your platform",
-    "text": "Choose your platform\n\n\nMass Spectrometry\nDIA-NN or Spectronaut → Search reports / intensity matrix.\n\n\nSomaScan\nVendor processing → ADAT / RFU.\n\n\nOlink\nVendor processing → NPX.\n\n\nNULISA\nVendor processing → NPQ."
-  },
-  {
-    "objectID": "index.html#learn-and-practice",
-    "href": "index.html#learn-and-practice",
-    "title": "CARD Proteomics Onboarding",
-    "section": "Learn and practice",
-    "text": "Learn and practice\nComputing & HPC · R for proteomics · Fundamentals · ProtPipe · Data analysis principles · Practice\nThis resource focuses on computational analysis. Keep restricted data and internal configurations on approved storage. Workflow diagrams describe the intended analysis framework, not a verified feature matrix for every software release."
-  },
-  {
-    "objectID": "protocol-template.html",
-    "href": "protocol-template.html",
-    "title": "Protocol & Reproducibility Template",
-    "section": "",
-    "text": "Copy this template for each tested workflow.\nProtocol title:\nOwner:\nLast reviewed:\nValidation status: Draft / Tested / Reviewed\nSoftware and version:\nComputing environment:\nInput schema and units:\nReference database and checksum (if applicable):\nConfiguration and command:\nExpected outputs:\nQC criteria and review decision:\nPractice dataset access:\nChange history:\nKeep protected paths, credentials and patient metadata out of public GitHub Pages.",
-    "crumbs": [
-      "Home",
-      "Resources",
-      "Protocol & Reproducibility Template"
-    ]
-  },
-  {
-    "objectID": "somascan.html",
-    "href": "somascan.html",
-    "title": "SomaScan",
-    "section": "",
-    "text": "ADAT, RFU, sample and analyte annotations, vendor QC reports.",
-    "crumbs": [
-      "Home",
-      "Platforms",
-      "SomaScan"
-    ]
-  },
-  {
-    "objectID": "somascan.html#required-inputs",
-    "href": "somascan.html#required-inputs",
-    "title": "SomaScan",
-    "section": "",
-    "text": "ADAT, RFU, sample and analyte annotations, vendor QC reports.",
-    "crumbs": [
-      "Home",
-      "Platforms",
-      "SomaScan"
-    ]
-  },
-  {
-    "objectID": "somascan.html#platform-specific-qc",
-    "href": "somascan.html#platform-specific-qc",
-    "title": "SomaScan",
-    "section": "Platform-specific QC",
-    "text": "Platform-specific QC\nReview sample/analyte flags, calibration, normalization history and batch or bridge design. Preserve assay identifiers.",
-    "crumbs": [
-      "Home",
-      "Platforms",
-      "SomaScan"
-    ]
-  },
-  {
-    "objectID": "somascan.html#downstream-analysis",
-    "href": "somascan.html#downstream-analysis",
-    "title": "SomaScan",
-    "section": "Downstream analysis",
-    "text": "Downstream analysis\nPreserve original measurements and QC flags. Use the applicable ProtPipe / ProtPipe2 workflow after confirming input compatibility and configuration.",
-    "crumbs": [
-      "Home",
-      "Platforms",
-      "SomaScan"
-    ]
-  },
-  {
-    "objectID": "somascan.html#resources",
-    "href": "somascan.html#resources",
-    "title": "SomaScan",
-    "section": "Resources",
-    "text": "Resources\nSomaDataIO",
-    "crumbs": [
-      "Home",
-      "Platforms",
-      "SomaScan"
-    ]
-  },
-  {
-    "objectID": "somascan.html#validation-status",
-    "href": "somascan.html#validation-status",
-    "title": "SomaScan",
-    "section": "Validation status",
-    "text": "Validation status\nDraft guide. CARD-specific software versions, configurations, acceptance thresholds and practice datasets require verification before this becomes a runnable protocol.",
-    "crumbs": [
-      "Home",
-      "Platforms",
-      "SomaScan"
-    ]
-  },
-  {
-    "objectID": "platforms.html",
-    "href": "platforms.html",
-    "title": "Proteomics Platforms",
-    "section": "",
-    "text": "Choose the platform matching your input data. Each requires its own QC and preprocessing before statistical analysis.\n\n\nMass Spectrometry\nDIA-NN or Spectronaut → Search reports / intensity matrix.\n\n\nSomaScan\nVendor processing → ADAT / RFU.\n\n\nOlink\nVendor processing → NPX.\n\n\nNULISA\nVendor processing → NPQ.\n\n\nDownstream analysis with ProtPipe",
-    "crumbs": [
-      "Home",
-      "Platforms",
-      "Proteomics Platforms"
-    ]
-  },
-  {
-    "objectID": "olink.html",
-    "href": "olink.html",
-    "title": "Olink",
-    "section": "",
-    "text": "NPX, OlinkID, sample metadata, panel and QC/LOD fields when available.",
-    "crumbs": [
-      "Home",
-      "Platforms",
-      "Olink"
-    ]
-  },
-  {
-    "objectID": "olink.html#required-inputs",
-    "href": "olink.html#required-inputs",
-    "title": "Olink",
-    "section": "",
-    "text": "NPX, OlinkID, sample metadata, panel and QC/LOD fields when available.",
-    "crumbs": [
-      "Home",
-      "Platforms",
-      "Olink"
-    ]
-  },
-  {
-    "objectID": "olink.html#platform-specific-qc",
-    "href": "olink.html#platform-specific-qc",
-    "title": "Olink",
-    "section": "Platform-specific QC",
-    "text": "Platform-specific QC\nReview sample and assay QC, detection rates, plate effects and normalization history. Confirm NPX scale before transformation.",
-    "crumbs": [
-      "Home",
-      "Platforms",
-      "Olink"
-    ]
-  },
-  {
-    "objectID": "olink.html#downstream-analysis",
-    "href": "olink.html#downstream-analysis",
-    "title": "Olink",
-    "section": "Downstream analysis",
-    "text": "Downstream analysis\nPreserve original measurements and QC flags. Use the applicable ProtPipe / ProtPipe2 workflow after confirming input compatibility and configuration.",
-    "crumbs": [
-      "Home",
-      "Platforms",
-      "Olink"
-    ]
-  },
-  {
-    "objectID": "olink.html#resources",
-    "href": "olink.html#resources",
-    "title": "Olink",
-    "section": "Resources",
-    "text": "Resources\nOlinkAnalyze",
-    "crumbs": [
-      "Home",
-      "Platforms",
-      "Olink"
-    ]
-  },
-  {
-    "objectID": "olink.html#validation-status",
-    "href": "olink.html#validation-status",
-    "title": "Olink",
-    "section": "Validation status",
-    "text": "Validation status\nDraft guide. CARD-specific software versions, configurations, acceptance thresholds and practice datasets require verification before this becomes a runnable protocol.",
-    "crumbs": [
-      "Home",
-      "Platforms",
-      "Olink"
-    ]
-  },
-  {
-    "objectID": "data-analysis.html",
-    "href": "data-analysis.html",
-    "title": "Downstream Data Analysis",
-    "section": "",
-    "text": "This section explains why and when to use analysis methods within the ProtPipe framework. It is not a separate pipeline.\n\n\n\n\n\n\n\nStage\nReview before proceeding\n\n\n\n\nImport\nSample identifiers, units, feature annotation and QC flags\n\n\nQC\nPlatform-specific metrics, missingness, distributions, PCA and outliers\n\n\nPreprocessing\nFiltering, LOD handling, normalization history and batch confounding\n\n\nStatistics\nDesign, covariates, contrasts and multiple testing\n\n\nFunctional analysis\nIdentifier mapping, background universe and interpretation\n\n\n\nUse project-validated acceptance criteria. Do not apply a single numeric threshold or imputation rule across platforms. Investigate unexplained outliers and confounded designs before proceeding.",
-    "crumbs": [
-      "Home",
-      "Data Analysis",
-      "Downstream Data Analysis"
-    ]
-  },
-  {
-    "objectID": "spectronaut-directdia.html",
-    "href": "spectronaut-directdia.html",
-    "title": "Spectronaut DirectDIA Protocol",
-    "section": "",
-    "text": "This protocol is for library-free DIA analysis in Spectronaut. DirectDIA builds a project-specific library from the DIA runs and then uses it for targeted analysis of those same runs. Confirm the approved Spectronaut version and site-specific compute procedure before beginning.",
-    "crumbs": [
-      "Home",
-      "Platforms",
-      "Spectronaut DirectDIA Protocol"
-    ]
-  },
-  {
-    "objectID": "spectronaut-directdia.html#prepare-inputs",
-    "href": "spectronaut-directdia.html#prepare-inputs",
-    "title": "Spectronaut DirectDIA Protocol",
-    "section": "1. Prepare inputs",
-    "text": "1. Prepare inputs\nBefore creating an analysis, confirm that you have:\n\nDIA raw files in a Spectronaut-supported format.\nA tabular sample sheet with unique run names, sample IDs, conditions, and biological replicates.\nA human reference-proteome FASTA and the 381-entry Universal Contaminants FASTA supplied with this handbook, including version/date in the file names and analysis notes.\nThe approved settings schema for the experiment, if your group maintains one.\nA project directory with separate raw/, results/, logs/, and reports/ locations.\n\n\n\n\n\n\n\nDo not start with all files. First run a representative subset and check its output. This catches file, database, and settings problems before using substantial compute time.",
-    "crumbs": [
-      "Home",
-      "Platforms",
-      "Spectronaut DirectDIA Protocol"
-    ]
-  },
-  {
-    "objectID": "spectronaut-directdia.html#create-the-directdia-analysis",
-    "href": "spectronaut-directdia.html#create-the-directdia-analysis",
-    "title": "Spectronaut DirectDIA Protocol",
-    "section": "2. Create the DirectDIA analysis",
-    "text": "2. Create the DirectDIA analysis\nIn Spectronaut’s Analysis Perspective:\n\nSelect Set up a directDIA Analysis.\nGive the analysis a descriptive, versioned name, for example ProjectName_directDIA_v1.\nAdd the DIA run files. Confirm that every displayed run name matches the sample sheet.\nAdd the two FASTA files described below: first the approved Human FASTA, then Universal_Contaminants_381.fasta. Record both full file names in the analysis notebook or README.\nSelect the approved search and analysis settings schema. If no approved schema exists, start from the current default/factory schema and document every change.\nAdd conditions and replicates in the experimental-design editor if differential analysis or post-analysis processing is planned.\nReview the setup summary carefully, then save the experiment before starting it.",
-    "crumbs": [
-      "Home",
-      "Platforms",
-      "Spectronaut DirectDIA Protocol"
-    ]
-  },
-  {
-    "objectID": "spectronaut-directdia.html#human-and-contaminant-fasta-files",
-    "href": "spectronaut-directdia.html#human-and-contaminant-fasta-files",
-    "title": "Spectronaut DirectDIA Protocol",
-    "section": "Human and contaminant FASTA files",
-    "text": "Human and contaminant FASTA files\nFor a standard human-proteome search, add these two files separately in the DirectDIA setup wizard:\n\nHuman FASTA: the group-approved release of the UniProt human reference proteome (UP000005640).\nContaminants FASTA: the handbook’s 381-entry Universal Contaminants FASTA, resources/fasta/Universal_Contaminants_381.fasta.\n\nIn Spectronaut, click Add FASTA once for the Human FASTA and click Add FASTA again for the Universal Contaminants FASTA. Confirm that both names appear in the selected-database list before continuing.\nSave the UniProt release/date, source URLs, checksums, and both exact file names with the analysis. Do not download a FASTA from an unrecorded source or overwrite an earlier database file.\n\n\n\n\n\n\nConfirm the database with the project lead. Some projects use canonical sequences only, whereas others include reviewed isoforms. Use one documented choice consistently across all samples being compared. The contaminants FASTA is from Frankenfield AM, Ni J, Ahmed M, and Hao L, Journal of Proteome Research (2022), doi: 10.1021/acs.jproteome.2c00145.",
-    "crumbs": [
-      "Home",
-      "Platforms",
-      "Spectronaut DirectDIA Protocol"
-    ]
-  },
-  {
-    "objectID": "spectronaut-directdia.html#review-the-settings-before-running",
-    "href": "spectronaut-directdia.html#review-the-settings-before-running",
-    "title": "Spectronaut DirectDIA Protocol",
-    "section": "3. Review the settings before running",
-    "text": "3. Review the settings before running\nThe group lead should confirm these settings for each experiment:\n\n\n\n\n\n\n\nSetting area\nConfirm\n\n\n\n\nDigestion\nEnzyme, missed cleavages, peptide-length limits, and protein N-terminal handling match sample preparation.\n\n\nModifications\nFixed and variable modifications match the protocol; do not add exploratory modifications without documenting why.\n\n\nSearch\nPrecursor/fragment mass accuracy and instrument settings are appropriate for the acquisition method.\n\n\nIdentification confidence\nPeptide/precursor/protein FDR thresholds follow the group standard.\n\n\nQuantification\nCross-run normalization, interference correction, and filtering are appropriate and documented.\n\n\nReporting\nInclude the reports needed for QC, downstream ProtPipe input, and a record of settings.",
-    "crumbs": [
-      "Home",
-      "Platforms",
-      "Spectronaut DirectDIA Protocol"
-    ]
-  },
-  {
-    "objectID": "spectronaut-directdia.html#run-on-the-approved-compute-environment",
-    "href": "spectronaut-directdia.html#run-on-the-approved-compute-environment",
-    "title": "Spectronaut DirectDIA Protocol",
-    "section": "4. Run on the approved compute environment",
-    "text": "4. Run on the approved compute environment\nUse the group-approved Spectronaut installation and job-submission procedure. Spectronaut licenses, executable locations, and supported operating environments vary, so do not copy a command from another project without confirming it locally.\nRecord:\n\nSpectronaut version and license environment.\nJob ID, host/compute environment, start and finish times.\nInput directory, FASTA path, settings schema, and output directory.\nThe exact command or saved experiment configuration.",
-    "crumbs": [
-      "Home",
-      "Platforms",
-      "Spectronaut DirectDIA Protocol"
-    ]
-  },
-  {
-    "objectID": "spectronaut-directdia.html#check-results-before-downstream-analysis",
-    "href": "spectronaut-directdia.html#check-results-before-downstream-analysis",
-    "title": "Spectronaut DirectDIA Protocol",
-    "section": "5. Check results before downstream analysis",
-    "text": "5. Check results before downstream analysis\nAfter a successful run, inspect:\n\nThe job log for warnings and failed run files.\nIdentification counts across runs; unusually low counts may indicate a file or settings problem.\nRetention-time alignment and other run-level QC summaries.\nMissingness, intensity distributions, and sample clustering/PCA.\nExperimental-design labels and the exported report column names.\n\nOnly proceed to ProtPipe or other downstream analysis after the group lead agrees that the QC is acceptable.",
-    "crumbs": [
-      "Home",
-      "Platforms",
-      "Spectronaut DirectDIA Protocol"
-    ]
-  },
-  {
-    "objectID": "spectronaut-directdia.html#archive-the-analysis",
-    "href": "spectronaut-directdia.html#archive-the-analysis",
-    "title": "Spectronaut DirectDIA Protocol",
-    "section": "6. Archive the analysis",
-    "text": "6. Archive the analysis\nSave the final settings schema, run/sample mapping, FASTA copy or checksum, logs, and report exports alongside the results. Where permitted, also save the DirectDIA search archive so the analysis can be revisited without reconstructing the setup.",
-    "crumbs": [
-      "Home",
-      "Platforms",
-      "Spectronaut DirectDIA Protocol"
-    ]
-  },
-  {
-    "objectID": "spectronaut-directdia.html#reference",
-    "href": "spectronaut-directdia.html#reference",
-    "title": "Spectronaut DirectDIA Protocol",
-    "section": "Reference",
-    "text": "Reference\nFor software-specific details, use the current Spectronaut user manual. The manual describes DirectDIA as a library-free workflow that starts from DIA files and a FASTA database, then guides the user through run selection, database assignment, settings, experimental design, and final setup review.",
-    "crumbs": [
-      "Home",
-      "Platforms",
-      "Spectronaut DirectDIA Protocol"
-    ]
-  },
-  {
-    "objectID": "ms.html",
-    "href": "ms.html",
-    "title": "Mass Spectrometry at CARD",
-    "section": "",
-    "text": "Orbitrap Eclipse\nTribrid architecture combining quadrupole, Orbitrap and linear ion trap.\nOfficial product photograph and specifications\n\n\n\nOrbitrap Astral\nParallel Orbitrap and Astral analyzers for high-throughput proteomics.\nOfficial product photograph and specifications\n\n\n\nOrbitrap Astral Zoom\nUpdated ion handling and acquisition architecture for sensitivity and throughput.\nOfficial product photograph and specifications\n\n\nInstrument names are local nicknames; Yoshi spelling is provisional. Instrument capabilities are not equivalent to validated CARD acquisition settings.",
-    "crumbs": [
-      "Home",
-      "Platforms",
-      "Mass Spectrometry at CARD"
-    ]
-  },
-  {
-    "objectID": "ms.html#meet-our-instruments",
-    "href": "ms.html#meet-our-instruments",
-    "title": "Mass Spectrometry at CARD",
-    "section": "",
-    "text": "Orbitrap Eclipse\nTribrid architecture combining quadrupole, Orbitrap and linear ion trap.\nOfficial product photograph and specifications\n\n\n\nOrbitrap Astral\nParallel Orbitrap and Astral analyzers for high-throughput proteomics.\nOfficial product photograph and specifications\n\n\n\nOrbitrap Astral Zoom\nUpdated ion handling and acquisition architecture for sensitivity and throughput.\nOfficial product photograph and specifications\n\n\nInstrument names are local nicknames; Yoshi spelling is provisional. Instrument capabilities are not equivalent to validated CARD acquisition settings.",
-    "crumbs": [
-      "Home",
-      "Platforms",
-      "Mass Spectrometry at CARD"
-    ]
-  },
-  {
-    "objectID": "ms.html#card-ms-proteomics-workflow",
-    "href": "ms.html#card-ms-proteomics-workflow",
-    "title": "Mass Spectrometry at CARD",
-    "section": "CARD MS proteomics workflow",
-    "text": "CARD MS proteomics workflow\n\n\n\nFrom SP3 sample preparation through primary processing and ProtPipe downstream analysis.\n\n\nThe published CARD workflow combines automated sample preparation, FAIMS-DIA acquisition and library-free search. Current acquisition settings, including whether FAIMS is used, must be confirmed for each instrument and project.",
-    "crumbs": [
-      "Home",
-      "Platforms",
-      "Mass Spectrometry at CARD"
-    ]
-  },
-  {
-    "objectID": "ms.html#technology-fundamentals",
-    "href": "ms.html#technology-fundamentals",
-    "title": "Mass Spectrometry at CARD",
-    "section": "Technology fundamentals",
-    "text": "Technology fundamentals\n\nSP3: sample preparation\nSingle-pot solid-phase-enhanced sample preparation uses beads to capture proteins under suitable solvent conditions, enabling cleanup and subsequent enzymatic digestion. Automation supports consistent processing of many samples. Record preparation plate, batch, protein input and digestion conditions when available.\n\n\nLC-MS/MS: separation and measurement\nLiquid chromatography separates peptides over retention time. Electrospray generates ions. MS1 measures precursor mass-to-charge ratios (m/z); MS2 measures fragments generated from selected precursor ions. Fragment patterns support peptide identification, while ion signals support quantification.\n\n\n\nConceptual LC-MS/MS measurements.\n\n\n\n\nFAIMS: gas-phase ion filtering\nHigh-field asymmetric waveform ion mobility spectrometry exploits differences in ion mobility between high and low electric fields. A compensation voltage (CV) selects ions transmitted through the device. CV can affect peptide coverage and signal intensity; record it alongside the instrument method rather than assuming all runs are comparable.\n\n\nDDA versus DIA\n\n\n\nConceptual comparison of DDA and DIA acquisition.\n\n\nDDA selects individual precursors based on survey scans and acquisition rules. DIA fragments ions within predefined m/z windows, producing multiplexed spectra that computational tools deconvolve. DIA can improve sampling consistency but does not eliminate missing values or interference.",
-    "crumbs": [
-      "Home",
-      "Platforms",
-      "Mass Spectrometry at CARD"
-    ]
-  },
-  {
-    "objectID": "ms.html#primary-data-processing",
-    "href": "ms.html#primary-data-processing",
-    "title": "Mass Spectrometry at CARD",
-    "section": "Primary data processing",
-    "text": "Primary data processing\nUse the appropriate DIA-NN / database search guide or Spectronaut guide. Record software version, FASTA release and checksum, enzyme, modifications, acquisition settings, library strategy and FDR settings. Preserve raw files, search configuration, logs and original reports.\n\n\n\n\n\n\n\nData level\nMeaning\n\n\n\n\nPeptide\nAmino-acid sequence\n\n\nPrecursor\nPeptide ion with defined charge and modification state\n\n\nProtein group\nProteins grouped by the inference rules of the search engine\n\n\nIntensity\nQuantitative ion-derived signal, not absolute protein concentration by default\n\n\nq-value\nEstimated FDR-related confidence measure at the specified reporting level\n\n\n\nShared peptides can map to multiple proteins. Do not assume a protein group represents one uniquely resolved gene product.",
-    "crumbs": [
-      "Home",
-      "Platforms",
-      "Mass Spectrometry at CARD"
-    ]
-  },
-  {
-    "objectID": "ms.html#downstream-analysis-with-protpipe",
-    "href": "ms.html#downstream-analysis-with-protpipe",
-    "title": "Mass Spectrometry at CARD",
-    "section": "Downstream analysis with ProtPipe",
-    "text": "Downstream analysis with ProtPipe\nUse the applicable ProtPipe / ProtPipe2 workflow for data import, QC, preprocessing, statistical analysis, functional analysis and visualization, subject to supported input formats and installed version. Preserve the sample sheet and original quantification report. Scientific interpretation remains a researcher responsibility.\n\n\n\n\n\n\n\nQC check\nReview before proceeding\n\n\n\n\nIdentifications\nCompare comparable sample types and acquisition methods\n\n\nFDR\nConfirm filtering at the relevant reporting level\n\n\nRetention time\nInspect drift and alignment failures\n\n\nContaminants\nInvestigate unusually dominant contaminant signals\n\n\nMissingness\nInvestigate sample-specific or batch-specific patterns\n\n\nReplicates and PCA\nInvestigate unexplained variability or outliers\n\n\n\nThese are review principles, not approved numerical CARD acceptance thresholds.",
-    "crumbs": [
-      "Home",
-      "Platforms",
-      "Mass Spectrometry at CARD"
-    ]
-  },
-  {
-    "objectID": "ms.html#published-card-method",
-    "href": "ms.html#published-card-method",
-    "title": "Mass Spectrometry at CARD",
-    "section": "Published CARD method",
-    "text": "Published CARD method\nReilly et al. (2023). A fully automated FAIMS-DIA mass spectrometry-based proteomic pipeline. Cell Reports Methods 3(10), 100593. PubMed · Full text · DOI.\nThe study evaluated an automated 96-well workflow and reported more than 9,000 quantifiable proteins with less than 10% missingness in iPSC-derived neurons using single-shot FAIMS-DIA at −35 V. These results describe that experiment, not universal acceptance criteria or current Astral settings.",
-    "crumbs": [
-      "Home",
-      "Platforms",
-      "Mass Spectrometry at CARD"
-    ]
-  },
-  {
-    "objectID": "ms.html#hands-on-practice",
-    "href": "ms.html#hands-on-practice",
-    "title": "Mass Spectrometry at CARD",
-    "section": "Hands-on practice",
-    "text": "Hands-on practice\nRead the published method and identify the acquisition settings, search strategy and reported performance. Then consult the practice dataset guide. A validated raw-file subset, FASTA, search configuration and expected outputs must be established before assigning a runnable exercise.",
-    "crumbs": [
-      "Home",
-      "Platforms",
-      "Mass Spectrometry at CARD"
-    ]
-  },
-  {
-    "objectID": "ms.html#protocol-status",
-    "href": "ms.html#protocol-status",
-    "title": "Mass Spectrometry at CARD",
-    "section": "Protocol status",
-    "text": "Protocol status\n\nEditorial update: 2026-12-17\nOwner and reviewer: pending CARD confirmation\nValidation: educational overview; not an instrument operating SOP or tested computational protocol\nChange history: added instrument overview, CARD published method, original diagrams and downstream analysis guidance.",
-    "crumbs": [
-      "Home",
-      "Platforms",
-      "Mass Spectrometry at CARD"
-    ]
-  },
-  {
-    "objectID": "example-dataset.html",
-    "href": "example-dataset.html",
-    "title": "Example Dataset",
-    "section": "",
-    "text": "The group provides a protected practice dataset so new members can run the same analysis and compare their results with an expected output.",
-    "crumbs": [
-      "Home",
-      "Practice",
-      "Example Dataset"
-    ]
-  },
-  {
-    "objectID": "example-dataset.html#recommended-exercise",
-    "href": "example-dataset.html#recommended-exercise",
-    "title": "Example Dataset",
-    "section": "Recommended exercise",
-    "text": "Recommended exercise\n\nCopy the practice files to your approved working space.\nRun the documented DIA-NN or Spectronaut test workflow.\nCompare the key output files with the expected results.\nRun the corresponding ProtPipe configuration.\nDiscuss unexpected QC results with your mentor.\n\n\n\n\n\n\n\nDo not store raw instrument files in GitHub. Store them on approved institutional or Biowulf storage, then link to the location from this page.",
-    "crumbs": [
-      "Home",
-      "Practice",
-      "Example Dataset"
-    ]
-  },
-  {
-    "objectID": "database-search.html",
-    "href": "database-search.html",
-    "title": "Database Search",
-    "section": "",
-    "text": "All searches should use the group-approved FASTA database and documented software settings. Record database version, tool version, parameters, sample sheet, command, and output directory.",
-    "crumbs": [
-      "Home",
-      "Platforms",
-      "Database Search"
-    ]
-  },
-  {
-    "objectID": "database-search.html#spectronaut",
-    "href": "database-search.html#spectronaut",
-    "title": "Database Search",
-    "section": "Spectronaut",
-    "text": "Spectronaut\n\nInputs\n\nRaw files\nGroup-approved human FASTA plus resources/fasta/Universal_Contaminants_381.fasta, and, where applicable, a spectral library\nSample metadata\n\n\n\nChecklist\n\nConfirm raw-file names match the sample sheet.\nStart from the validated group settings template.\nRun a small representative subset first.\nReview identification, quantification, and QC reports before full-scale analysis.\n\n\n\nGroup-specific command\nAdd the approved Spectronaut module/container, script, FASTA path, and output convention here.\nFor the step-by-step library-free workflow, follow the Spectronaut DirectDIA protocol.",
-    "crumbs": [
-      "Home",
-      "Platforms",
-      "Database Search"
-    ]
-  },
-  {
-    "objectID": "database-search.html#dia-nn",
-    "href": "database-search.html#dia-nn",
-    "title": "Database Search",
-    "section": "DIA-NN",
-    "text": "DIA-NN\n\nHands-on Biowulf tutorial\nFollow the group’s How to Run DIA-NN on Biowulf guide for the detailed environment-specific workflow. Use it together with the group-approved FASTA, configuration, and storage paths.\n\n\nLibrary-free workflow\nUse the documented human-plus-contaminants FASTA database and parameters appropriate for the instrument and digestion protocol. Review precursor and protein-level FDR settings before running.\ndiann --fasta &lt;approved_database.fasta&gt; \\\n  --f &lt;raw_file_1&gt; --f &lt;raw_file_2&gt; \\\n  --out &lt;output_directory&gt;/report.tsv \\\n  &lt;lab-approved-parameters&gt;\n\n\nBefore accepting results\n\nConfirm the expected report and QC files were produced.\nInspect identification numbers and retention-time behavior.\nCheck that the sample names and output location are correct.\nKeep the exact command and log with the result files.",
-    "crumbs": [
-      "Home",
-      "Platforms",
-      "Database Search"
+      "Getting Started",
+      "R & RStudio"
     ]
   },
   {
@@ -779,7 +243,6 @@
     "text": "This learning path is designed for new members working on proteomics data processing and downstream analysis. Adapt the pace to your experience and project requirements.",
     "crumbs": [
       "Home",
-      "Onboarding",
       "Getting Started"
     ]
   },
@@ -791,7 +254,6 @@
     "text": "01 / Understand the workflow\n\nChoose your platform, then follow ProtPipe for downstream analysis.",
     "crumbs": [
       "Home",
-      "Onboarding",
       "Getting Started"
     ]
   },
@@ -800,95 +262,892 @@
     "href": "onboarding.html#before-you-begin",
     "title": "Getting Started",
     "section": "02 / Before you begin",
-    "text": "02 / Before you begin\n\n0 of 5 completed\n\n NIH HPC / Biowulf accessRequest an account and appropriate group project access.\n Data and reference filesConfirm approved storage, input data, metadata and platform-specific reference files.\n Computational environmentSet up R and the required software and packages.\n Analysis workflowConfirm the appropriate search and analysis workflow with your mentor.\n ReproducibilityRecord software versions, commands, configurations and output paths.\nProgress is stored locally in this browser when local storage is available.\nReset checklist",
+    "text": "02 / Before you begin\nSet up your computing environment and confirm data access before starting an analysis.\n\n0 of 4 completed\n\n QumuloRequest access to CARD shared storage and verify access to your approved project data.\n BiowulfObtain an NIH HPC account and verify SSH access.\n Mac WorkstationSet up your local Mac, Terminal and approved software.\n R & RStudioInstall or verify R and RStudio and test your R environment.\nProgress is saved in this browser only, when local storage is available.\nReset checklist\n\n\nSetup guides: Qumulo · Biowulf · Mac Workstation · R & RStudio",
     "crumbs": [
       "Home",
-      "Onboarding",
       "Getting Started"
     ]
   },
   {
-    "objectID": "onboarding.html#your-first-week",
-    "href": "onboarding.html#your-first-week",
+    "objectID": "onboarding.html#choose-your-platform",
+    "href": "onboarding.html#choose-your-platform",
     "title": "Getting Started",
-    "section": "03 / Your first week",
-    "text": "03 / Your first week\nThe following is a suggested learning sequence, not a required deadline.\n\n\nDAY 1\n\nProteomics fundamentals\nLearning objective: Understand MS, SomaScan, Olink and NULISA measurement principles.\nDeliverable: Identify the measurement units and feature identifiers for your platform.\nLearn proteomics →\n\n\n\nDAY 2\n\nComputational environment\nLearning objective: Learn basic Linux, Biowulf, SLURM and R workflows.\nDeliverable: Submit a practice job and inspect its output.\nBiowulf basics → · R resources →\n\n\n\nDAY 3\n\nPrimary data processing\nLearning objective: Understand platform-specific processing, QC reports and input formats.\nDeliverable: Inspect a platform output and its QC records; for MS, run a practice search when access permits.\nChoose your platform →\n\n\n\nDAY 4\n\nDownstream analysis\nLearning objective: Use the ProtPipe workflow to understand QC, preprocessing and statistical analysis.\nDeliverable: Generate and interpret an initial QC and analysis report.\nProtPipe workflow →\n\n\n\nDAY 5\n\nHands-on practice and review\nLearning objective: Review results, identify issues and document the workflow.\nDeliverable: Produce a reproducible practice analysis with recorded parameters and limitations.\nExample dataset → · Troubleshooting →",
+    "section": "03 / Choose your platform",
+    "text": "03 / Choose your platform\n\n\nMass Spectrometry\nDIA-NN or Spectronaut → Search reports / intensity matrix.\n\n\nSomaScan\nVendor processing → ADAT / RFU.\n\n\nOlink\nVendor processing → NPX.\n\n\nNULISA\nVendor processing → NPQ.\n\n\nContinue to ProtPipe / ProtPipe2 for downstream analysis or explore the practice datasets.",
     "crumbs": [
       "Home",
-      "Onboarding",
       "Getting Started"
     ]
   },
   {
-    "objectID": "onboarding.html#hands-on-practice",
-    "href": "onboarding.html#hands-on-practice",
-    "title": "Getting Started",
-    "section": "04 / Hands-on practice",
-    "text": "04 / Hands-on practice\n\nPractice dataset\nReview the input requirements and confirm data access and expected outputs with your mentor before starting. Restricted input files remain on approved NIH storage.\nExplore the example dataset →",
-    "crumbs": [
-      "Home",
-      "Onboarding",
-      "Getting Started"
-    ]
-  },
-  {
-    "objectID": "learn-r.html",
-    "href": "learn-r.html",
-    "title": "Learn R for Proteomics",
+    "objectID": "database-search.html",
+    "href": "database-search.html",
+    "title": "Database Search & Quantification",
     "section": "",
-    "text": "R is useful throughout a proteomics project: importing quantitative tables, checking data quality, making figures, testing hypotheses, and creating reproducible reports. Learn the language alongside real biomedical data rather than in isolation.",
+    "text": "Mass Spectrometry · Step 3 of 6\nDIA-NN and Spectronaut identify and quantify peptides and proteins from DIA mass spectrometry data. At CARD, choose the software and computing environment appropriate to your project.",
     "crumbs": [
       "Home",
-      "Onboarding",
-      "Learn R for Proteomics"
+      "Mass Spectrometry",
+      "3. Database Search"
     ]
   },
   {
-    "objectID": "learn-r.html#recommended-learning-path",
-    "href": "learn-r.html#recommended-learning-path",
-    "title": "Learn R for Proteomics",
-    "section": "Recommended learning path",
-    "text": "Recommended learning path\n\n1. Start with the R basics\nNCI BTEP: Introductory R for Novices is the recommended starting point for learners new to R. It introduces R/RStudio, R objects, vectors, data structures, importing data, and data frames. The course is designed for beginners and includes material for working with R on Biowulf.\nAfter completing the introductory material, use R for Data Science to practice data import, transformation, visualization, and reproducible workflows. Focus first on the chapters about data visualization, workflow basics, data transformation, and Quarto/R Markdown.\n\n\n2. Learn R in a biomedical context\nBioconductor Training provides hands-on courses and workshops for R-based biomedical and bioinformatics analysis. It is particularly helpful once you are comfortable with data frames and basic plotting.\nIntroduction to Bioinformatics and Computational Biology is a broader course from Shirley Liu’s group. We strongly recommend completing its labs; the companion 2021 STAT115 playlist provides the associated video lectures.\n\n\n3. Apply R to our proteomics workflow\nProtPipe2 documentation demonstrates the downstream analysis and visualization tasks that we use in proteomics, including QC, normalization, imputation, statistical testing, heatmaps, volcano plots, and PCA.\nThe ProtPipe GitHub repository is useful once you are ready to understand the code and workflow structure. It includes an example pipeline that accepts DIA-NN or Spectronaut protein-abundance output and generates QC reports, analyses, and visualizations.\n\n\n\n\n\n\nSuggested order: complete the BTEP R course; work through selected R for Data Science chapters; finish the Bioinformatics and Computational Biology labs; then use ProtPipe with the group’s example proteomics dataset.",
+    "objectID": "database-search.html#choose-the-software",
+    "href": "database-search.html#choose-the-software",
+    "title": "Database Search & Quantification",
+    "section": "Choose the software",
+    "text": "Choose the software\n\n\nDIA-NN\nBiowulf (HPC) — SLURM batch processing.\nCARD Lab Workstations — PC1, PC2, PC3, PC4, PC5.\nOpen the DIA-NN guide →\n\n\nSpectronaut\nCARD Lab Workstations — PC2, PC3, PC5.\nLocal Windows-based processing at CARD.\nOpen the Spectronaut guide →",
     "crumbs": [
       "Home",
-      "Onboarding",
-      "Learn R for Proteomics"
+      "Mass Spectrometry",
+      "3. Database Search"
     ]
   },
   {
-    "objectID": "learn-r.html#skills-to-practice",
-    "href": "learn-r.html#skills-to-practice",
-    "title": "Learn R for Proteomics",
-    "section": "Skills to practice",
-    "text": "Skills to practice\nUse a small copy of the practice dataset to learn how to:\n\nRead a CSV or TSV result table into R.\nCheck sample names, missing values, and basic summary statistics.\nMake a PCA plot, boxplot, heatmap, and volcano plot.\nJoin protein-level results to sample metadata.\nWrite a short Quarto report that records the code and figures.",
+    "objectID": "database-search.html#availability-at-card",
+    "href": "database-search.html#availability-at-card",
+    "title": "Database Search & Quantification",
+    "section": "Availability at CARD",
+    "text": "Availability at CARD\n\n\n\nComputing environment\nDIA-NN\nSpectronaut\n\n\n\n\nBiowulf (HPC)\n✓\n—\n\n\nCARD PC1\n✓\n—\n\n\nCARD PC2\n✓\n✓\n\n\nCARD PC3\n✓\n✓\n\n\nCARD PC4\n✓\n—\n\n\nCARD PC5\n✓\n✓\n\n\n\nConfirm this deployment table with the group before relying on it; installed versions, licenses and workstation availability can change.",
     "crumbs": [
       "Home",
-      "Onboarding",
-      "Learn R for Proteomics"
+      "Mass Spectrometry",
+      "3. Database Search"
     ]
   },
   {
-    "objectID": "learn-r.html#extra-practice-option",
-    "href": "learn-r.html#extra-practice-option",
-    "title": "Learn R for Proteomics",
-    "section": "Extra practice option",
-    "text": "Extra practice option\nPosit Cloud Primers offers browser-based practice exercises. It is optional, but useful if you prefer guided interactive lessons before working in a local RStudio session or on Biowulf.",
+    "objectID": "database-search.html#required-inputs-and-records",
+    "href": "database-search.html#required-inputs-and-records",
+    "title": "Database Search & Quantification",
+    "section": "Required inputs and records",
+    "text": "Required inputs and records\n\nRaw MS files and matching sample metadata.\nGroup-approved human FASTA plus the 381-entry Universal Contaminants FASTA, and a spectral library if applicable.\nVersion-matched settings for the instrument and experiment.\nApproved output and log locations.\n\nRecord software version, FASTA release and checksum, enzyme, modifications, acquisition method, library strategy, FDR settings, raw-file names, configuration, output path and logs.",
     "crumbs": [
       "Home",
-      "Onboarding",
-      "Learn R for Proteomics"
+      "Mass Spectrometry",
+      "3. Database Search"
     ]
   },
   {
-    "objectID": "learn-r.html#when-to-ask-for-help",
-    "href": "learn-r.html#when-to-ask-for-help",
-    "title": "Learn R for Proteomics",
-    "section": "When to ask for help",
-    "text": "When to ask for help\nBring the R script or Quarto file, the exact error message, a small non-sensitive example of the input table, and the R/package versions you used.",
+    "objectID": "database-search.html#output",
+    "href": "database-search.html#output",
+    "title": "Database Search & Quantification",
+    "section": "Output",
+    "text": "Output\nPreserve the original quantification report and QC information. Continue to Understanding MS Data and then the applicable ProtPipe workflow.\n\n← LC-MS/MS acquisition\nUnderstanding MS data →",
     "crumbs": [
       "Home",
-      "Onboarding",
-      "Learn R for Proteomics"
+      "Mass Spectrometry",
+      "3. Database Search"
+    ]
+  },
+  {
+    "objectID": "example-dataset.html",
+    "href": "example-dataset.html",
+    "title": "Example Dataset",
+    "section": "",
+    "text": "The group provides a protected practice dataset so new members can run the same analysis and compare their results with an expected output.",
+    "crumbs": [
+      "Home",
+      "Practice Datasets"
+    ]
+  },
+  {
+    "objectID": "example-dataset.html#recommended-exercise",
+    "href": "example-dataset.html#recommended-exercise",
+    "title": "Example Dataset",
+    "section": "Recommended exercise",
+    "text": "Recommended exercise\n\nCopy the practice files to your approved working space.\nRun the documented DIA-NN or Spectronaut test workflow.\nCompare the key output files with the expected results.\nRun the corresponding ProtPipe configuration.\nDiscuss unexpected QC results with your mentor.\n\n\n\n\n\n\n\nDo not store raw instrument files in GitHub. Store them on approved institutional or Biowulf storage, then link to the location from this page.",
+    "crumbs": [
+      "Home",
+      "Practice Datasets"
+    ]
+  },
+  {
+    "objectID": "protocol-template.html",
+    "href": "protocol-template.html",
+    "title": "Protocol & Reproducibility Template",
+    "section": "",
+    "text": "Copy this template for each tested workflow.\nProtocol title:\nOwner:\nLast reviewed:\nValidation status: Draft / Tested / Reviewed\nSoftware and version:\nComputing environment:\nInput schema and units:\nReference database and checksum (if applicable):\nConfiguration and command:\nExpected outputs:\nQC criteria and review decision:\nPractice dataset access:\nChange history:\nKeep protected paths, credentials and patient metadata out of public GitHub Pages.",
+    "crumbs": [
+      "Home",
+      "Resources",
+      "Protocol & Reproducibility"
+    ]
+  },
+  {
+    "objectID": "ms-acquisition.html",
+    "href": "ms-acquisition.html",
+    "title": "LC-MS/MS Acquisition",
+    "section": "",
+    "text": "Mass Spectrometry · Step 2 of 6",
+    "crumbs": [
+      "Home",
+      "Mass Spectrometry",
+      "2. LC-MS/MS Acquisition"
+    ]
+  },
+  {
+    "objectID": "ms-acquisition.html#lc-msms-separation-and-measurement",
+    "href": "ms-acquisition.html#lc-msms-separation-and-measurement",
+    "title": "LC-MS/MS Acquisition",
+    "section": "LC-MS/MS: separation and measurement",
+    "text": "LC-MS/MS: separation and measurement\nLiquid chromatography separates peptides over retention time. Electrospray generates ions. MS1 measures precursor mass-to-charge ratios (m/z); MS2 measures fragments generated from selected precursor ions. Fragment patterns support peptide identification, while ion signals support quantification.\n\n\n\nConceptual LC-MS/MS measurements.",
+    "crumbs": [
+      "Home",
+      "Mass Spectrometry",
+      "2. LC-MS/MS Acquisition"
+    ]
+  },
+  {
+    "objectID": "ms-acquisition.html#faims-gas-phase-ion-filtering",
+    "href": "ms-acquisition.html#faims-gas-phase-ion-filtering",
+    "title": "LC-MS/MS Acquisition",
+    "section": "FAIMS: gas-phase ion filtering",
+    "text": "FAIMS: gas-phase ion filtering\nHigh-field asymmetric waveform ion mobility spectrometry exploits differences in ion mobility between high and low electric fields. A compensation voltage (CV) selects ions transmitted through the device. CV can affect peptide coverage and signal intensity; record it alongside the instrument method rather than assuming all runs are comparable.",
+    "crumbs": [
+      "Home",
+      "Mass Spectrometry",
+      "2. LC-MS/MS Acquisition"
+    ]
+  },
+  {
+    "objectID": "ms-acquisition.html#dda-versus-dia",
+    "href": "ms-acquisition.html#dda-versus-dia",
+    "title": "LC-MS/MS Acquisition",
+    "section": "DDA versus DIA",
+    "text": "DDA versus DIA\n\n\n\nConceptual comparison of DDA and DIA acquisition.\n\n\nDDA selects individual precursors based on survey scans and acquisition rules. DIA fragments ions within predefined m/z windows, producing multiplexed spectra that computational tools deconvolve. DIA can improve sampling consistency but does not eliminate missing values or interference.",
+    "crumbs": [
+      "Home",
+      "Mass Spectrometry",
+      "2. LC-MS/MS Acquisition"
+    ]
+  },
+  {
+    "objectID": "ms-acquisition.html#card-acquisition-context",
+    "href": "ms-acquisition.html#card-acquisition-context",
+    "title": "LC-MS/MS Acquisition",
+    "section": "CARD acquisition context",
+    "text": "CARD acquisition context\nThe published workflow used FAIMS-DIA. Confirm the current instrument method, compensation voltage (where FAIMS is used), DIA windows and gradient for each project. Do not assume that Eclipse, Astral and Astral Zoom use identical acquisition settings.\n\n← SP3 sample preparation\nDatabase search →",
+    "crumbs": [
+      "Home",
+      "Mass Spectrometry",
+      "2. LC-MS/MS Acquisition"
+    ]
+  },
+  {
+    "objectID": "somascan.html",
+    "href": "somascan.html",
+    "title": "SomaScan",
+    "section": "",
+    "text": "ADAT, RFU, sample and analyte annotations, vendor QC reports.",
+    "crumbs": [
+      "Home",
+      "SomaScan"
+    ]
+  },
+  {
+    "objectID": "somascan.html#required-inputs",
+    "href": "somascan.html#required-inputs",
+    "title": "SomaScan",
+    "section": "",
+    "text": "ADAT, RFU, sample and analyte annotations, vendor QC reports.",
+    "crumbs": [
+      "Home",
+      "SomaScan"
+    ]
+  },
+  {
+    "objectID": "somascan.html#platform-specific-qc",
+    "href": "somascan.html#platform-specific-qc",
+    "title": "SomaScan",
+    "section": "Platform-specific QC",
+    "text": "Platform-specific QC\nReview sample/analyte flags, calibration, normalization history and batch or bridge design. Preserve assay identifiers.",
+    "crumbs": [
+      "Home",
+      "SomaScan"
+    ]
+  },
+  {
+    "objectID": "somascan.html#downstream-analysis",
+    "href": "somascan.html#downstream-analysis",
+    "title": "SomaScan",
+    "section": "Downstream analysis",
+    "text": "Downstream analysis\nPreserve original measurements and QC flags. Use the applicable ProtPipe / ProtPipe2 workflow after confirming input compatibility and configuration.",
+    "crumbs": [
+      "Home",
+      "SomaScan"
+    ]
+  },
+  {
+    "objectID": "somascan.html#resources",
+    "href": "somascan.html#resources",
+    "title": "SomaScan",
+    "section": "Resources",
+    "text": "Resources\nSomaDataIO",
+    "crumbs": [
+      "Home",
+      "SomaScan"
+    ]
+  },
+  {
+    "objectID": "somascan.html#practice",
+    "href": "somascan.html#practice",
+    "title": "SomaScan",
+    "section": "Practice",
+    "text": "Practice\nPractice datasets — confirm the appropriate platform-specific exercise with your mentor.",
+    "crumbs": [
+      "Home",
+      "SomaScan"
+    ]
+  },
+  {
+    "objectID": "somascan.html#validation-status",
+    "href": "somascan.html#validation-status",
+    "title": "SomaScan",
+    "section": "Validation status",
+    "text": "Validation status\nDraft guide. CARD-specific software versions, configurations, acceptance thresholds and practice datasets require verification before this becomes a runnable protocol.",
+    "crumbs": [
+      "Home",
+      "SomaScan"
+    ]
+  },
+  {
+    "objectID": "spectronaut-directdia.html",
+    "href": "spectronaut-directdia.html",
+    "title": "Spectronaut DirectDIA Protocol",
+    "section": "",
+    "text": "This protocol is for library-free DIA analysis in Spectronaut. DirectDIA builds a project-specific library from the DIA runs and then uses it for targeted analysis of those same runs. Confirm the approved Spectronaut version and site-specific compute procedure before beginning.",
+    "crumbs": [
+      "Home",
+      "Mass Spectrometry",
+      "3. Database Search",
+      "Spectronaut"
+    ]
+  },
+  {
+    "objectID": "spectronaut-directdia.html#availability-at-card",
+    "href": "spectronaut-directdia.html#availability-at-card",
+    "title": "Spectronaut DirectDIA Protocol",
+    "section": "Availability at CARD",
+    "text": "Availability at CARD\nThe current group deployment list identifies Spectronaut on CARD Lab Workstations PC2, PC3 and PC5. Confirm the installed version, license availability and approved data location before beginning because workstation availability can change. This local Windows workflow is separate from the DIA-NN Biowulf workflow.",
+    "crumbs": [
+      "Home",
+      "Mass Spectrometry",
+      "3. Database Search",
+      "Spectronaut"
+    ]
+  },
+  {
+    "objectID": "spectronaut-directdia.html#prepare-inputs",
+    "href": "spectronaut-directdia.html#prepare-inputs",
+    "title": "Spectronaut DirectDIA Protocol",
+    "section": "1. Prepare inputs",
+    "text": "1. Prepare inputs\nBefore creating an analysis, confirm that you have:\n\nDIA raw files in a Spectronaut-supported format.\nA tabular sample sheet with unique run names, sample IDs, conditions, and biological replicates.\nA human reference-proteome FASTA and the 381-entry Universal Contaminants FASTA supplied with this handbook, including version/date in the file names and analysis notes.\nThe approved settings schema for the experiment, if your group maintains one.\nA project directory with separate raw/, results/, logs/, and reports/ locations.\n\n\n\n\n\n\n\nDo not start with all files. First run a representative subset and check its output. This catches file, database, and settings problems before using substantial compute time.",
+    "crumbs": [
+      "Home",
+      "Mass Spectrometry",
+      "3. Database Search",
+      "Spectronaut"
+    ]
+  },
+  {
+    "objectID": "spectronaut-directdia.html#create-the-directdia-analysis",
+    "href": "spectronaut-directdia.html#create-the-directdia-analysis",
+    "title": "Spectronaut DirectDIA Protocol",
+    "section": "2. Create the DirectDIA analysis",
+    "text": "2. Create the DirectDIA analysis\nIn Spectronaut’s Analysis Perspective:\n\nSelect Set up a directDIA Analysis.\nGive the analysis a descriptive, versioned name, for example ProjectName_directDIA_v1.\nAdd the DIA run files. Confirm that every displayed run name matches the sample sheet.\nAdd the two FASTA files described below: first the approved Human FASTA, then Universal_Contaminants_381.fasta. Record both full file names in the analysis notebook or README.\nSelect the approved search and analysis settings schema. If no approved schema exists, start from the current default/factory schema and document every change.\nAdd conditions and replicates in the experimental-design editor if differential analysis or post-analysis processing is planned.\nReview the setup summary carefully, then save the experiment before starting it.",
+    "crumbs": [
+      "Home",
+      "Mass Spectrometry",
+      "3. Database Search",
+      "Spectronaut"
+    ]
+  },
+  {
+    "objectID": "spectronaut-directdia.html#human-and-contaminant-fasta-files",
+    "href": "spectronaut-directdia.html#human-and-contaminant-fasta-files",
+    "title": "Spectronaut DirectDIA Protocol",
+    "section": "Human and contaminant FASTA files",
+    "text": "Human and contaminant FASTA files\nFor a standard human-proteome search, add these two files separately in the DirectDIA setup wizard:\n\nHuman FASTA: the group-approved release of the UniProt human reference proteome (UP000005640).\nContaminants FASTA: the handbook’s 381-entry Universal Contaminants FASTA, resources/fasta/Universal_Contaminants_381.fasta.\n\nIn Spectronaut, click Add FASTA once for the Human FASTA and click Add FASTA again for the Universal Contaminants FASTA. Confirm that both names appear in the selected-database list before continuing.\nSave the UniProt release/date, source URLs, checksums, and both exact file names with the analysis. Do not download a FASTA from an unrecorded source or overwrite an earlier database file.\n\n\n\n\n\n\nConfirm the database with the project lead. Some projects use canonical sequences only, whereas others include reviewed isoforms. Use one documented choice consistently across all samples being compared. The contaminants FASTA is from Frankenfield AM, Ni J, Ahmed M, and Hao L, Journal of Proteome Research (2022), doi: 10.1021/acs.jproteome.2c00145.",
+    "crumbs": [
+      "Home",
+      "Mass Spectrometry",
+      "3. Database Search",
+      "Spectronaut"
+    ]
+  },
+  {
+    "objectID": "spectronaut-directdia.html#review-the-settings-before-running",
+    "href": "spectronaut-directdia.html#review-the-settings-before-running",
+    "title": "Spectronaut DirectDIA Protocol",
+    "section": "3. Review the settings before running",
+    "text": "3. Review the settings before running\nThe group lead should confirm these settings for each experiment:\n\n\n\n\n\n\n\nSetting area\nConfirm\n\n\n\n\nDigestion\nEnzyme, missed cleavages, peptide-length limits, and protein N-terminal handling match sample preparation.\n\n\nModifications\nFixed and variable modifications match the protocol; do not add exploratory modifications without documenting why.\n\n\nSearch\nPrecursor/fragment mass accuracy and instrument settings are appropriate for the acquisition method.\n\n\nIdentification confidence\nPeptide/precursor/protein FDR thresholds follow the group standard.\n\n\nQuantification\nCross-run normalization, interference correction, and filtering are appropriate and documented.\n\n\nReporting\nInclude the reports needed for QC, downstream ProtPipe input, and a record of settings.",
+    "crumbs": [
+      "Home",
+      "Mass Spectrometry",
+      "3. Database Search",
+      "Spectronaut"
+    ]
+  },
+  {
+    "objectID": "spectronaut-directdia.html#run-on-the-approved-compute-environment",
+    "href": "spectronaut-directdia.html#run-on-the-approved-compute-environment",
+    "title": "Spectronaut DirectDIA Protocol",
+    "section": "4. Run on the approved compute environment",
+    "text": "4. Run on the approved compute environment\nUse the group-approved Spectronaut installation and job-submission procedure. Spectronaut licenses, executable locations, and supported operating environments vary, so do not copy a command from another project without confirming it locally.\nRecord:\n\nSpectronaut version and license environment.\nJob ID, host/compute environment, start and finish times.\nInput directory, FASTA path, settings schema, and output directory.\nThe exact command or saved experiment configuration.",
+    "crumbs": [
+      "Home",
+      "Mass Spectrometry",
+      "3. Database Search",
+      "Spectronaut"
+    ]
+  },
+  {
+    "objectID": "spectronaut-directdia.html#check-results-before-downstream-analysis",
+    "href": "spectronaut-directdia.html#check-results-before-downstream-analysis",
+    "title": "Spectronaut DirectDIA Protocol",
+    "section": "5. Check results before downstream analysis",
+    "text": "5. Check results before downstream analysis\nAfter a successful run, inspect:\n\nThe job log for warnings and failed run files.\nIdentification counts across runs; unusually low counts may indicate a file or settings problem.\nRetention-time alignment and other run-level QC summaries.\nMissingness, intensity distributions, and sample clustering/PCA.\nExperimental-design labels and the exported report column names.\n\nOnly proceed to ProtPipe or other downstream analysis after the group lead agrees that the QC is acceptable.",
+    "crumbs": [
+      "Home",
+      "Mass Spectrometry",
+      "3. Database Search",
+      "Spectronaut"
+    ]
+  },
+  {
+    "objectID": "spectronaut-directdia.html#archive-the-analysis",
+    "href": "spectronaut-directdia.html#archive-the-analysis",
+    "title": "Spectronaut DirectDIA Protocol",
+    "section": "6. Archive the analysis",
+    "text": "6. Archive the analysis\nSave the final settings schema, run/sample mapping, FASTA copy or checksum, logs, and report exports alongside the results. Where permitted, also save the DirectDIA search archive so the analysis can be revisited without reconstructing the setup.",
+    "crumbs": [
+      "Home",
+      "Mass Spectrometry",
+      "3. Database Search",
+      "Spectronaut"
+    ]
+  },
+  {
+    "objectID": "spectronaut-directdia.html#reference",
+    "href": "spectronaut-directdia.html#reference",
+    "title": "Spectronaut DirectDIA Protocol",
+    "section": "Reference",
+    "text": "Reference\nFor software-specific details, use the current Spectronaut user manual. The manual describes DirectDIA as a library-free workflow that starts from DIA files and a FASTA database, then guides the user through run selection, database assignment, settings, experimental design, and final setup review.\n\n← Database search options\nUnderstanding MS data →",
+    "crumbs": [
+      "Home",
+      "Mass Spectrometry",
+      "3. Database Search",
+      "Spectronaut"
+    ]
+  },
+  {
+    "objectID": "data-analysis.html",
+    "href": "data-analysis.html",
+    "title": "Downstream Data Analysis",
+    "section": "",
+    "text": "This section explains why and when to use analysis methods within the ProtPipe framework. It is not a separate pipeline.\n\n\n\n\n\n\n\nStage\nReview before proceeding\n\n\n\n\nImport\nSample identifiers, units, feature annotation and QC flags\n\n\nQC\nPlatform-specific metrics, missingness, distributions, PCA and outliers\n\n\nPreprocessing\nFiltering, LOD handling, normalization history and batch confounding\n\n\nStatistics\nDesign, covariates, contrasts and multiple testing\n\n\nFunctional analysis\nIdentifier mapping, background universe and interpretation\n\n\n\nUse project-validated acceptance criteria. Do not apply a single numeric threshold or imputation rule across platforms. Investigate unexplained outliers and confounded designs before proceeding.",
+    "crumbs": [
+      "Home",
+      "ProtPipe / ProtPipe2",
+      "Data analysis principles"
+    ]
+  },
+  {
+    "objectID": "olink.html",
+    "href": "olink.html",
+    "title": "Olink",
+    "section": "",
+    "text": "NPX, OlinkID, sample metadata, panel and QC/LOD fields when available.",
+    "crumbs": [
+      "Home",
+      "Olink"
+    ]
+  },
+  {
+    "objectID": "olink.html#required-inputs",
+    "href": "olink.html#required-inputs",
+    "title": "Olink",
+    "section": "",
+    "text": "NPX, OlinkID, sample metadata, panel and QC/LOD fields when available.",
+    "crumbs": [
+      "Home",
+      "Olink"
+    ]
+  },
+  {
+    "objectID": "olink.html#platform-specific-qc",
+    "href": "olink.html#platform-specific-qc",
+    "title": "Olink",
+    "section": "Platform-specific QC",
+    "text": "Platform-specific QC\nReview sample and assay QC, detection rates, plate effects and normalization history. Confirm NPX scale before transformation.",
+    "crumbs": [
+      "Home",
+      "Olink"
+    ]
+  },
+  {
+    "objectID": "olink.html#downstream-analysis",
+    "href": "olink.html#downstream-analysis",
+    "title": "Olink",
+    "section": "Downstream analysis",
+    "text": "Downstream analysis\nPreserve original measurements and QC flags. Use the applicable ProtPipe / ProtPipe2 workflow after confirming input compatibility and configuration.",
+    "crumbs": [
+      "Home",
+      "Olink"
+    ]
+  },
+  {
+    "objectID": "olink.html#resources",
+    "href": "olink.html#resources",
+    "title": "Olink",
+    "section": "Resources",
+    "text": "Resources\nOlinkAnalyze",
+    "crumbs": [
+      "Home",
+      "Olink"
+    ]
+  },
+  {
+    "objectID": "olink.html#practice",
+    "href": "olink.html#practice",
+    "title": "Olink",
+    "section": "Practice",
+    "text": "Practice\nPractice datasets — confirm the appropriate platform-specific exercise with your mentor.",
+    "crumbs": [
+      "Home",
+      "Olink"
+    ]
+  },
+  {
+    "objectID": "olink.html#validation-status",
+    "href": "olink.html#validation-status",
+    "title": "Olink",
+    "section": "Validation status",
+    "text": "Validation status\nDraft guide. CARD-specific software versions, configurations, acceptance thresholds and practice datasets require verification before this becomes a runnable protocol.",
+    "crumbs": [
+      "Home",
+      "Olink"
+    ]
+  },
+  {
+    "objectID": "ms-sample-preparation.html",
+    "href": "ms-sample-preparation.html",
+    "title": "SP3 Sample Preparation",
+    "section": "",
+    "text": "Mass Spectrometry · Step 1 of 6",
+    "crumbs": [
+      "Home",
+      "Mass Spectrometry",
+      "1. SP3 Sample Preparation"
+    ]
+  },
+  {
+    "objectID": "ms-sample-preparation.html#technology-principle",
+    "href": "ms-sample-preparation.html#technology-principle",
+    "title": "SP3 Sample Preparation",
+    "section": "Technology principle",
+    "text": "Technology principle\nSingle-pot solid-phase-enhanced sample preparation uses beads to capture proteins under suitable solvent conditions, enabling cleanup and subsequent enzymatic digestion. Automation supports consistent processing of many samples. Record preparation plate, batch, protein input and digestion conditions when available.",
+    "crumbs": [
+      "Home",
+      "Mass Spectrometry",
+      "1. SP3 Sample Preparation"
+    ]
+  },
+  {
+    "objectID": "ms-sample-preparation.html#why-this-matters-for-data-analysis",
+    "href": "ms-sample-preparation.html#why-this-matters-for-data-analysis",
+    "title": "SP3 Sample Preparation",
+    "section": "Why this matters for data analysis",
+    "text": "Why this matters for data analysis\nPreparation plate, processing batch and input amount can affect peptide recovery and measured intensities. Keep these variables in your sample metadata. This is a data-science overview, not a wet-lab operating procedure.",
+    "crumbs": [
+      "Home",
+      "Mass Spectrometry",
+      "1. SP3 Sample Preparation"
+    ]
+  },
+  {
+    "objectID": "ms-sample-preparation.html#card-published-workflow",
+    "href": "ms-sample-preparation.html#card-published-workflow",
+    "title": "SP3 Sample Preparation",
+    "section": "CARD published workflow",
+    "text": "CARD published workflow\nThe published automated SP3–FAIMS–DIA method provides context for the acquisition and search workflow. Confirm the actual study protocol with the project team.\n\n← MS overview\nLC-MS/MS acquisition →",
+    "crumbs": [
+      "Home",
+      "Mass Spectrometry",
+      "1. SP3 Sample Preparation"
+    ]
+  },
+  {
+    "objectID": "platforms.html",
+    "href": "platforms.html",
+    "title": "Proteomics Platforms",
+    "section": "",
+    "text": "Choose the platform matching your input data. Each requires its own QC and preprocessing before statistical analysis.\n\n\nMass Spectrometry\nDIA-NN or Spectronaut → Search reports / intensity matrix.\n\n\nSomaScan\nVendor processing → ADAT / RFU.\n\n\nOlink\nVendor processing → NPX.\n\n\nNULISA\nVendor processing → NPQ.\n\n\nDownstream analysis with ProtPipe"
+  },
+  {
+    "objectID": "mac-setup.html",
+    "href": "mac-setup.html",
+    "title": "Mac Workstation",
+    "section": "",
+    "text": "Set up an approved local workstation for scripting, interactive analysis and remote computing.",
+    "crumbs": [
+      "Home",
+      "Getting Started",
+      "Mac Workstation"
+    ]
+  },
+  {
+    "objectID": "mac-setup.html#setup",
+    "href": "mac-setup.html#setup",
+    "title": "Mac Workstation",
+    "section": "Setup",
+    "text": "Setup\n\nVerify access to the institutional network or VPN as required.\nOpen Terminal and confirm access to Biowulf using the Biowulf guide.\nInstall approved R, RStudio and Git software through applicable IT procedures.\nUse Quarto for reproducible reports and the site’s documentation.\n\nDo not copy restricted project files to an unapproved local device.",
+    "crumbs": [
+      "Home",
+      "Getting Started",
+      "Mac Workstation"
+    ]
+  },
+  {
+    "objectID": "mac-setup.html#check-the-environment",
+    "href": "mac-setup.html#check-the-environment",
+    "title": "Mac Workstation",
+    "section": "Check the environment",
+    "text": "Check the environment\ngit --version\nR --version\nquarto --version\nInstall missing tools only through your approved software installation process. Continue to R & RStudio.",
+    "crumbs": [
+      "Home",
+      "Getting Started",
+      "Mac Workstation"
+    ]
+  },
+  {
+    "objectID": "ms.html",
+    "href": "ms.html",
+    "title": "Mass Spectrometry at CARD",
+    "section": "",
+    "text": "Mario\nOrbitrap Eclipse\nTribrid architecture combining quadrupole, Orbitrap and linear ion trap.\n\n\nPeach\nOrbitrap Astral\nParallel Orbitrap and Astral analyzers for high-throughput proteomics.\n\n\nYoshi\nOrbitrap Astral Zoom\nUpdated ion handling and acquisition architecture for sensitivity and throughput.\n\n\nInstrument names are local nicknames; confirm the spelling and assignment before treating this as an authoritative instrument list. Instrument capabilities are not equivalent to validated CARD acquisition settings.",
+    "crumbs": [
+      "Home",
+      "Mass Spectrometry"
+    ]
+  },
+  {
+    "objectID": "ms.html#meet-our-instruments",
+    "href": "ms.html#meet-our-instruments",
+    "title": "Mass Spectrometry at CARD",
+    "section": "",
+    "text": "Mario\nOrbitrap Eclipse\nTribrid architecture combining quadrupole, Orbitrap and linear ion trap.\n\n\nPeach\nOrbitrap Astral\nParallel Orbitrap and Astral analyzers for high-throughput proteomics.\n\n\nYoshi\nOrbitrap Astral Zoom\nUpdated ion handling and acquisition architecture for sensitivity and throughput.\n\n\nInstrument names are local nicknames; confirm the spelling and assignment before treating this as an authoritative instrument list. Instrument capabilities are not equivalent to validated CARD acquisition settings.",
+    "crumbs": [
+      "Home",
+      "Mass Spectrometry"
+    ]
+  },
+  {
+    "objectID": "ms.html#explore-the-workflow",
+    "href": "ms.html#explore-the-workflow",
+    "title": "Mass Spectrometry at CARD",
+    "section": "Explore the workflow",
+    "text": "Explore the workflow\nFollow each step or jump directly to the stage relevant to your project.\n\n01Sample PreparationSP3 · Protein cleanup · Digestion→\n02Mass Spectrometry AcquisitionLC-MS/MS · FAIMS · DIA→\n03Database Search & QuantificationDIA-NN · Spectronaut→\n04Understanding MS DataPrecursors · Peptides · Protein groups→\n05Downstream AnalysisProtPipe / ProtPipe2 · QC · Preprocessing · Statistics · Functional analysis→\n06Hands-on PracticePractice data and expected outputs→",
+    "crumbs": [
+      "Home",
+      "Mass Spectrometry"
+    ]
+  },
+  {
+    "objectID": "ms.html#published-card-method",
+    "href": "ms.html#published-card-method",
+    "title": "Mass Spectrometry at CARD",
+    "section": "Published CARD method",
+    "text": "Published CARD method\nReilly et al. (2023). A fully automated FAIMS-DIA mass spectrometry-based proteomic pipeline. Cell Reports Methods 3(10), 100593. PubMed · Full text · DOI.\nThe study evaluated an automated 96-well workflow and reported more than 9,000 quantifiable proteins with less than 10% missingness in iPSC-derived neurons using single-shot FAIMS-DIA at −35 V. These results describe that experiment, not universal acceptance criteria or current Astral settings.\nReview the SP3 sample preparation principles →",
+    "crumbs": [
+      "Home",
+      "Mass Spectrometry"
+    ]
+  },
+  {
+    "objectID": "ms-data.html",
+    "href": "ms-data.html",
+    "title": "Understanding MS Data",
+    "section": "",
+    "text": "Mass Spectrometry · Step 4 of 6",
+    "crumbs": [
+      "Home",
+      "Mass Spectrometry",
+      "4. Understanding MS Data"
+    ]
+  },
+  {
+    "objectID": "ms-data.html#quantification-report-levels",
+    "href": "ms-data.html#quantification-report-levels",
+    "title": "Understanding MS Data",
+    "section": "Quantification report levels",
+    "text": "Quantification report levels\n\n\n\n\n\n\n\nData level\nMeaning\n\n\n\n\nPeptide\nAmino-acid sequence\n\n\nPrecursor\nPeptide ion with defined charge and modification state\n\n\nProtein group\nProteins grouped by the inference rules of the search engine\n\n\nIntensity\nQuantitative ion-derived signal, not absolute protein concentration by default\n\n\nq-value\nEstimated FDR-related confidence measure at the specified reporting level\n\n\n\nShared peptides can map to multiple proteins. Do not assume a protein group represents one uniquely resolved gene product.\nReview both the search-engine confidence measures and the quantitative data. Preserve exact feature identifiers and sample mappings.",
+    "crumbs": [
+      "Home",
+      "Mass Spectrometry",
+      "4. Understanding MS Data"
+    ]
+  },
+  {
+    "objectID": "ms-data.html#transition-to-downstream-analysis",
+    "href": "ms-data.html#transition-to-downstream-analysis",
+    "title": "Understanding MS Data",
+    "section": "Transition to downstream analysis",
+    "text": "Transition to downstream analysis\nUse the applicable ProtPipe / ProtPipe2 workflow for data import, QC, preprocessing, statistical analysis, functional analysis and visualization, subject to supported input formats and installed version. Preserve the sample sheet and original quantification report. Scientific interpretation remains a researcher responsibility.\n\n\n\n\n\n\n\nQC check\nReview before proceeding\n\n\n\n\nIdentifications\nCompare comparable sample types and acquisition methods\n\n\nFDR\nConfirm filtering at the relevant reporting level\n\n\nRetention time\nInspect drift and alignment failures\n\n\nContaminants\nInvestigate unusually dominant contaminant signals\n\n\nMissingness\nInvestigate sample-specific or batch-specific patterns\n\n\nReplicates and PCA\nInvestigate unexplained variability or outliers\n\n\n\nThese are review principles, not approved numerical CARD acceptance thresholds.\nQC, filtering, missing-value handling, normalization, statistical modeling, functional analysis and visualization are organized within the ProtPipe / ProtPipe2 downstream framework, subject to release-specific support.\n\n← Database search\nProtPipe downstream analysis →",
+    "crumbs": [
+      "Home",
+      "Mass Spectrometry",
+      "4. Understanding MS Data"
+    ]
+  },
+  {
+    "objectID": "diann.html",
+    "href": "diann.html",
+    "title": "DIA-NN",
+    "section": "",
+    "text": "Database Search & Quantification · Step 3 of 6",
+    "crumbs": [
+      "Home",
+      "Mass Spectrometry",
+      "3. Database Search",
+      "DIA-NN"
+    ]
+  },
+  {
+    "objectID": "diann.html#availability-at-card",
+    "href": "diann.html#availability-at-card",
+    "title": "DIA-NN",
+    "section": "Availability at CARD",
+    "text": "Availability at CARD\n\nBiowulf (HPC): SLURM-based batch processing.\nCARD Lab Workstations: PC1–PC5.\n\nOn a lab PC, use the installed DIA-NN release and approved project settings. Confirm the version, resource availability and output directory before processing. For Biowulf, follow the group-specific guide below.",
+    "crumbs": [
+      "Home",
+      "Mass Spectrometry",
+      "3. Database Search",
+      "DIA-NN"
+    ]
+  },
+  {
+    "objectID": "diann.html#biowulf-tutorial",
+    "href": "diann.html#biowulf-tutorial",
+    "title": "DIA-NN",
+    "section": "Biowulf tutorial",
+    "text": "Biowulf tutorial\nFollow the group’s How to Run DIA-NN on Biowulf guide for the detailed environment-specific workflow. Use it together with the group-approved FASTA, configuration and storage paths.",
+    "crumbs": [
+      "Home",
+      "Mass Spectrometry",
+      "3. Database Search",
+      "DIA-NN"
+    ]
+  },
+  {
+    "objectID": "diann.html#library-free-workflow",
+    "href": "diann.html#library-free-workflow",
+    "title": "DIA-NN",
+    "section": "Library-free workflow",
+    "text": "Library-free workflow\nUse the documented human-plus-contaminants FASTA database and parameters appropriate for the instrument and digestion protocol. Review precursor- and protein-level FDR settings before running.\nThis is a schematic command, not a tested CARD configuration. Replace placeholders with the validated command and settings for your installed version.\ndiann --fasta &lt;approved_database.fasta&gt; \\\n  --f &lt;raw_file_1&gt; --f &lt;raw_file_2&gt; \\\n  --out &lt;output_directory&gt;/report.tsv \\\n  &lt;lab-approved-parameters&gt;",
+    "crumbs": [
+      "Home",
+      "Mass Spectrometry",
+      "3. Database Search",
+      "DIA-NN"
+    ]
+  },
+  {
+    "objectID": "diann.html#before-accepting-results",
+    "href": "diann.html#before-accepting-results",
+    "title": "DIA-NN",
+    "section": "Before accepting results",
+    "text": "Before accepting results\n\nConfirm the expected report and QC files were produced.\nInspect identification numbers and retention-time behavior.\nCheck that the sample names and output location are correct.\nKeep the exact command and log with the result files.\n\nOfficial DIA-NN documentation\nA tested CARD configuration and exact module or executable are not yet included in this public guide.\n\n← Database search options\nUnderstanding MS data →",
+    "crumbs": [
+      "Home",
+      "Mass Spectrometry",
+      "3. Database Search",
+      "DIA-NN"
+    ]
+  },
+  {
+    "objectID": "index.html#card-proteomics-onboarding",
+    "href": "index.html#card-proteomics-onboarding",
+    "title": "CARD Proteomics Onboarding",
+    "section": "CARD Proteomics Onboarding",
+    "text": "CARD Proteomics Onboarding\nPractical onboarding and reproducible computational proteomics across four platforms.\nGet started Explore platforms",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "index.html#from-data-to-biological-discovery",
+    "href": "index.html#from-data-to-biological-discovery",
+    "title": "CARD Proteomics Onboarding",
+    "section": "From data to biological discovery",
+    "text": "From data to biological discovery",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "index.html#choose-your-platform",
+    "href": "index.html#choose-your-platform",
+    "title": "CARD Proteomics Onboarding",
+    "section": "Choose your platform",
+    "text": "Choose your platform\n\n\nMass Spectrometry\nDIA-NN or Spectronaut → Search reports / intensity matrix.\n\n\nSomaScan\nVendor processing → ADAT / RFU.\n\n\nOlink\nVendor processing → NPX.\n\n\nNULISA\nVendor processing → NPQ.",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "index.html#learn-and-practice",
+    "href": "index.html#learn-and-practice",
+    "title": "CARD Proteomics Onboarding",
+    "section": "Learn and practice",
+    "text": "Learn and practice\nComputing & HPC · R for proteomics · Fundamentals · ProtPipe · Data analysis principles · Practice\nThis resource focuses on computational analysis. Keep restricted data and internal configurations on approved storage. Workflow diagrams describe the intended analysis framework, not a verified feature matrix for every software release.",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "nulisa.html",
+    "href": "nulisa.html",
+    "title": "NULISA",
+    "section": "",
+    "text": "NPQ, target annotation, plate metadata, control and LOD reports where available.",
+    "crumbs": [
+      "Home",
+      "NULISA"
+    ]
+  },
+  {
+    "objectID": "nulisa.html#required-inputs",
+    "href": "nulisa.html#required-inputs",
+    "title": "NULISA",
+    "section": "",
+    "text": "NPQ, target annotation, plate metadata, control and LOD reports where available.",
+    "crumbs": [
+      "Home",
+      "NULISA"
+    ]
+  },
+  {
+    "objectID": "nulisa.html#platform-specific-qc",
+    "href": "nulisa.html#platform-specific-qc",
+    "title": "NULISA",
+    "section": "Platform-specific QC",
+    "text": "Platform-specific QC\nReview IPC and SC, plate-specific LOD, bridge samples and normalization history. Confirm control definitions for the delivered assay version.",
+    "crumbs": [
+      "Home",
+      "NULISA"
+    ]
+  },
+  {
+    "objectID": "nulisa.html#downstream-analysis",
+    "href": "nulisa.html#downstream-analysis",
+    "title": "NULISA",
+    "section": "Downstream analysis",
+    "text": "Downstream analysis\nPreserve original measurements and QC flags. Use the applicable ProtPipe / ProtPipe2 workflow after confirming input compatibility and configuration.",
+    "crumbs": [
+      "Home",
+      "NULISA"
+    ]
+  },
+  {
+    "objectID": "nulisa.html#resources",
+    "href": "nulisa.html#resources",
+    "title": "NULISA",
+    "section": "Resources",
+    "text": "Resources\nData analysis principles",
+    "crumbs": [
+      "Home",
+      "NULISA"
+    ]
+  },
+  {
+    "objectID": "nulisa.html#practice",
+    "href": "nulisa.html#practice",
+    "title": "NULISA",
+    "section": "Practice",
+    "text": "Practice\nPractice datasets — confirm the appropriate platform-specific exercise with your mentor.",
+    "crumbs": [
+      "Home",
+      "NULISA"
+    ]
+  },
+  {
+    "objectID": "nulisa.html#validation-status",
+    "href": "nulisa.html#validation-status",
+    "title": "NULISA",
+    "section": "Validation status",
+    "text": "Validation status\nDraft guide. CARD-specific software versions, configurations, acceptance thresholds and practice datasets require verification before this becomes a runnable protocol.",
+    "crumbs": [
+      "Home",
+      "NULISA"
+    ]
+  },
+  {
+    "objectID": "troubleshooting.html",
+    "href": "troubleshooting.html",
+    "title": "Troubleshooting",
+    "section": "",
+    "text": "Save these details:\n\nExact command or SLURM script\nJob ID and complete log file\nSoftware and database version\nInput and output paths\nExact error message",
+    "crumbs": [
+      "Home",
+      "Resources"
+    ]
+  },
+  {
+    "objectID": "troubleshooting.html#before-asking-for-help",
+    "href": "troubleshooting.html#before-asking-for-help",
+    "title": "Troubleshooting",
+    "section": "",
+    "text": "Save these details:\n\nExact command or SLURM script\nJob ID and complete log file\nSoftware and database version\nInput and output paths\nExact error message",
+    "crumbs": [
+      "Home",
+      "Resources"
+    ]
+  },
+  {
+    "objectID": "troubleshooting.html#common-checks",
+    "href": "troubleshooting.html#common-checks",
+    "title": "Troubleshooting",
+    "section": "Common checks",
+    "text": "Common checks\n\n\n\n\n\n\n\nProblem area\nCheck first\n\n\n\n\nBiowulf job fails\nResource request, job log, quota, module, and paths\n\n\nNo input files found\nFile names, directory path, read permission, and sample sheet\n\n\nSearch output looks wrong\nFASTA version, parameters, FDR, and raw-file assignment\n\n\nDownstream analysis fails\nRequired columns, metadata names, configuration path, and input-output match",
+    "crumbs": [
+      "Home",
+      "Resources"
+    ]
+  },
+  {
+    "objectID": "troubleshooting.html#who-to-contact",
+    "href": "troubleshooting.html#who-to-contact",
+    "title": "Troubleshooting",
+    "section": "Who to contact",
+    "text": "Who to contact\nContact Ziyi Li, Ph.D., Senior Biomedical Data Scientist / Senior Proteomics Data Specialist, at liz36@nih.gov.",
+    "crumbs": [
+      "Home",
+      "Resources"
+    ]
+  },
+  {
+    "objectID": "qumulo.html",
+    "href": "qumulo.html",
+    "title": "Qumulo & Data Storage",
+    "section": "",
+    "text": "Qumulo is shared storage used by CARD. Request access to the project you are assigned to before attempting to connect.",
+    "crumbs": [
+      "Home",
+      "Getting Started",
+      "Qumulo & Data Storage"
+    ]
+  },
+  {
+    "objectID": "qumulo.html#access-and-verification",
+    "href": "qumulo.html#access-and-verification",
+    "title": "Qumulo & Data Storage",
+    "section": "Access and verification",
+    "text": "Access and verification\n\nConfirm with your CARD mentor or IT contact which share, network access and permissions apply to your project.\nUse the approved connection method and mount the designated share.\nVerify you can read the authorized input files and write only to the intended working or results directory.\nConfirm where raw files, metadata and results should be retained. Do not change permissions or move original data without approval.\n\nThe connection address and internal directory details are not published on this public site.\nBiowulf & HPC · Getting Started",
+    "crumbs": [
+      "Home",
+      "Getting Started",
+      "Qumulo & Data Storage"
     ]
   },
   {
@@ -899,8 +1158,8 @@
     "text": "Mass spectrometry measures peptide signals that can be matched to protein sequences. A typical analysis moves from raw instrument files to identified peptides, then protein groups, quantified values, and biological interpretation.",
     "crumbs": [
       "Home",
-      "Fundamentals",
-      "Learn Proteomics"
+      "Getting Started",
+      "Proteomics fundamentals"
     ]
   },
   {
@@ -911,8 +1170,8 @@
     "text": "Mass spectrometry measures peptide signals that can be matched to protein sequences. A typical analysis moves from raw instrument files to identified peptides, then protein groups, quantified values, and biological interpretation.",
     "crumbs": [
       "Home",
-      "Fundamentals",
-      "Learn Proteomics"
+      "Getting Started",
+      "Proteomics fundamentals"
     ]
   },
   {
@@ -923,8 +1182,8 @@
     "text": "DDA versus DIA\n\n\n\n\n\n\n\n\nApproach\nBasic idea\nTypical use\n\n\n\n\nDDA\nSelects individual precursor ions for fragmentation.\nDiscovery experiments and spectral-library generation.\n\n\nDIA\nFragments all ions within sequential mass windows.\nConsistent, deep quantitative proteomics.",
     "crumbs": [
       "Home",
-      "Fundamentals",
-      "Learn Proteomics"
+      "Getting Started",
+      "Proteomics fundamentals"
     ]
   },
   {
@@ -935,8 +1194,8 @@
     "text": "Concepts to know\n\nFASTA: protein-sequence database used for peptide identification.\nSpectral library: reference collection of observed peptide spectra.\nFDR: estimated false discovery rate; a measure used to control confidence.\nQC: quality-control checks that identify problems before interpretation.\nProtein inference: grouping peptide evidence into protein-level results.",
     "crumbs": [
       "Home",
-      "Fundamentals",
-      "Learn Proteomics"
+      "Getting Started",
+      "Proteomics fundamentals"
     ]
   },
   {
@@ -947,8 +1206,8 @@
     "text": "Software concepts\nSpectronaut supports DIA processing with a graphical workflow and report exports. DIA-NN is a fast command-line tool that supports library-free DIA analysis. Both require documented settings, an approved FASTA database, and quality-control review.",
     "crumbs": [
       "Home",
-      "Fundamentals",
-      "Learn Proteomics"
+      "Getting Started",
+      "Proteomics fundamentals"
     ]
   }
 ]

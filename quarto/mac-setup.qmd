@@ -1,0 +1,25 @@
+---
+title: Mac Workstation
+toc: false
+---
+
+Set up an approved local workstation for scripting, interactive analysis and remote computing.
+
+## Setup
+
+- Verify access to the institutional network or VPN as required.
+- Open Terminal and confirm access to Biowulf using the [Biowulf guide](biowulf.qmd).
+- Install approved R, RStudio and Git software through applicable IT procedures.
+- Use Quarto for reproducible reports and the site's documentation.
+
+Do not copy restricted project files to an unapproved local device.
+
+## Check the environment
+
+```bash
+git --version
+R --version
+quarto --version
+```
+
+Install missing tools only through your approved software installation process. Continue to [R & RStudio](learn-r.qmd).
