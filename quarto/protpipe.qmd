@@ -1,26 +1,23 @@
 ---
-title: "ProtPipe"
+title: "ProtPipe / ProtPipe2"
 ---
 
-ProtPipe provides a consistent downstream-analysis workflow for processed proteomics results.
+## Downstream analysis framework
 
-## Inputs
+![](images/protpipe-workflow.svg){fig-alt="Platform inputs, data import, QC, preprocessing, statistics and functional analysis within ProtPipe."}
 
-- Validated search output
-- Sample metadata and comparison plan
-- Group configuration template
+ProtPipe and ProtPipe2 are the central downstream analysis framework. The diagram describes the intended workflow; verify platform and module availability against the installed release. It does not imply joint cross-platform integration.
 
-## Workflow
+## Inputs and execution
 
-1. Copy the example configuration rather than starting from an empty file.
-2. Update only sample annotations, input paths, and the analysis-specific settings.
-3. Submit the group-approved script on Biowulf.
-4. Review QC, normalized quantitative tables, figures, and analysis reports.
+- Platform-specific quantitative output and QC records.
+- Sample metadata, feature annotation and comparison plan.
+- Version-matched configuration and approved computing environment.
 
-<div class="callout">
-Keep the configuration file with the output. It is the record of how the analysis was produced.
-</div>
+Copy the approved configuration, update input paths and analysis settings, submit the approved script and retain logs and configuration with results. Review QC before interpreting statistical outputs.
 
-## Add to this page
+## Validation status
 
-Include your group's ProtPipe installation location, configuration template, example command, expected outputs, and a small example analysis.
+Installation location, exact commands, supported input schemas, example configuration and expected output names are not yet verified. Do not treat this page as a runnable protocol.
+
+[Analysis principles](data-analysis.qmd) · [Protocol template](protocol-template.qmd)

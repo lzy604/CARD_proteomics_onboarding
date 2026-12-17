@@ -1,0 +1,15 @@
+---
+title: "Downstream Data Analysis"
+---
+
+This section explains why and when to use analysis methods within the [ProtPipe framework](protpipe.qmd). It is not a separate pipeline.
+
+| Stage | Review before proceeding |
+|---|---|
+| Import | Sample identifiers, units, feature annotation and QC flags |
+| QC | Platform-specific metrics, missingness, distributions, PCA and outliers |
+| Preprocessing | Filtering, LOD handling, normalization history and batch confounding |
+| Statistics | Design, covariates, contrasts and multiple testing |
+| Functional analysis | Identifier mapping, background universe and interpretation |
+
+Use project-validated acceptance criteria. Do not apply a single numeric threshold or imputation rule across platforms. Investigate unexplained outliers and confounded designs before proceeding.

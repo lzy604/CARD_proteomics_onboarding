@@ -1,0 +1,23 @@
+---
+title: "SomaScan"
+---
+
+## Required inputs
+
+ADAT, RFU, sample and analyte annotations, vendor QC reports.
+
+## Platform-specific QC
+
+Review sample/analyte flags, calibration, normalization history and batch or bridge design. Preserve assay identifiers.
+
+## Downstream analysis
+
+Preserve original measurements and QC flags. Use the applicable [ProtPipe / ProtPipe2 workflow](protpipe.qmd) after confirming input compatibility and configuration.
+
+## Resources
+
+[SomaDataIO](https://cran.r-project.org/package=SomaDataIO)
+
+## Validation status
+
+Draft guide. CARD-specific software versions, configurations, acceptance thresholds and practice datasets require verification before this becomes a runnable protocol.

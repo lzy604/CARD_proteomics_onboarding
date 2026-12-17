@@ -1,0 +1,23 @@
+---
+title: "Olink"
+---
+
+## Required inputs
+
+NPX, OlinkID, sample metadata, panel and QC/LOD fields when available.
+
+## Platform-specific QC
+
+Review sample and assay QC, detection rates, plate effects and normalization history. Confirm NPX scale before transformation.
+
+## Downstream analysis
+
+Preserve original measurements and QC flags. Use the applicable [ProtPipe / ProtPipe2 workflow](protpipe.qmd) after confirming input compatibility and configuration.
+
+## Resources
+
+[OlinkAnalyze](https://cran.r-project.org/package=OlinkAnalyze)
+
+## Validation status
+
+Draft guide. CARD-specific software versions, configurations, acceptance thresholds and practice datasets require verification before this becomes a runnable protocol.

@@ -7,9 +7,9 @@ This learning path is designed for new members working on proteomics data proces
 
 ## 01 / Understand the workflow
 
-![Computational MS-based proteomics: from raw data and reference databases to biological interpretation.](images/proteomics-workflow.svg){fig-alt="Five stages: raw data, identification and quantification, preprocessing and QC, statistics, and biological interpretation."}
+![](images/proteomics-workflow.svg){fig-alt="Four proteomics platforms feeding the ProtPipe downstream workflow."}
 
-Start with [proteomics fundamentals](learn-proteomics.qmd), then explore [database search](database-search.qmd) and [downstream analysis with ProtPipe](protpipe.qmd). This roadmap focuses on MS-based proteomics; affinity-based platforms require different primary processing and QC.
+Choose your [platform](platforms.qmd), then follow [ProtPipe](protpipe.qmd) for downstream analysis.
 
 ## 02 / Before you begin
 
@@ -18,7 +18,7 @@ Start with [proteomics fundamentals](learn-proteomics.qmd), then explore [databa
 <div class="ob-progress-label" aria-live="polite">0 of 5 completed</div>
 <progress value="0" max="5" aria-label="Onboarding progress"></progress>
 <label><input type="checkbox" data-task="account"> <span><strong>NIH HPC / Biowulf access</strong><small>Request an account and appropriate group project access.</small></span></label>
-<label><input type="checkbox" data-task="data"> <span><strong>Data and reference files</strong><small>Confirm approved storage, raw data and reference FASTA locations.</small></span></label>
+<label><input type="checkbox" data-task="data"> <span><strong>Data and reference files</strong><small>Confirm approved storage, input data, metadata and platform-specific reference files.</small></span></label>
 <label><input type="checkbox" data-task="environment"> <span><strong>Computational environment</strong><small>Set up R and the required software and packages.</small></span></label>
 <label><input type="checkbox" data-task="workflow"> <span><strong>Analysis workflow</strong><small>Confirm the appropriate search and analysis workflow with your mentor.</small></span></label>
 <label><input type="checkbox" data-task="records"> <span><strong>Reproducibility</strong><small>Record software versions, commands, configurations and output paths.</small></span></label>
@@ -40,9 +40,9 @@ The following is a suggested learning sequence, not a required deadline.
 
 ### Proteomics fundamentals
 
-**Learning objective:** Understand DDA, DIA, protein identification and quantification.
+**Learning objective:** Understand MS, SomaScan, Olink and NULISA measurement principles.
 
-**Deliverable:** Explain the relationship between precursors, peptides and proteins.
+**Deliverable:** Identify the measurement units and feature identifiers for your platform.
 
 [Learn proteomics →](learn-proteomics.qmd)
 :::
@@ -62,18 +62,18 @@ The following is a suggested learning sequence, not a required deadline.
 
 ### Primary data processing
 
-**Learning objective:** Understand FASTA selection, search settings and FDR.
+**Learning objective:** Understand platform-specific processing, QC reports and input formats.
 
-**Deliverable:** Run an appropriate practice search and inspect its report, subject to software and data access.
+**Deliverable:** Inspect a platform output and its QC records; for MS, run a practice search when access permits.
 
-[Database search →](database-search.qmd) · [Spectronaut →](spectronaut-directdia.qmd)
+[Choose your platform →](platforms.qmd)
 :::
 ::: {.ob-step}
 [DAY 4]{.ob-day}
 
 ### Downstream analysis
 
-**Learning objective:** Understand QC, preprocessing and statistical analysis.
+**Learning objective:** Use the ProtPipe workflow to understand QC, preprocessing and statistical analysis.
 
 **Deliverable:** Generate and interpret an initial QC and analysis report.
 
@@ -97,7 +97,7 @@ The following is a suggested learning sequence, not a required deadline.
 ::: {.hub-card}
 ### Practice dataset
 
-Review the input requirements and confirm data access and expected outputs with your mentor before starting. Raw instrument files remain on approved NIH storage.
+Review the input requirements and confirm data access and expected outputs with your mentor before starting. Restricted input files remain on approved NIH storage.
 
 [Explore the example dataset →](example-dataset.qmd)
 :::

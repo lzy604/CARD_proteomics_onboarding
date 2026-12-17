@@ -1,0 +1,23 @@
+---
+title: "Mass Spectrometry"
+---
+
+## Required inputs
+
+Raw instrument files, FASTA, sample sheet and search reports.
+
+## Platform-specific QC
+
+Review identifications, FDR, retention time, contaminants and missingness.
+
+## Downstream analysis
+
+Preserve original measurements and QC flags. Use the applicable [ProtPipe / ProtPipe2 workflow](protpipe.qmd) after confirming input compatibility and configuration.
+
+## Resources
+
+[Database search / DIA-NN](database-search.qmd) · [Spectronaut](spectronaut-directdia.qmd)
+
+## Validation status
+
+Draft guide. CARD-specific software versions, configurations, acceptance thresholds and practice datasets require verification before this becomes a runnable protocol.

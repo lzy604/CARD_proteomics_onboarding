@@ -7,61 +7,39 @@ title-block-style: none
 ---
 
 ::: {.hero}
-::: {.eyebrow}
-COMPUTATIONAL PROTEOMICS
+## CARD Proteomics Onboarding
+Practical onboarding and reproducible computational proteomics across four platforms.
+
+[Get started](onboarding.qmd){.hero-button} [Explore platforms](platforms.qmd){.hero-secondary}
 :::
 
-# CARD Proteomics Onboarding
+## From data to biological discovery
 
-Practical onboarding, computational workflows, and reproducible proteomics data analysis.
+![](images/proteomics-workflow.svg){fig-alt="Four platform-specific inputs lead to ProtPipe downstream analysis and biological interpretation."}
 
-[Get started →](onboarding.qmd){.hero-button} [Explore workflows](database-search.qmd){.hero-secondary}
-:::
-
-## Learning & analysis
-
-::: {.hub-grid}
-::: {.hub-card}
-### [Getting started](onboarding.qmd)
-Set up your computing environment and follow a practical first-week learning plan.
-:::
-::: {.hub-card}
-### [Proteomics fundamentals](learn-proteomics.qmd)
-Understand DDA, DIA, identification and quantitative data structures.
-:::
-::: {.hub-card}
-### [Computing & programming](biowulf.qmd)
-Learn NIH HPC, SLURM and [R for proteomics](learn-r.qmd).
-:::
-::: {.hub-card}
-### [Primary data processing](database-search.qmd)
-Explore DIA-NN, database selection and [Spectronaut DirectDIA](spectronaut-directdia.qmd).
-:::
-::: {.hub-card}
-### [Downstream analysis & software](protpipe.qmd)
-Explore ProtPipe and resources for reproducible quantitative analysis.
-:::
-::: {.hub-card}
-### [Practice & troubleshooting](example-dataset.qmd)
-Review practice data requirements and [common troubleshooting steps](troubleshooting.qmd).
-:::
-:::
-
-## Platform resources
+## Choose your platform
 
 ::: {.hub-grid}
 ::: {.hub-card}
-### [Mass spectrometry](database-search.qmd)
-Current tutorials: DIA-NN, Spectronaut and ProtPipe.
+### [Mass Spectrometry](ms.qmd)
+DIA-NN or Spectronaut → Search reports / intensity matrix.
 :::
-::: {.hub-card .planned}
-### SomaScan · Olink · NULISA
-Planned platform-specific tutorials. Content is not yet available.
+::: {.hub-card}
+### [SomaScan](somascan.qmd)
+Vendor processing → ADAT / RFU.
+:::
+::: {.hub-card}
+### [Olink](olink.qmd)
+Vendor processing → NPX.
+:::
+::: {.hub-card}
+### [NULISA](nulisa.qmd)
+Vendor processing → NPQ.
 :::
 :::
 
-## About this resource
+## Learn and practice
 
-This handbook focuses on dry-lab proteomics data science. It does not cover sample preparation or instrument operation. Keep raw data and restricted project information on approved storage.
+[Computing & HPC](biowulf.qmd) · [R for proteomics](learn-r.qmd) · [Fundamentals](learn-proteomics.qmd) · [ProtPipe](protpipe.qmd) · [Data analysis principles](data-analysis.qmd) · [Practice](example-dataset.qmd)
 
-Maintained by **Ziyi Li, Ph.D.**, Senior Biomedical Data Scientist / Senior Proteomics Data Specialist, CARD, NIH. [Contact](mailto:liz36@nih.gov).
+This resource focuses on computational analysis. Keep restricted data and internal configurations on approved storage. Workflow diagrams describe the intended analysis framework, not a verified feature matrix for every software release.

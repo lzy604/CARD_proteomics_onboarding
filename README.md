@@ -1,10 +1,10 @@
 # CARD Proteomics Onboarding
 
-Welcome to the Proteomics Group dry-lab onboarding handbook. This repository helps new members learn the computational side of proteomics: NIH HPC/Biowulf, database searching, R, QC, and downstream analysis.
+Welcome to the CARD dry-lab proteomics onboarding handbook. This repository helps new members learn NIH HPC/Biowulf, R, platform-specific QC, primary processing, and downstream analysis across mass spectrometry, SomaScan, Olink, and NULISA.
 
 **Open the rendered handbook:** [CARD Proteomics Onboarding website](https://lzy604.github.io/CARD_proteomics_onboarding/)
 
-> **Scope:** This handbook is for dry-lab analysis only. It does not cover sample preparation or instrument operation. Raw mass-spectrometry files remain on approved NIH/Biowulf or group storage and are not uploaded to GitHub.
+> **Scope:** This handbook is for dry-lab analysis only. It does not cover sample preparation or instrument operation. Restricted input files remain on approved NIH/Biowulf or group storage and are not uploaded to GitHub.
 
 ## Start here: follow this order
 
@@ -13,13 +13,13 @@ Welcome to the Proteomics Group dry-lab onboarding handbook. This repository hel
 | Start | [Getting Started](https://lzy604.github.io/CARD_proteomics_onboarding/onboarding.html) | Follow the first-week learning plan and confirm access to required resources. |
 | 1 | [NIH HPC and Biowulf](https://lzy604.github.io/CARD_proteomics_onboarding/biowulf.html) | Request an account, learn login/storage basics, and submit a first SLURM job. |
 | 2 | [Learn R for Proteomics](https://lzy604.github.io/CARD_proteomics_onboarding/learn-r.html) | Build R, data-wrangling, visualization, and biomedical-analysis skills. |
-| 3 | [Learn Proteomics](https://lzy604.github.io/CARD_proteomics_onboarding/learn-proteomics.html) | Understand DIA, DDA, peptides, protein groups, FDR, and QC. |
-| 4 | [Database Search](https://lzy604.github.io/CARD_proteomics_onboarding/database-search.html) | Prepare raw files, metadata, FASTA files, and search settings. |
-| 5A | [Spectronaut DirectDIA](https://lzy604.github.io/CARD_proteomics_onboarding/spectronaut-directdia.html) | Run the library-free Spectronaut workflow step by step. |
-| 5B | [DIA-NN](https://lzy604.github.io/CARD_proteomics_onboarding/database-search.html#dia-nn) | Run or learn the DIA-NN library-free workflow. |
-| 6 | [ProtPipe](https://lzy604.github.io/CARD_proteomics_onboarding/protpipe.html) | Perform downstream QC, normalization, statistical analysis, and visualizations. |
-| 7 | [Example Dataset](https://lzy604.github.io/CARD_proteomics_onboarding/example-dataset.html) | Practice the complete workflow and compare with expected results. |
-| 8 | [Troubleshooting](https://lzy604.github.io/CARD_proteomics_onboarding/troubleshooting.html) | Save the right information and diagnose common problems. |
+| 3 | [Learn Proteomics](https://lzy604.github.io/CARD_proteomics_onboarding/learn-proteomics.html) | Learn core proteomics concepts and measurement principles. |
+| 4 | [Choose a Platform](https://lzy604.github.io/CARD_proteomics_onboarding/platforms.html) | Select mass spectrometry, SomaScan, Olink, or NULISA guidance. |
+| 5 | [Mass Spectrometry Processing](https://lzy604.github.io/CARD_proteomics_onboarding/ms.html) | Continue to DIA-NN, Spectronaut, FASTA, and database-search guidance. |
+| 6 | [ProtPipe / ProtPipe2](https://lzy604.github.io/CARD_proteomics_onboarding/protpipe.html) | Follow the shared downstream-analysis framework. |
+| 7 | [Data Analysis Principles](https://lzy604.github.io/CARD_proteomics_onboarding/data-analysis.html) | Review QC, preprocessing, statistics, and functional analysis. |
+| 8 | [Example Dataset](https://lzy604.github.io/CARD_proteomics_onboarding/example-dataset.html) | Practice the workflow and compare with expected results. |
+| 9 | [Troubleshooting](https://lzy604.github.io/CARD_proteomics_onboarding/troubleshooting.html) | Save the right information and diagnose common problems. |
 
 ## Page outline
 
@@ -35,20 +35,18 @@ CARD Proteomics Onboarding
 │   ├── Beginner R resources
 │   ├── Biomedical data analysis
 │   └── Quarto reports
-├── 3. Learn proteomics
-│   ├── Proteomics basics
-│   ├── DDA versus DIA
-│   └── Raw files → peptides → proteins
-├── 4. Database search
-│   ├── Inputs, FASTA, and metadata
-│   ├── DIA-NN
-│   └── Spectronaut DirectDIA
-├── 5. ProtPipe
-│   ├── Input and configuration
-│   ├── Run on Biowulf
-│   └── QC and output review
-├── 6. Example dataset
-└── 7. Troubleshooting
+├── 3. Proteomics fundamentals
+├── 4. Choose a platform
+│   ├── Mass spectrometry
+│   │   ├── DIA-NN
+│   │   └── Spectronaut DirectDIA
+│   ├── SomaScan
+│   ├── Olink
+│   └── NULISA
+├── 5. ProtPipe / ProtPipe2
+├── 6. Downstream data analysis
+├── 7. Example dataset
+└── 8. Troubleshooting and reproducibility template
 ```
 
 ## Shared analysis resources

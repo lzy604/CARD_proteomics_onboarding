@@ -18,12 +18,16 @@ website:
         href: onboarding.qmd
       - text: Fundamentals
         href: learn-proteomics.qmd
-      - text: Workflows
-        href: database-search.qmd
-      - text: Software
+      - text: Platforms
+        href: platforms.qmd
+      - text: ProtPipe
         href: protpipe.qmd
-      - text: Resources
+      - text: Data Analysis
+        href: data-analysis.qmd
+      - text: Practice
         href: example-dataset.qmd
+      - text: Resources
+        href: troubleshooting.qmd
     right:
       - icon: github
         href: https://github.com/lzy604/CARD_proteomics_onboarding
@@ -40,17 +44,28 @@ website:
       - section: Fundamentals
         contents:
           - learn-proteomics.qmd
-      - section: Workflows
+      - section: Platforms
         contents:
+          - platforms.qmd
+          - ms.qmd
+          - somascan.qmd
+          - olink.qmd
+          - nulisa.qmd
           - database-search.qmd
           - spectronaut-directdia.qmd
-      - section: Software
+      - section: ProtPipe
         contents:
           - protpipe.qmd
-      - section: Resources
+      - section: Data Analysis
+        contents:
+          - data-analysis.qmd
+      - section: Practice
         contents:
           - example-dataset.qmd
+      - section: Resources
+        contents:
           - troubleshooting.qmd
+          - protocol-template.qmd
   page-footer:
     center: 'Maintained by Ziyi Li, Ph.D. · CARD · [Contact](mailto:liz36@nih.gov)'
 

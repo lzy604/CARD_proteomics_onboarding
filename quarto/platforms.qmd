@@ -1,0 +1,26 @@
+---
+title: "Proteomics Platforms"
+---
+
+Choose the platform matching your input data. Each requires its own QC and preprocessing before statistical analysis.
+
+::: {.hub-grid}
+::: {.hub-card}
+### [Mass Spectrometry](ms.qmd)
+DIA-NN or Spectronaut → Search reports / intensity matrix.
+:::
+::: {.hub-card}
+### [SomaScan](somascan.qmd)
+Vendor processing → ADAT / RFU.
+:::
+::: {.hub-card}
+### [Olink](olink.qmd)
+Vendor processing → NPX.
+:::
+::: {.hub-card}
+### [NULISA](nulisa.qmd)
+Vendor processing → NPQ.
+:::
+:::
+
+[Downstream analysis with ProtPipe](protpipe.qmd)

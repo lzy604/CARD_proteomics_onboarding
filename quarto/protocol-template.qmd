@@ -1,0 +1,23 @@
+---
+title: "Protocol & Reproducibility Template"
+---
+
+Copy this template for each tested workflow.
+
+```text
+Protocol title:
+Owner:
+Last reviewed:
+Validation status: Draft / Tested / Reviewed
+Software and version:
+Computing environment:
+Input schema and units:
+Reference database and checksum (if applicable):
+Configuration and command:
+Expected outputs:
+QC criteria and review decision:
+Practice dataset access:
+Change history:
+```
+
+Keep protected paths, credentials and patient metadata out of public GitHub Pages.

@@ -1,0 +1,23 @@
+---
+title: "NULISA"
+---
+
+## Required inputs
+
+NPQ, target annotation, plate metadata, control and LOD reports where available.
+
+## Platform-specific QC
+
+Review IPC and SC, plate-specific LOD, bridge samples and normalization history. Confirm control definitions for the delivered assay version.
+
+## Downstream analysis
+
+Preserve original measurements and QC flags. Use the applicable [ProtPipe / ProtPipe2 workflow](protpipe.qmd) after confirming input compatibility and configuration.
+
+## Resources
+
+[Data analysis principles](data-analysis.qmd)
+
+## Validation status
+
+Draft guide. CARD-specific software versions, configurations, acceptance thresholds and practice datasets require verification before this becomes a runnable protocol.

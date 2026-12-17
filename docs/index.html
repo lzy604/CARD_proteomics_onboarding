@@ -106,15 +106,23 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Fundamentals</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./database-search.html"> 
-<span class="menu-text">Workflows</span></a>
+    <a class="nav-link" href="./platforms.html"> 
+<span class="menu-text">Platforms</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./protpipe.html"> 
-<span class="menu-text">Software</span></a>
+<span class="menu-text">ProtPipe</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./data-analysis.html"> 
+<span class="menu-text">Data Analysis</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./example-dataset.html"> 
+<span class="menu-text">Practice</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./troubleshooting.html"> 
 <span class="menu-text">Resources</span></a>
   </li>  
 </ul>
@@ -145,62 +153,40 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="hero">
-<div class="eyebrow">
-<p>COMPUTATIONAL PROTEOMICS</p>
-</div>
-<section id="card-proteomics-onboarding" class="level1">
-<h1>CARD Proteomics Onboarding</h1>
-<p>Practical onboarding, computational workflows, and reproducible proteomics data analysis.</p>
-<p><a href="./onboarding.html" class="hero-button">Get started →</a> <a href="./database-search.html" class="hero-secondary">Explore workflows</a></p>
+<section id="card-proteomics-onboarding" class="level2 hero">
+<h2 class="anchored" data-anchor-id="card-proteomics-onboarding">CARD Proteomics Onboarding</h2>
+<p>Practical onboarding and reproducible computational proteomics across four platforms.</p>
+<p><a href="./onboarding.html" class="hero-button">Get started</a> <a href="./platforms.html" class="hero-secondary">Explore platforms</a></p>
 </section>
-</div>
-<section id="learning-analysis" class="level2">
-<h2 class="anchored" data-anchor-id="learning-analysis">Learning &amp; analysis</h2>
-<div class="hub-grid">
-<section id="getting-started" class="level3 hub-card">
-<h3 class="anchored" data-anchor-id="getting-started"><a href="./onboarding.html">Getting started</a></h3>
-<p>Set up your computing environment and follow a practical first-week learning plan.</p>
+<section id="from-data-to-biological-discovery" class="level2">
+<h2 class="anchored" data-anchor-id="from-data-to-biological-discovery">From data to biological discovery</h2>
+<p><img src="images/proteomics-workflow.svg" class="img-fluid" alt="Four platform-specific inputs lead to ProtPipe downstream analysis and biological interpretation."></p>
 </section>
-<section id="proteomics-fundamentals" class="level3 hub-card">
-<h3 class="anchored" data-anchor-id="proteomics-fundamentals"><a href="./learn-proteomics.html">Proteomics fundamentals</a></h3>
-<p>Understand DDA, DIA, identification and quantitative data structures.</p>
-</section>
-<section id="computing-programming" class="level3 hub-card">
-<h3 class="anchored" data-anchor-id="computing-programming"><a href="./biowulf.html">Computing &amp; programming</a></h3>
-<p>Learn NIH HPC, SLURM and <a href="./learn-r.html">R for proteomics</a>.</p>
-</section>
-<section id="primary-data-processing" class="level3 hub-card">
-<h3 class="anchored" data-anchor-id="primary-data-processing"><a href="./database-search.html">Primary data processing</a></h3>
-<p>Explore DIA-NN, database selection and <a href="./spectronaut-directdia.html">Spectronaut DirectDIA</a>.</p>
-</section>
-<section id="downstream-analysis-software" class="level3 hub-card">
-<h3 class="anchored" data-anchor-id="downstream-analysis-software"><a href="./protpipe.html">Downstream analysis &amp; software</a></h3>
-<p>Explore ProtPipe and resources for reproducible quantitative analysis.</p>
-</section>
-<section id="practice-troubleshooting" class="level3 hub-card">
-<h3 class="anchored" data-anchor-id="practice-troubleshooting"><a href="./example-dataset.html">Practice &amp; troubleshooting</a></h3>
-<p>Review practice data requirements and <a href="./troubleshooting.html">common troubleshooting steps</a>.</p>
-</section>
-</div>
-</section>
-<section id="platform-resources" class="level2">
-<h2 class="anchored" data-anchor-id="platform-resources">Platform resources</h2>
+<section id="choose-your-platform" class="level2">
+<h2 class="anchored" data-anchor-id="choose-your-platform">Choose your platform</h2>
 <div class="hub-grid">
 <section id="mass-spectrometry" class="level3 hub-card">
-<h3 class="anchored" data-anchor-id="mass-spectrometry"><a href="./database-search.html">Mass spectrometry</a></h3>
-<p>Current tutorials: DIA-NN, Spectronaut and ProtPipe.</p>
+<h3 class="anchored" data-anchor-id="mass-spectrometry"><a href="./ms.html">Mass Spectrometry</a></h3>
+<p>DIA-NN or Spectronaut → Search reports / intensity matrix.</p>
 </section>
-<section id="somascan-olink-nulisa" class="level3 hub-card planned">
-<h3 class="anchored" data-anchor-id="somascan-olink-nulisa">SomaScan · Olink · NULISA</h3>
-<p>Planned platform-specific tutorials. Content is not yet available.</p>
+<section id="somascan" class="level3 hub-card">
+<h3 class="anchored" data-anchor-id="somascan"><a href="./somascan.html">SomaScan</a></h3>
+<p>Vendor processing → ADAT / RFU.</p>
+</section>
+<section id="olink" class="level3 hub-card">
+<h3 class="anchored" data-anchor-id="olink"><a href="./olink.html">Olink</a></h3>
+<p>Vendor processing → NPX.</p>
+</section>
+<section id="nulisa" class="level3 hub-card">
+<h3 class="anchored" data-anchor-id="nulisa"><a href="./nulisa.html">NULISA</a></h3>
+<p>Vendor processing → NPQ.</p>
 </section>
 </div>
 </section>
-<section id="about-this-resource" class="level2">
-<h2 class="anchored" data-anchor-id="about-this-resource">About this resource</h2>
-<p>This handbook focuses on dry-lab proteomics data science. It does not cover sample preparation or instrument operation. Keep raw data and restricted project information on approved storage.</p>
-<p>Maintained by <strong>Ziyi Li, Ph.D.</strong>, Senior Biomedical Data Scientist / Senior Proteomics Data Specialist, CARD, NIH. <a href="mailto:liz36@nih.gov">Contact</a>.</p>
+<section id="learn-and-practice" class="level2">
+<h2 class="anchored" data-anchor-id="learn-and-practice">Learn and practice</h2>
+<p><a href="./biowulf.html">Computing &amp; HPC</a> · <a href="./learn-r.html">R for proteomics</a> · <a href="./learn-proteomics.html">Fundamentals</a> · <a href="./protpipe.html">ProtPipe</a> · <a href="./data-analysis.html">Data analysis principles</a> · <a href="./example-dataset.html">Practice</a></p>
+<p>This resource focuses on computational analysis. Keep restricted data and internal configurations on approved storage. Workflow diagrams describe the intended analysis framework, not a verified feature matrix for every software release.</p>
 
 
 </section>
