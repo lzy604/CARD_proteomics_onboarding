@@ -606,73 +606,109 @@
   {
     "objectID": "ms.html",
     "href": "ms.html",
-    "title": "Mass Spectrometry",
+    "title": "Mass Spectrometry at CARD",
     "section": "",
-    "text": "Raw instrument files, FASTA, sample sheet and search reports.",
+    "text": "Orbitrap Eclipse\nTribrid architecture combining quadrupole, Orbitrap and linear ion trap.\nOfficial product photograph and specifications\n\n\n\nOrbitrap Astral\nParallel Orbitrap and Astral analyzers for high-throughput proteomics.\nOfficial product photograph and specifications\n\n\n\nOrbitrap Astral Zoom\nUpdated ion handling and acquisition architecture for sensitivity and throughput.\nOfficial product photograph and specifications\n\n\nInstrument names are local nicknames; Yoshi spelling is provisional. Instrument capabilities are not equivalent to validated CARD acquisition settings.",
     "crumbs": [
       "Home",
       "Platforms",
-      "Mass Spectrometry"
+      "Mass Spectrometry at CARD"
     ]
   },
   {
-    "objectID": "ms.html#required-inputs",
-    "href": "ms.html#required-inputs",
-    "title": "Mass Spectrometry",
+    "objectID": "ms.html#meet-our-instruments",
+    "href": "ms.html#meet-our-instruments",
+    "title": "Mass Spectrometry at CARD",
     "section": "",
-    "text": "Raw instrument files, FASTA, sample sheet and search reports.",
+    "text": "Orbitrap Eclipse\nTribrid architecture combining quadrupole, Orbitrap and linear ion trap.\nOfficial product photograph and specifications\n\n\n\nOrbitrap Astral\nParallel Orbitrap and Astral analyzers for high-throughput proteomics.\nOfficial product photograph and specifications\n\n\n\nOrbitrap Astral Zoom\nUpdated ion handling and acquisition architecture for sensitivity and throughput.\nOfficial product photograph and specifications\n\n\nInstrument names are local nicknames; Yoshi spelling is provisional. Instrument capabilities are not equivalent to validated CARD acquisition settings.",
     "crumbs": [
       "Home",
       "Platforms",
-      "Mass Spectrometry"
+      "Mass Spectrometry at CARD"
     ]
   },
   {
-    "objectID": "ms.html#platform-specific-qc",
-    "href": "ms.html#platform-specific-qc",
-    "title": "Mass Spectrometry",
-    "section": "Platform-specific QC",
-    "text": "Platform-specific QC\nReview identifications, FDR, retention time, contaminants and missingness.",
+    "objectID": "ms.html#card-ms-proteomics-workflow",
+    "href": "ms.html#card-ms-proteomics-workflow",
+    "title": "Mass Spectrometry at CARD",
+    "section": "CARD MS proteomics workflow",
+    "text": "CARD MS proteomics workflow\n\n\n\nFrom SP3 sample preparation through primary processing and ProtPipe downstream analysis.\n\n\nThe published CARD workflow combines automated sample preparation, FAIMS-DIA acquisition and library-free search. Current acquisition settings, including whether FAIMS is used, must be confirmed for each instrument and project.",
     "crumbs": [
       "Home",
       "Platforms",
-      "Mass Spectrometry"
+      "Mass Spectrometry at CARD"
     ]
   },
   {
-    "objectID": "ms.html#downstream-analysis",
-    "href": "ms.html#downstream-analysis",
-    "title": "Mass Spectrometry",
-    "section": "Downstream analysis",
-    "text": "Downstream analysis\nPreserve original measurements and QC flags. Use the applicable ProtPipe / ProtPipe2 workflow after confirming input compatibility and configuration.",
+    "objectID": "ms.html#technology-fundamentals",
+    "href": "ms.html#technology-fundamentals",
+    "title": "Mass Spectrometry at CARD",
+    "section": "Technology fundamentals",
+    "text": "Technology fundamentals\n\nSP3: sample preparation\nSingle-pot solid-phase-enhanced sample preparation uses beads to capture proteins under suitable solvent conditions, enabling cleanup and subsequent enzymatic digestion. Automation supports consistent processing of many samples. Record preparation plate, batch, protein input and digestion conditions when available.\n\n\nLC-MS/MS: separation and measurement\nLiquid chromatography separates peptides over retention time. Electrospray generates ions. MS1 measures precursor mass-to-charge ratios (m/z); MS2 measures fragments generated from selected precursor ions. Fragment patterns support peptide identification, while ion signals support quantification.\n\n\n\nConceptual LC-MS/MS measurements.\n\n\n\n\nFAIMS: gas-phase ion filtering\nHigh-field asymmetric waveform ion mobility spectrometry exploits differences in ion mobility between high and low electric fields. A compensation voltage (CV) selects ions transmitted through the device. CV can affect peptide coverage and signal intensity; record it alongside the instrument method rather than assuming all runs are comparable.\n\n\nDDA versus DIA\n\n\n\nConceptual comparison of DDA and DIA acquisition.\n\n\nDDA selects individual precursors based on survey scans and acquisition rules. DIA fragments ions within predefined m/z windows, producing multiplexed spectra that computational tools deconvolve. DIA can improve sampling consistency but does not eliminate missing values or interference.",
     "crumbs": [
       "Home",
       "Platforms",
-      "Mass Spectrometry"
+      "Mass Spectrometry at CARD"
     ]
   },
   {
-    "objectID": "ms.html#resources",
-    "href": "ms.html#resources",
-    "title": "Mass Spectrometry",
-    "section": "Resources",
-    "text": "Resources\nDatabase search / DIA-NN · Spectronaut",
+    "objectID": "ms.html#primary-data-processing",
+    "href": "ms.html#primary-data-processing",
+    "title": "Mass Spectrometry at CARD",
+    "section": "Primary data processing",
+    "text": "Primary data processing\nUse the appropriate DIA-NN / database search guide or Spectronaut guide. Record software version, FASTA release and checksum, enzyme, modifications, acquisition settings, library strategy and FDR settings. Preserve raw files, search configuration, logs and original reports.\n\n\n\n\n\n\n\nData level\nMeaning\n\n\n\n\nPeptide\nAmino-acid sequence\n\n\nPrecursor\nPeptide ion with defined charge and modification state\n\n\nProtein group\nProteins grouped by the inference rules of the search engine\n\n\nIntensity\nQuantitative ion-derived signal, not absolute protein concentration by default\n\n\nq-value\nEstimated FDR-related confidence measure at the specified reporting level\n\n\n\nShared peptides can map to multiple proteins. Do not assume a protein group represents one uniquely resolved gene product.",
     "crumbs": [
       "Home",
       "Platforms",
-      "Mass Spectrometry"
+      "Mass Spectrometry at CARD"
     ]
   },
   {
-    "objectID": "ms.html#validation-status",
-    "href": "ms.html#validation-status",
-    "title": "Mass Spectrometry",
-    "section": "Validation status",
-    "text": "Validation status\nDraft guide. CARD-specific software versions, configurations, acceptance thresholds and practice datasets require verification before this becomes a runnable protocol.",
+    "objectID": "ms.html#downstream-analysis-with-protpipe",
+    "href": "ms.html#downstream-analysis-with-protpipe",
+    "title": "Mass Spectrometry at CARD",
+    "section": "Downstream analysis with ProtPipe",
+    "text": "Downstream analysis with ProtPipe\nUse the applicable ProtPipe / ProtPipe2 workflow for data import, QC, preprocessing, statistical analysis, functional analysis and visualization, subject to supported input formats and installed version. Preserve the sample sheet and original quantification report. Scientific interpretation remains a researcher responsibility.\n\n\n\n\n\n\n\nQC check\nReview before proceeding\n\n\n\n\nIdentifications\nCompare comparable sample types and acquisition methods\n\n\nFDR\nConfirm filtering at the relevant reporting level\n\n\nRetention time\nInspect drift and alignment failures\n\n\nContaminants\nInvestigate unusually dominant contaminant signals\n\n\nMissingness\nInvestigate sample-specific or batch-specific patterns\n\n\nReplicates and PCA\nInvestigate unexplained variability or outliers\n\n\n\nThese are review principles, not approved numerical CARD acceptance thresholds.",
     "crumbs": [
       "Home",
       "Platforms",
-      "Mass Spectrometry"
+      "Mass Spectrometry at CARD"
+    ]
+  },
+  {
+    "objectID": "ms.html#published-card-method",
+    "href": "ms.html#published-card-method",
+    "title": "Mass Spectrometry at CARD",
+    "section": "Published CARD method",
+    "text": "Published CARD method\nReilly et al. (2023). A fully automated FAIMS-DIA mass spectrometry-based proteomic pipeline. Cell Reports Methods 3(10), 100593. PubMed · Full text · DOI.\nThe study evaluated an automated 96-well workflow and reported more than 9,000 quantifiable proteins with less than 10% missingness in iPSC-derived neurons using single-shot FAIMS-DIA at −35 V. These results describe that experiment, not universal acceptance criteria or current Astral settings.",
+    "crumbs": [
+      "Home",
+      "Platforms",
+      "Mass Spectrometry at CARD"
+    ]
+  },
+  {
+    "objectID": "ms.html#hands-on-practice",
+    "href": "ms.html#hands-on-practice",
+    "title": "Mass Spectrometry at CARD",
+    "section": "Hands-on practice",
+    "text": "Hands-on practice\nRead the published method and identify the acquisition settings, search strategy and reported performance. Then consult the practice dataset guide. A validated raw-file subset, FASTA, search configuration and expected outputs must be established before assigning a runnable exercise.",
+    "crumbs": [
+      "Home",
+      "Platforms",
+      "Mass Spectrometry at CARD"
+    ]
+  },
+  {
+    "objectID": "ms.html#protocol-status",
+    "href": "ms.html#protocol-status",
+    "title": "Mass Spectrometry at CARD",
+    "section": "Protocol status",
+    "text": "Protocol status\n\nEditorial update: 2026-12-17\nOwner and reviewer: pending CARD confirmation\nValidation: educational overview; not an instrument operating SOP or tested computational protocol\nChange history: added instrument overview, CARD published method, original diagrams and downstream analysis guidance.",
+    "crumbs": [
+      "Home",
+      "Platforms",
+      "Mass Spectrometry at CARD"
     ]
   },
   {

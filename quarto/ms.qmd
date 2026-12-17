@@ -1,23 +1,109 @@
 ---
-title: "Mass Spectrometry"
+title: "Mass Spectrometry at CARD"
+subtitle: "From sample preparation to biological discovery"
 ---
 
-## Required inputs
+## Meet Our Instruments
 
-Raw instrument files, FASTA, sample sheet and search reports.
+::: {.grid}
+::: {.g-col-12 .g-col-md-4}
+### Mario
+**Orbitrap Eclipse**
 
-## Platform-specific QC
+Tribrid architecture combining quadrupole, Orbitrap and linear ion trap.
 
-Review identifications, FDR, retention time, contaminants and missingness.
+[Official product photograph and specifications](https://www.thermofisher.com/us/en/home/industrial/mass-spectrometry/liquid-chromatography-mass-spectrometry-lc-ms/lc-ms-systems/orbitrap-lc-ms/orbitrap-tribrid-mass-spectrometers/orbitrap-eclipse-tribrid-mass-spectrometer.html)
+:::
+::: {.g-col-12 .g-col-md-4}
+### Peach
+**Orbitrap Astral**
 
-## Downstream analysis
+Parallel Orbitrap and Astral analyzers for high-throughput proteomics.
 
-Preserve original measurements and QC flags. Use the applicable [ProtPipe / ProtPipe2 workflow](protpipe.qmd) after confirming input compatibility and configuration.
+[Official product photograph and specifications](https://www.thermofisher.com/us/en/home/industrial/mass-spectrometry/liquid-chromatography-mass-spectrometry-lc-ms/lc-ms-systems/orbitrap-lc-ms/orbitrap-astral-mass-spectrometer.html)
+:::
+::: {.g-col-12 .g-col-md-4}
+### Yoshi
+**Orbitrap Astral Zoom**
 
-## Resources
+Updated ion handling and acquisition architecture for sensitivity and throughput.
 
-[Database search / DIA-NN](database-search.qmd) · [Spectronaut](spectronaut-directdia.qmd)
+[Official product photograph and specifications](https://www.thermofisher.com/us/en/home/industrial/mass-spectrometry/liquid-chromatography-mass-spectrometry-lc-ms/lc-ms-systems/orbitrap-lc-ms/orbitrap-astral-zoom-mass-spectrometer.html)
+:::
+:::
 
-## Validation status
+Instrument names are local nicknames; Yoshi spelling is provisional. Instrument capabilities are not equivalent to validated CARD acquisition settings.
 
-Draft guide. CARD-specific software versions, configurations, acceptance thresholds and practice datasets require verification before this becomes a runnable protocol.
+## CARD MS proteomics workflow
+
+![From SP3 sample preparation through primary processing and ProtPipe downstream analysis.](images/card-ms-workflow.svg)
+
+The published CARD workflow combines automated sample preparation, FAIMS-DIA acquisition and library-free search. Current acquisition settings, including whether FAIMS is used, must be confirmed for each instrument and project.
+
+## Technology fundamentals
+
+### SP3: sample preparation
+
+Single-pot solid-phase-enhanced sample preparation uses beads to capture proteins under suitable solvent conditions, enabling cleanup and subsequent enzymatic digestion. Automation supports consistent processing of many samples. Record preparation plate, batch, protein input and digestion conditions when available.
+
+### LC-MS/MS: separation and measurement
+
+Liquid chromatography separates peptides over retention time. Electrospray generates ions. MS1 measures precursor mass-to-charge ratios (m/z); MS2 measures fragments generated from selected precursor ions. Fragment patterns support peptide identification, while ion signals support quantification.
+
+![Conceptual LC-MS/MS measurements.](images/ms-measurement.svg)
+
+### FAIMS: gas-phase ion filtering
+
+High-field asymmetric waveform ion mobility spectrometry exploits differences in ion mobility between high and low electric fields. A compensation voltage (CV) selects ions transmitted through the device. CV can affect peptide coverage and signal intensity; record it alongside the instrument method rather than assuming all runs are comparable.
+
+### DDA versus DIA
+
+![Conceptual comparison of DDA and DIA acquisition.](images/ms-dda-dia.svg)
+
+DDA selects individual precursors based on survey scans and acquisition rules. DIA fragments ions within predefined m/z windows, producing multiplexed spectra that computational tools deconvolve. DIA can improve sampling consistency but does not eliminate missing values or interference.
+
+## Primary data processing
+
+Use the appropriate [DIA-NN / database search guide](database-search.qmd) or [Spectronaut guide](spectronaut-directdia.qmd). Record software version, FASTA release and checksum, enzyme, modifications, acquisition settings, library strategy and FDR settings. Preserve raw files, search configuration, logs and original reports.
+
+| Data level | Meaning |
+|---|---|
+| Peptide | Amino-acid sequence |
+| Precursor | Peptide ion with defined charge and modification state |
+| Protein group | Proteins grouped by the inference rules of the search engine |
+| Intensity | Quantitative ion-derived signal, not absolute protein concentration by default |
+| q-value | Estimated FDR-related confidence measure at the specified reporting level |
+
+Shared peptides can map to multiple proteins. Do not assume a protein group represents one uniquely resolved gene product.
+
+## Downstream analysis with ProtPipe
+
+Use the applicable [ProtPipe / ProtPipe2 workflow](protpipe.qmd) for data import, QC, preprocessing, statistical analysis, functional analysis and visualization, subject to supported input formats and installed version. Preserve the sample sheet and original quantification report. Scientific interpretation remains a researcher responsibility.
+
+| QC check | Review before proceeding |
+|---|---|
+| Identifications | Compare comparable sample types and acquisition methods |
+| FDR | Confirm filtering at the relevant reporting level |
+| Retention time | Inspect drift and alignment failures |
+| Contaminants | Investigate unusually dominant contaminant signals |
+| Missingness | Investigate sample-specific or batch-specific patterns |
+| Replicates and PCA | Investigate unexplained variability or outliers |
+
+These are review principles, not approved numerical CARD acceptance thresholds.
+
+## Published CARD method
+
+Reilly et al. (2023). *A fully automated FAIMS-DIA mass spectrometry-based proteomic pipeline*. Cell Reports Methods 3(10), 100593. [PubMed](https://pubmed.ncbi.nlm.nih.gov/37729920/) · [Full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC10626189/) · [DOI](https://doi.org/10.1016/j.crmeth.2023.100593).
+
+The study evaluated an automated 96-well workflow and reported more than 9,000 quantifiable proteins with less than 10% missingness in iPSC-derived neurons using single-shot FAIMS-DIA at −35 V. These results describe that experiment, not universal acceptance criteria or current Astral settings.
+
+## Hands-on practice
+
+Read the published method and identify the acquisition settings, search strategy and reported performance. Then consult the [practice dataset guide](example-dataset.qmd). A validated raw-file subset, FASTA, search configuration and expected outputs must be established before assigning a runnable exercise.
+
+## Protocol status
+
+- Editorial update: 2026-12-17
+- Owner and reviewer: pending CARD confirmation
+- Validation: educational overview; not an instrument operating SOP or tested computational protocol
+- Change history: added instrument overview, CARD published method, original diagrams and downstream analysis guidance.

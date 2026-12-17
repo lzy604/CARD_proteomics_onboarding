@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Mass Spectrometry – CARD Proteomics Onboarding</title>
+<title>Mass Spectrometry at CARD – CARD Proteomics Onboarding</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -143,7 +143,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./platforms.html">Platforms</a></li><li class="breadcrumb-item"><a href="./ms.html">Mass Spectrometry</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./platforms.html">Platforms</a></li><li class="breadcrumb-item"><a href="./ms.html">Mass Spectrometry at CARD</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -219,7 +219,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./ms.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Mass Spectrometry</span></a>
+ <span class="menu-text">Mass Spectrometry at CARD</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -338,20 +338,24 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul class="collapse">
-  <li><a href="#required-inputs" id="toc-required-inputs" class="nav-link active" data-scroll-target="#required-inputs">Required inputs</a></li>
-  <li><a href="#platform-specific-qc" id="toc-platform-specific-qc" class="nav-link" data-scroll-target="#platform-specific-qc">Platform-specific QC</a></li>
-  <li><a href="#downstream-analysis" id="toc-downstream-analysis" class="nav-link" data-scroll-target="#downstream-analysis">Downstream analysis</a></li>
-  <li><a href="#resources" id="toc-resources" class="nav-link" data-scroll-target="#resources">Resources</a></li>
-  <li><a href="#validation-status" id="toc-validation-status" class="nav-link" data-scroll-target="#validation-status">Validation status</a></li>
+  <li><a href="#meet-our-instruments" id="toc-meet-our-instruments" class="nav-link active" data-scroll-target="#meet-our-instruments">Meet Our Instruments</a></li>
+  <li><a href="#card-ms-proteomics-workflow" id="toc-card-ms-proteomics-workflow" class="nav-link" data-scroll-target="#card-ms-proteomics-workflow">CARD MS proteomics workflow</a></li>
+  <li><a href="#technology-fundamentals" id="toc-technology-fundamentals" class="nav-link" data-scroll-target="#technology-fundamentals">Technology fundamentals</a></li>
+  <li><a href="#primary-data-processing" id="toc-primary-data-processing" class="nav-link" data-scroll-target="#primary-data-processing">Primary data processing</a></li>
+  <li><a href="#downstream-analysis-with-protpipe" id="toc-downstream-analysis-with-protpipe" class="nav-link" data-scroll-target="#downstream-analysis-with-protpipe">Downstream analysis with ProtPipe</a></li>
+  <li><a href="#published-card-method" id="toc-published-card-method" class="nav-link" data-scroll-target="#published-card-method">Published CARD method</a></li>
+  <li><a href="#hands-on-practice" id="toc-hands-on-practice" class="nav-link" data-scroll-target="#hands-on-practice">Hands-on practice</a></li>
+  <li><a href="#protocol-status" id="toc-protocol-status" class="nav-link" data-scroll-target="#protocol-status">Protocol status</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./platforms.html">Platforms</a></li><li class="breadcrumb-item"><a href="./ms.html">Mass Spectrometry</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./platforms.html">Platforms</a></li><li class="breadcrumb-item"><a href="./ms.html">Mass Spectrometry at CARD</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Mass Spectrometry</h1>
+<h1 class="title">Mass Spectrometry at CARD</h1>
+<p class="subtitle lead">From sample preparation to biological discovery</p>
 </div>
 
 
@@ -368,25 +372,170 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="required-inputs" class="level2">
-<h2 class="anchored" data-anchor-id="required-inputs">Required inputs</h2>
-<p>Raw instrument files, FASTA, sample sheet and search reports.</p>
+<section id="meet-our-instruments" class="level2">
+<h2 class="anchored" data-anchor-id="meet-our-instruments">Meet Our Instruments</h2>
+<div class="grid">
+<section id="mario" class="level3 g-col-12 g-col-md-4">
+<h3 class="anchored" data-anchor-id="mario">Mario</h3>
+<p><strong>Orbitrap Eclipse</strong></p>
+<p>Tribrid architecture combining quadrupole, Orbitrap and linear ion trap.</p>
+<p><a href="https://www.thermofisher.com/us/en/home/industrial/mass-spectrometry/liquid-chromatography-mass-spectrometry-lc-ms/lc-ms-systems/orbitrap-lc-ms/orbitrap-tribrid-mass-spectrometers/orbitrap-eclipse-tribrid-mass-spectrometer.html">Official product photograph and specifications</a></p>
 </section>
-<section id="platform-specific-qc" class="level2">
-<h2 class="anchored" data-anchor-id="platform-specific-qc">Platform-specific QC</h2>
-<p>Review identifications, FDR, retention time, contaminants and missingness.</p>
+<section id="peach" class="level3 g-col-12 g-col-md-4">
+<h3 class="anchored" data-anchor-id="peach">Peach</h3>
+<p><strong>Orbitrap Astral</strong></p>
+<p>Parallel Orbitrap and Astral analyzers for high-throughput proteomics.</p>
+<p><a href="https://www.thermofisher.com/us/en/home/industrial/mass-spectrometry/liquid-chromatography-mass-spectrometry-lc-ms/lc-ms-systems/orbitrap-lc-ms/orbitrap-astral-mass-spectrometer.html">Official product photograph and specifications</a></p>
 </section>
-<section id="downstream-analysis" class="level2">
-<h2 class="anchored" data-anchor-id="downstream-analysis">Downstream analysis</h2>
-<p>Preserve original measurements and QC flags. Use the applicable <a href="./protpipe.html">ProtPipe / ProtPipe2 workflow</a> after confirming input compatibility and configuration.</p>
+<section id="yoshi" class="level3 g-col-12 g-col-md-4">
+<h3 class="anchored" data-anchor-id="yoshi">Yoshi</h3>
+<p><strong>Orbitrap Astral Zoom</strong></p>
+<p>Updated ion handling and acquisition architecture for sensitivity and throughput.</p>
+<p><a href="https://www.thermofisher.com/us/en/home/industrial/mass-spectrometry/liquid-chromatography-mass-spectrometry-lc-ms/lc-ms-systems/orbitrap-lc-ms/orbitrap-astral-zoom-mass-spectrometer.html">Official product photograph and specifications</a></p>
 </section>
-<section id="resources" class="level2">
-<h2 class="anchored" data-anchor-id="resources">Resources</h2>
-<p><a href="./database-search.html">Database search / DIA-NN</a> · <a href="./spectronaut-directdia.html">Spectronaut</a></p>
+</div>
+<p>Instrument names are local nicknames; Yoshi spelling is provisional. Instrument capabilities are not equivalent to validated CARD acquisition settings.</p>
 </section>
-<section id="validation-status" class="level2">
-<h2 class="anchored" data-anchor-id="validation-status">Validation status</h2>
-<p>Draft guide. CARD-specific software versions, configurations, acceptance thresholds and practice datasets require verification before this becomes a runnable protocol.</p>
+<section id="card-ms-proteomics-workflow" class="level2">
+<h2 class="anchored" data-anchor-id="card-ms-proteomics-workflow">CARD MS proteomics workflow</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/card-ms-workflow.svg" class="img-fluid figure-img"></p>
+<figcaption>From SP3 sample preparation through primary processing and ProtPipe downstream analysis.</figcaption>
+</figure>
+</div>
+<p>The published CARD workflow combines automated sample preparation, FAIMS-DIA acquisition and library-free search. Current acquisition settings, including whether FAIMS is used, must be confirmed for each instrument and project.</p>
+</section>
+<section id="technology-fundamentals" class="level2">
+<h2 class="anchored" data-anchor-id="technology-fundamentals">Technology fundamentals</h2>
+<section id="sp3-sample-preparation" class="level3">
+<h3 class="anchored" data-anchor-id="sp3-sample-preparation">SP3: sample preparation</h3>
+<p>Single-pot solid-phase-enhanced sample preparation uses beads to capture proteins under suitable solvent conditions, enabling cleanup and subsequent enzymatic digestion. Automation supports consistent processing of many samples. Record preparation plate, batch, protein input and digestion conditions when available.</p>
+</section>
+<section id="lc-msms-separation-and-measurement" class="level3">
+<h3 class="anchored" data-anchor-id="lc-msms-separation-and-measurement">LC-MS/MS: separation and measurement</h3>
+<p>Liquid chromatography separates peptides over retention time. Electrospray generates ions. MS1 measures precursor mass-to-charge ratios (m/z); MS2 measures fragments generated from selected precursor ions. Fragment patterns support peptide identification, while ion signals support quantification.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/ms-measurement.svg" class="img-fluid figure-img"></p>
+<figcaption>Conceptual LC-MS/MS measurements.</figcaption>
+</figure>
+</div>
+</section>
+<section id="faims-gas-phase-ion-filtering" class="level3">
+<h3 class="anchored" data-anchor-id="faims-gas-phase-ion-filtering">FAIMS: gas-phase ion filtering</h3>
+<p>High-field asymmetric waveform ion mobility spectrometry exploits differences in ion mobility between high and low electric fields. A compensation voltage (CV) selects ions transmitted through the device. CV can affect peptide coverage and signal intensity; record it alongside the instrument method rather than assuming all runs are comparable.</p>
+</section>
+<section id="dda-versus-dia" class="level3">
+<h3 class="anchored" data-anchor-id="dda-versus-dia">DDA versus DIA</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/ms-dda-dia.svg" class="img-fluid figure-img"></p>
+<figcaption>Conceptual comparison of DDA and DIA acquisition.</figcaption>
+</figure>
+</div>
+<p>DDA selects individual precursors based on survey scans and acquisition rules. DIA fragments ions within predefined m/z windows, producing multiplexed spectra that computational tools deconvolve. DIA can improve sampling consistency but does not eliminate missing values or interference.</p>
+</section>
+</section>
+<section id="primary-data-processing" class="level2">
+<h2 class="anchored" data-anchor-id="primary-data-processing">Primary data processing</h2>
+<p>Use the appropriate <a href="./database-search.html">DIA-NN / database search guide</a> or <a href="./spectronaut-directdia.html">Spectronaut guide</a>. Record software version, FASTA release and checksum, enzyme, modifications, acquisition settings, library strategy and FDR settings. Preserve raw files, search configuration, logs and original reports.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Data level</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Peptide</td>
+<td>Amino-acid sequence</td>
+</tr>
+<tr class="even">
+<td>Precursor</td>
+<td>Peptide ion with defined charge and modification state</td>
+</tr>
+<tr class="odd">
+<td>Protein group</td>
+<td>Proteins grouped by the inference rules of the search engine</td>
+</tr>
+<tr class="even">
+<td>Intensity</td>
+<td>Quantitative ion-derived signal, not absolute protein concentration by default</td>
+</tr>
+<tr class="odd">
+<td>q-value</td>
+<td>Estimated FDR-related confidence measure at the specified reporting level</td>
+</tr>
+</tbody>
+</table>
+<p>Shared peptides can map to multiple proteins. Do not assume a protein group represents one uniquely resolved gene product.</p>
+</section>
+<section id="downstream-analysis-with-protpipe" class="level2">
+<h2 class="anchored" data-anchor-id="downstream-analysis-with-protpipe">Downstream analysis with ProtPipe</h2>
+<p>Use the applicable <a href="./protpipe.html">ProtPipe / ProtPipe2 workflow</a> for data import, QC, preprocessing, statistical analysis, functional analysis and visualization, subject to supported input formats and installed version. Preserve the sample sheet and original quantification report. Scientific interpretation remains a researcher responsibility.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>QC check</th>
+<th>Review before proceeding</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Identifications</td>
+<td>Compare comparable sample types and acquisition methods</td>
+</tr>
+<tr class="even">
+<td>FDR</td>
+<td>Confirm filtering at the relevant reporting level</td>
+</tr>
+<tr class="odd">
+<td>Retention time</td>
+<td>Inspect drift and alignment failures</td>
+</tr>
+<tr class="even">
+<td>Contaminants</td>
+<td>Investigate unusually dominant contaminant signals</td>
+</tr>
+<tr class="odd">
+<td>Missingness</td>
+<td>Investigate sample-specific or batch-specific patterns</td>
+</tr>
+<tr class="even">
+<td>Replicates and PCA</td>
+<td>Investigate unexplained variability or outliers</td>
+</tr>
+</tbody>
+</table>
+<p>These are review principles, not approved numerical CARD acceptance thresholds.</p>
+</section>
+<section id="published-card-method" class="level2">
+<h2 class="anchored" data-anchor-id="published-card-method">Published CARD method</h2>
+<p>Reilly et al.&nbsp;(2023). <em>A fully automated FAIMS-DIA mass spectrometry-based proteomic pipeline</em>. Cell Reports Methods 3(10), 100593. <a href="https://pubmed.ncbi.nlm.nih.gov/37729920/">PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10626189/">Full text</a> · <a href="https://doi.org/10.1016/j.crmeth.2023.100593">DOI</a>.</p>
+<p>The study evaluated an automated 96-well workflow and reported more than 9,000 quantifiable proteins with less than 10% missingness in iPSC-derived neurons using single-shot FAIMS-DIA at −35 V. These results describe that experiment, not universal acceptance criteria or current Astral settings.</p>
+</section>
+<section id="hands-on-practice" class="level2">
+<h2 class="anchored" data-anchor-id="hands-on-practice">Hands-on practice</h2>
+<p>Read the published method and identify the acquisition settings, search strategy and reported performance. Then consult the <a href="./example-dataset.html">practice dataset guide</a>. A validated raw-file subset, FASTA, search configuration and expected outputs must be established before assigning a runnable exercise.</p>
+</section>
+<section id="protocol-status" class="level2">
+<h2 class="anchored" data-anchor-id="protocol-status">Protocol status</h2>
+<ul>
+<li>Editorial update: 2026-12-17</li>
+<li>Owner and reviewer: pending CARD confirmation</li>
+<li>Validation: educational overview; not an instrument operating SOP or tested computational protocol</li>
+<li>Change history: added instrument overview, CARD published method, original diagrams and downstream analysis guidance.</li>
+</ul>
 
 
 </section>
